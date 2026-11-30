@@ -121,7 +121,6 @@ textarea, input[type="text"] {
   color: var(--ink);
   background: var(--raised);
   border: 1px solid var(--line);
-  padding: 9px 10px;
   resize: vertical;
 }
 

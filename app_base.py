@@ -113,7 +113,18 @@ CONTROLS = {
     "focus": {"outline": "1px solid var(--emphasis)", "offset": "2px"},
 }
 # One list, used both by the served stylesheet and by the audit that reads the app sheets.
-CONTROL_SELECTORS = (".popit-button", ".style-option", ".theme-choice", ".settings-row button",
+# The elements a person acts on, before any app class that names one. The element tier is what
+# makes the baseline reach a control a page did not remember to class: a bare `<button>` in a
+# family surface paints from the pin, not from the browser's default. Fields are their own tier
+# because a text input takes the same box and focus ring but not the pointer or the press.
+CONTROL_ELEMENTS = ("button", "[role=\"button\"]", "select", "summary",
+                    "input[type=\"button\"]", "input[type=\"submit\"]", "input[type=\"reset\"]",
+                    "input[type=\"file\"]", "input[type=\"color\"]", "input[type=\"range\"]")
+FIELD_SELECTORS = ("textarea", "input[type=\"text\"]", "input[type=\"search\"]",
+                   "input[type=\"email\"]", "input[type=\"password\"]", "input[type=\"number\"]",
+                   "input[type=\"tel\"]", "input[type=\"url\"]", "input[type=\"date\"]",
+                   "input[type=\"time\"]", "input[type=\"datetime-local\"]")
+CONTROL_SELECTORS = CONTROL_ELEMENTS + (".popit-button", ".style-option", ".theme-choice", ".settings-row button",
                      ".settings-source button", ".settings-tabs button", ".planet-filter button",
                      ".planet-readout button", ".palette-editor-head button",
                      ".palette-library-row button", ".palette-actions button",
@@ -135,8 +146,15 @@ def write_controls(ui_root) -> str:
 
 
 def controls_digest() -> str:
-    """The pin an app package carries: a package built against another baseline is stale."""
-    return "blake3:" + blake3(dialin.canonical_json(CONTROLS)).hexdigest()
+    """The pin an app package carries: a package built against another baseline is stale.
+
+    The selectors are hashed with the record. They are what the sheet actually paints, so a pin
+    over the values alone would let the painted set widen while every package still named the
+    old baseline.
+    """
+    pinned = {"controls": CONTROLS, "elements": list(CONTROL_ELEMENTS),
+              "fields": list(FIELD_SELECTORS), "selectors": list(CONTROL_SELECTORS)}
+    return "blake3:" + blake3(dialin.canonical_json(pinned)).hexdigest()
 
 
 def project_digest() -> str:
@@ -148,6 +166,8 @@ def controls_css() -> str:
     """The baseline as the stylesheet apps link, generated from the pinned record."""
     hover, pressed, focus = CONTROLS["hover"], CONTROLS["pressed"], CONTROLS["focus"]
     selectors = ",\n".join(CONTROL_SELECTORS)
+    field_selectors = ",\n".join(FIELD_SELECTORS)
+    field_focus = ",\n".join(f"{name}:focus-visible" for name in FIELD_SELECTORS)
     focus_selectors = ",\n".join(f"{name}:focus-visible" for name in CONTROL_SELECTORS)
     hover_selectors = ",\n".join(f"{name}:hover" for name in CONTROL_SELECTORS)
     pressed_selectors = ",\n".join(f'{name}[aria-pressed="true"]' for name in CONTROL_SELECTORS)
@@ -195,8 +215,22 @@ def controls_css() -> str:
         f'  outline-offset: {focus["offset"]};\n'
         "}\n"
         "[data-control-size=\"tight\"] { padding: var(--control-padding-tight); }\n"
+        f"{field_selectors} {{\n"
+        "  padding: var(--control-padding);\n"
+        "  min-height: var(--control-min-height);\n"
+        "  border: var(--control-border);\n"
+        "  background: var(--control-background);\n"
+        "  color: var(--control-ink);\n"
+        "  transition: var(--control-motion);\n"
+        "  cursor: text;\n"
+        "}\n"
+        f"{field_focus} {{\n"
+        f'  outline: {focus["outline"]};\n'
+        f'  outline-offset: {focus["offset"]};\n'
+        "}\n"
         "@media (prefers-reduced-motion: reduce) {\n"
         f"{selectors} {{ transition: none; }}\n"
+        f"{field_selectors} {{ transition: none; }}\n"
         f"{hover_selectors} {{ transform: none; }}\n"
         "}\n")
 
