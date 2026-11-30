@@ -1,0 +1,3 @@
+task-1428 {"task_id": "task-1428", "tool": "fs.write", "call_digest": "blake3:abc"}
+[{"type":"json","value":{"tool":"fs.write","args":{"path":"docs/x.md"}}}]
+wrote docs/x.md

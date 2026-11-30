@@ -23,3 +23,6 @@ tools/bin/
 
 # The desk's live reading: window handles, titles and revisions of this machine's desk.
 state.json
+
+# The devkit reproduction writes its evidence per run; the CI job uploads it as an artifact.
+artifacts/cua-devkit/
