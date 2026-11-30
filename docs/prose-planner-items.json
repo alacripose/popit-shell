@@ -1,0 +1,1440 @@
+{
+  "schema": "popit.prose-planner-items/1",
+  "generated_at": "2026-11-30T02:12:00Z",
+  "source": "runlogs/prose-family-green-2.json (python tools/ui_prose.py --family --json)",
+  "decision": "every remaining refused row is a planner work item: project, file, line, refused label and the copy the row needs. No row waits on the owner.",
+  "items": [
+    {
+      "project": "deadlock-model-forge",
+      "rule": "decorative-emphasis",
+      "file": "public/app.js",
+      "line": 16,
+      "refused_label": "- A live compile can actually be stopped. - The Release Compile button ask",
+      "required_copy": "one plain sentence with no bold emphasis: - A live compile can actually be stopped. - The Release Compile button ask"
+    },
+    {
+      "project": "deadlock-model-forge",
+      "rule": "decorative-emphasis",
+      "file": "public/app.js",
+      "line": 17,
+      "refused_label": ". - Not checked. The actual GUI click through the confirmation dialog. Not c",
+      "required_copy": "one plain sentence with no bold emphasis: . - Not checked. The actual GUI click through the confirmation dialog. Not c"
+    },
+    {
+      "project": "portal-shell",
+      "rule": "label-invented",
+      "file": "prose-fixtures/invented-labels.html",
+      "line": 3,
+      "refused_label": "Ambient Flow",
+      "required_copy": "name this string in portal-shell's prose-requests.json with the role it plays, or delete the control that draws it"
+    },
+    {
+      "project": "portal-shell",
+      "rule": "emoji",
+      "file": "prose-fixtures/invented-labels.html",
+      "line": 6,
+      "refused_label": "Anti-AI prose, declauded and slop-free",
+      "required_copy": "the same words with the pictograph removed: Anti-AI prose, declauded and slop-free"
+    },
+    {
+      "project": "portal-shell",
+      "rule": "banner",
+      "file": "prose-fixtures/invented-labels.html",
+      "line": 8,
+      "refused_label": "============",
+      "required_copy": "delete this banner line, it only repeats the file name"
+    },
+    {
+      "project": "portal-shell",
+      "rule": "label-invented",
+      "file": "prose-fixtures/invented-labels.html",
+      "line": 5,
+      "refused_label": "Focus Deck",
+      "required_copy": "name this string in portal-shell's prose-requests.json with the role it plays, or delete the control that draws it"
+    },
+    {
+      "project": "brass-meridian",
+      "rule": "emoji",
+      "file": "src/ui.ts",
+      "line": 108,
+      "refused_label": "<header class=\"topbar\"> <div class=\"brand\"> <span class=\"brand-mark\" aria-hidden",
+      "required_copy": "the same words with the pictograph removed: <header class=\"topbar\"> <div class=\"brand\"> <span class=\"brand-mark\" aria-hidden"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/browser-profiles.ts",
+      "line": 11,
+      "refused_label": "1. The profile directory is never read. The path exists so a *browser* can b",
+      "required_copy": "one plain sentence with no bold emphasis: 1. The profile directory is never read. The path exists so a *browser* can b"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/browser-profiles.ts",
+      "line": 16,
+      "refused_label": "2. A profile is never an authorization. A directory existing proves the user",
+      "required_copy": "one plain sentence with no bold emphasis: 2. A profile is never an authorization. A directory existing proves the user"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/browser-profiles.ts",
+      "line": 21,
+      "refused_label": "3. No import path from the user's ordinary browser. There is no function her",
+      "required_copy": "one plain sentence with no bold emphasis: 3. No import path from the user's ordinary browser. There is no function her"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 5,
+      "refused_label": "them.\" So this connector produces exactly one kind of evidence: a digest of",
+      "required_copy": "one plain sentence with no bold emphasis: them.\" So this connector produces exactly one kind of evidence: a digest of"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 12,
+      "refused_label": "1. Author emails. Names and counts are recorded; emails are contact informat",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Author emails. Names and counts are recorded; emails are contact informat"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 16,
+      "refused_label": "2. Remote URLs. A remote URL may embed a token (`https://user:ghp_…@host/rep",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Remote URLs. A remote URL may embed a token (`https://user:ghp_…@host/rep"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 20,
+      "refused_label": "3. Anything uncommitted. The digest covers committed state only. An uncommit",
+      "required_copy": "one plain sentence with no bold emphasis: 3. Anything uncommitted. The digest covers committed state only. An uncommit"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 32,
+      "refused_label": "Subcommand allowlist. `GIT_SUBCOMMAND_ALLOWLIST` names every verb this modul",
+      "required_copy": "one plain sentence with no bold emphasis: Subcommand allowlist. `GIT_SUBCOMMAND_ALLOWLIST` names every verb this modul"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 39,
+      "refused_label": "No diffs, no pager, no ext-diff — because a repository can configure one. A",
+      "required_copy": "one plain sentence with no bold emphasis: No diffs, no pager, no ext-diff — because a repository can configure one. A"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 55,
+      "refused_label": "A repository cannot make git escape the allowlist. `GIT_CEILING_DIRECTORIES`",
+      "required_copy": "one plain sentence with no bold emphasis: A repository cannot make git escape the allowlist. `GIT_CEILING_DIRECTORIES`"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/git.ts",
+      "line": 61,
+      "refused_label": "Labels are untrusted text. A branch, tag, or author name is attacker-control",
+      "required_copy": "one plain sentence with no bold emphasis: Labels are untrusted text. A branch, tag, or author name is attacker-control"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/manifest.ts",
+      "line": 13,
+      "refused_label": "1. No source declares a write capability. The spec permits a field for it an",
+      "required_copy": "one plain sentence with no bold emphasis: 1. No source declares a write capability. The spec permits a field for it an"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/manifest.ts",
+      "line": 16,
+      "refused_label": "2. No source defaults to SECRET. SECRET is inadmissible as evidence (ADR-000",
+      "required_copy": "one plain sentence with no bold emphasis: 2. No source defaults to SECRET. SECRET is inadmissible as evidence (ADR-000"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/registry.ts",
+      "line": 5,
+      "refused_label": "unenabled manifest is not constructible. This module is the only place that",
+      "required_copy": "one plain sentence with no bold emphasis: unenabled manifest is not constructible. This module is the only place that"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/registry.ts",
+      "line": 12,
+      "refused_label": "1. Declared? An unknown source id is a configuration error, not an empty",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Declared? An unknown source id is a configuration error, not an empty"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/registry.ts",
+      "line": 14,
+      "refused_label": "2. Enabled? `enabled: false` refuses with an audited `source_disabled_attemp",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Enabled? `enabled: false` refuses with an audited `source_disabled_attemp"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/registry.ts",
+      "line": 17,
+      "refused_label": "3. Credentialed? Every name in `requires_credential` must resolve to a",
+      "required_copy": "one plain sentence with no bold emphasis: 3. Credentialed? Every name in `requires_credential` must resolve to a"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/registry.ts",
+      "line": 21,
+      "refused_label": "4. Network permitted? A source that needs the network is refused while",
+      "required_copy": "one plain sentence with no bold emphasis: 4. Network permitted? A source that needs the network is refused while"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/registry.ts",
+      "line": 25,
+      "refused_label": "5. Implemented? A source that passes 1–4 but has no code is reported as the",
+      "required_copy": "one plain sentence with no bold emphasis: 5. Implemented? A source that passes 1–4 but has no code is reported as the"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/repo-shape.ts",
+      "line": 29,
+      "refused_label": "reads a fixed set of fields and never a whole document:",
+      "required_copy": "one plain sentence with no bold emphasis: reads a fixed set of fields and never a whole document:"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/repo-shape.ts",
+      "line": 32,
+      "refused_label": "- `scripts` keys only — a script's *name* is a fact about the build; its *va",
+      "required_copy": "one plain sentence with no bold emphasis: - `scripts` keys only — a script's *name* is a fact about the build; its *va"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/repo-shape.ts",
+      "line": 34,
+      "refused_label": "- dependency names and their declared ranges",
+      "required_copy": "one plain sentence with no bold emphasis: - dependency names and their declared ranges"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/repo-shape.ts",
+      "line": 121,
+      "refused_label": "Script/task names only. Values are never read — see the module note.",
+      "required_copy": "one plain sentence with no bold emphasis: Script/task names only. Values are never read — see the module note."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/repo-shape.ts",
+      "line": 178,
+      "refused_label": "Presence of the file is the fact. This does not claim the project is written",
+      "required_copy": "one plain sentence with no bold emphasis: Presence of the file is the fact. This does not claim the project is written"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "connectors/repo-shape.ts",
+      "line": 283,
+      "refused_label": "deliberately does not include `dist/`, `build/`, `out/`, `bin/`, or `package",
+      "required_copy": "one plain sentence with no bold emphasis: deliberately does not include `dist/`, `build/`, `out/`, `bin/`, or `package"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/audit-sink.ts",
+      "line": 11,
+      "refused_label": "1. Buffering before attach. The audit log is constructed at module load, but",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Buffering before attach. The audit log is constructed at module load, but"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/audit-sink.ts",
+      "line": 18,
+      "refused_label": "2. Failures are loud. If the sink cannot write, the event goes to stderr",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Failures are loud. If the sink cannot write, the event goes to stderr"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "cli/provision-user.ts",
+      "line": 131,
+      "refused_label": "rather than a silent downgrade: an unauthenticated connection cannot succeed",
+      "required_copy": "one plain sentence with no bold emphasis: rather than a silent downgrade: an unauthenticated connection cannot succeed"
+    },
+    {
+      "project": "ala-system",
+      "rule": "banner",
+      "file": "cli/provision-user.ts",
+      "line": 322,
+      "refused_label": "# --- MongoDB authentication (ADR-0010) -------------------------------",
+      "required_copy": "delete this banner line, it only repeats the file name"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "cli/self-check.ts",
+      "line": 21,
+      "refused_label": "Probes write directly through the driver, deliberately bypassing",
+      "required_copy": "one plain sentence with no bold emphasis: Probes write directly through the driver, deliberately bypassing"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "cli/self-check.ts",
+      "line": 13,
+      "refused_label": "Refusals are matched by error code, not merely by \"it threw\". MongoDB return",
+      "required_copy": "one plain sentence with no bold emphasis: Refusals are matched by error code, not merely by \"it threw\". MongoDB return"
+    },
+    {
+      "project": "ala-system",
+      "rule": "banner",
+      "file": "cli/self-check.ts",
+      "line": 222,
+      "refused_label": "Server-side validator probes\\n────────────────────────────\\n",
+      "required_copy": "delete this banner line, it only repeats the file name"
+    },
+    {
+      "project": "ala-system",
+      "rule": "banner",
+      "file": "cli/self-check.ts",
+      "line": 318,
+      "refused_label": "\\nLayer coverage — where each control lives\\n───────────────────────────────────",
+      "required_copy": "delete this banner line, it only repeats the file name"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "cli/self-check.ts",
+      "line": 410,
+      "refused_label": "${failure.id}: ${failure.detail}\\n",
+      "required_copy": "the same words with the pictograph removed: ${failure.id}: ${failure.detail}\\n"
+    },
+    {
+      "project": "ala-system",
+      "rule": "banner",
+      "file": "cli/verify.ts",
+      "line": 45,
+      "refused_label": "\\nCollections holding data\\n───────────────────────\\n",
+      "required_copy": "delete this banner line, it only repeats the file name"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/client.ts",
+      "line": 13,
+      "refused_label": "- Credentials are never logged or returned. `describeUri` reports the scheme",
+      "required_copy": "one plain sentence with no bold emphasis: - Credentials are never logged or returned. `describeUri` reports the scheme"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/client.ts",
+      "line": 16,
+      "refused_label": "- `mongodb+srv` is always refused. It resolves through DNS SRV records to a",
+      "required_copy": "one plain sentence with no bold emphasis: - `mongodb+srv` is always refused. It resolves through DNS SRV records to a"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/client.ts",
+      "line": 333,
+      "refused_label": "Classify the outcome of a privileged command sent with no credentials.",
+      "required_copy": "one plain sentence with no bold emphasis: Classify the outcome of a privileged command sent with no credentials."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/forbidden-fields.ts",
+      "line": 4,
+      "refused_label": "This is a code-defined mandatory list, in the same spirit as",
+      "required_copy": "one plain sentence with no bold emphasis: This is a code-defined mandatory list, in the same spirit as"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/forbidden-fields.ts",
+      "line": 10,
+      "refused_label": "Matching is exact on a normalized name, not a substring test. That choice is",
+      "required_copy": "one plain sentence with no bold emphasis: Matching is exact on a normalized name, not a substring test. That choice is"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/guard.ts",
+      "line": 7,
+      "refused_label": "1. This module (application, deep). Walks the whole document — nested",
+      "required_copy": "one plain sentence with no bold emphasis: 1. This module (application, deep). Walks the whole document — nested"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/guard.ts",
+      "line": 13,
+      "refused_label": "2. The collection validator (server, shallow). `src/db/validators.ts`",
+      "required_copy": "one plain sentence with no bold emphasis: 2. The collection validator (server, shallow). `src/db/validators.ts`"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/indexes.ts",
+      "line": 14,
+      "refused_label": "2. Unique indexes are used where a duplicate would corrupt provenance, not",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Unique indexes are used where a duplicate would corrupt provenance, not"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/indexes.ts",
+      "line": 7,
+      "refused_label": "1. No TTL indexes exist anywhere in this plan, and none may be added.",
+      "required_copy": "one plain sentence with no bold emphasis: 1. No TTL indexes exist anywhere in this plan, and none may be added."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/validators.ts",
+      "line": 11,
+      "refused_label": "1. `$jsonSchema` with `required` — a document missing `content_hash` or a",
+      "required_copy": "one plain sentence with no bold emphasis: 1. `$jsonSchema` with `required` — a document missing `content_hash` or a"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/validators.ts",
+      "line": 14,
+      "refused_label": "2. `visibility` enums that exclude `SECRET`. The privacy taxonomy says",
+      "required_copy": "one plain sentence with no bold emphasis: 2. `visibility` enums that exclude `SECRET`. The privacy taxonomy says"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "db/validators.ts",
+      "line": 20,
+      "refused_label": "3. A forbidden-field scan (`$expr` + `$objectToArray`) on every collection,",
+      "required_copy": "one plain sentence with no bold emphasis: 3. A forbidden-field scan (`$expr` + `$objectToArray`) on every collection,"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/artifact.ts",
+      "line": 8,
+      "refused_label": "1. Classify before anything else. `classifyIngestion` can refuse outright —",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Classify before anything else. `classifyIngestion` can refuse outright —"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/artifact.ts",
+      "line": 13,
+      "refused_label": "2. Derive identity from the observation. The `_id` and `dedupe_key` are both",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Derive identity from the observation. The `_id` and `dedupe_key` are both"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/artifact.ts",
+      "line": 18,
+      "refused_label": "3. Assert the write guard last. `assertPersistable` is the deep, application",
+      "required_copy": "one plain sentence with no bold emphasis: 3. Assert the write guard last. `assertPersistable` is the deep, application"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-extract.ts",
+      "line": 9,
+      "refused_label": "1. A derived claim cites the project's container, never a pile of files. Eve",
+      "required_copy": "one plain sentence with no bold emphasis: 1. A derived claim cites the project's container, never a pile of files. Eve"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-extract.ts",
+      "line": 16,
+      "refused_label": "2. A claim states what the record contains, never what the user did. This is",
+      "required_copy": "one plain sentence with no bold emphasis: 2. A claim states what the record contains, never what the user did. This is"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-extract.ts",
+      "line": 33,
+      "refused_label": "digit that nothing accounts for makes the candidate refused, not stored with",
+      "required_copy": "one plain sentence with no bold emphasis: digit that nothing accounts for makes the candidate refused, not stored with"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-extract.ts",
+      "line": 154,
+      "refused_label": "glossary defines it as *\"a timeline record of sustained work\"* — the digest is",
+      "required_copy": "one plain sentence with no bold emphasis: glossary defines it as *\"a timeline record of sustained work\"* — the digest is"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-extract.ts",
+      "line": 159,
+      "refused_label": "`capability` is deliberately not used, although `repository` records it. A c",
+      "required_copy": "one plain sentence with no bold emphasis: `capability` is deliberately not used, although `repository` records it. A c"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-store.ts",
+      "line": 10,
+      "refused_label": "1. Declared material only. A claim states what the record contains and what",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Declared material only. A claim states what the record contains and what"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim-store.ts",
+      "line": 17,
+      "refused_label": "2. Anything below resume-safe is dropped, and the report says so. A candidat",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Anything below resume-safe is dropped, and the report says so. A candidat"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim.ts",
+      "line": 9,
+      "refused_label": "- `support_level` is computed, never asserted (ADR-0007 rule 1). The computa",
+      "required_copy": "one plain sentence with no bold emphasis: - `support_level` is computed, never asserted (ADR-0007 rule 1). The computa"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim.ts",
+      "line": 14,
+      "refused_label": "- Every claim resolves to evidence (spec section 6). The exception is the tw",
+      "required_copy": "one plain sentence with no bold emphasis: - Every claim resolves to evidence (spec section 6). The exception is the tw"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim.ts",
+      "line": 17,
+      "refused_label": "- Retracted evidence cannot support a claim. Retraction is the user removing",
+      "required_copy": "one plain sentence with no bold emphasis: - Retracted evidence cannot support a claim. Retraction is the user removing"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim.ts",
+      "line": 19,
+      "refused_label": "- A claim is never more public than its evidence (ADR-0005). With no evidenc",
+      "required_copy": "one plain sentence with no bold emphasis: - A claim is never more public than its evidence (ADR-0005). With no evidenc"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim.ts",
+      "line": 24,
+      "refused_label": "- Employment and role are not inferred. Spec section 12 forbids equating",
+      "required_copy": "one plain sentence with no bold emphasis: - Employment and role are not inferred. Spec section 12 forbids equating"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/claim.ts",
+      "line": 22,
+      "refused_label": "- A model hypothesis is never resume-safe, whatever its apparent support",
+      "required_copy": "one plain sentence with no bold emphasis: - A model hypothesis is never resume-safe, whatever its apparent support"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "cli/pass.ts",
+      "line": 203,
+      "refused_label": "3. a dry run opens no record, attaches no write path, and writes nothing at al",
+      "required_copy": "one plain sentence with no bold emphasis: 3. a dry run opens no record, attaches no write path, and writes nothing at al"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/collect.ts",
+      "line": 18,
+      "refused_label": "- The connector cannot be constructed (disabled, missing credential, no code",
+      "required_copy": "one plain sentence with no bold emphasis: - The connector cannot be constructed (disabled, missing credential, no code"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/collect.ts",
+      "line": 21,
+      "refused_label": "- Consecutive unexpected errors. Five artifacts in a row failing with someth",
+      "required_copy": "one plain sentence with no bold emphasis: - Consecutive unexpected errors. Five artifacts in a row failing with someth"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/ids.ts",
+      "line": 7,
+      "refused_label": "- Derived evidence gets a deterministic id. An artifact, chunk, or claim id",
+      "required_copy": "one plain sentence with no bold emphasis: - Derived evidence gets a deterministic id. An artifact, chunk, or claim id"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/ids.ts",
+      "line": 14,
+      "refused_label": "- A run gets a unique id. A run is an *event*, not a fact about the world.",
+      "required_copy": "one plain sentence with no bold emphasis: - A run gets a unique id. A run is an *event*, not a fact about the world."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/metrics.ts",
+      "line": 6,
+      "refused_label": "> No number appears in generated prose without a `metrics` record behind it.",
+      "required_copy": "one plain sentence with no bold emphasis: > No number appears in generated prose without a `metrics` record behind it."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project-store.ts",
+      "line": 21,
+      "refused_label": "1. A user-corrected project is never rewritten. `projects` is mutable —",
+      "required_copy": "one plain sentence with no bold emphasis: 1. A user-corrected project is never rewritten. `projects` is mutable —"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project-store.ts",
+      "line": 30,
+      "refused_label": "2. `created_at` is not derivable. It is written with `$setOnInsert`, so the",
+      "required_copy": "one plain sentence with no bold emphasis: 2. `created_at` is not derivable. It is written with `$setOnInsert`, so the"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project-store.ts",
+      "line": 34,
+      "refused_label": "3. `$set` is built from a field list. `DERIVED_PROJECT_FIELDS` is the only s",
+      "required_copy": "one plain sentence with no bold emphasis: 3. `$set` is built from a field list. `DERIVED_PROJECT_FIELDS` is the only s"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project.ts",
+      "line": 10,
+      "refused_label": "A project is anchored to a repository. Every artifact whose location lies in",
+      "required_copy": "one plain sentence with no bold emphasis: A project is anchored to a repository. Every artifact whose location lies in"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project.ts",
+      "line": 24,
+      "refused_label": "- `description` stays null. A description is prose about what the project *w",
+      "required_copy": "one plain sentence with no bold emphasis: - `description` stays null. A description is prose about what the project *w"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project.ts",
+      "line": 29,
+      "refused_label": "- `roles` stays empty. \"developer\", \"author\", \"maintainer\" are claims about",
+      "required_copy": "one plain sentence with no bold emphasis: - `roles` stays empty. \"developer\", \"author\", \"maintainer\" are claims about"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project.ts",
+      "line": 32,
+      "refused_label": "- `domains` stays empty. Mapping `ts` + `npm` to \"software engineering\" is a",
+      "required_copy": "one plain sentence with no bold emphasis: - `domains` stays empty. Mapping `ts` + `npm` to \"software engineering\" is a"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project.ts",
+      "line": 35,
+      "refused_label": "- `status` is `unknown`. `active` versus `paused` requires a recency thresho",
+      "required_copy": "one plain sentence with no bold emphasis: - `status` is `unknown`. `active` versus `paused` requires a recency thresho"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/project.ts",
+      "line": 40,
+      "refused_label": "- `evidence_strength` is `inferred`. The evidence for each *artifact* is dir",
+      "required_copy": "one plain sentence with no bold emphasis: - `evidence_strength` is `inferred`. The evidence for each *artifact* is dir"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/raw-store.ts",
+      "line": 12,
+      "refused_label": "1. Tamper detection is free. The filename is the checksum, so a modified fil",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Tamper detection is free. The filename is the checksum, so a modified fil"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/raw-store.ts",
+      "line": 16,
+      "refused_label": "2. Deduplication is a filesystem property. The same bytes at the same source",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Deduplication is a filesystem property. The same bytes at the same source"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/raw-store.ts",
+      "line": 20,
+      "refused_label": "3. Overwriting is not the natural operation. Every write uses an",
+      "required_copy": "one plain sentence with no bold emphasis: 3. Overwriting is not the natural operation. Every write uses an"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/raw-store.ts",
+      "line": 343,
+      "refused_label": "1. The same bytes observed with two different extensions. A sidecar names th",
+      "required_copy": "one plain sentence with no bold emphasis: 1. The same bytes observed with two different extensions. A sidecar names th"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/raw-store.ts",
+      "line": 349,
+      "refused_label": "2. A previous run that failed between the two writes. The bytes are the",
+      "required_copy": "one plain sentence with no bold emphasis: 2. A previous run that failed between the two writes. The bytes are the"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/run.ts",
+      "line": 7,
+      "refused_label": "- It must exist from the start. A run that crashes at file 4,000 of 5,000 is",
+      "required_copy": "one plain sentence with no bold emphasis: - It must exist from the start. A run that crashes at file 4,000 of 5,000 is"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/run.ts",
+      "line": 12,
+      "refused_label": "- It must not be rewritable. An audit trail that a later pass can edit is no",
+      "required_copy": "one plain sentence with no bold emphasis: - It must not be rewritable. An audit trail that a later pass can edit is no"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/store.ts",
+      "line": 174,
+      "refused_label": "Which key collided is not knowable from the error. `_id` is derived from the",
+      "required_copy": "one plain sentence with no bold emphasis: Which key collided is not knowable from the error. `_id` is derived from the"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/support.ts",
+      "line": 19,
+      "refused_label": "independent observations cite the claim, and whether those observations are",
+      "required_copy": "one plain sentence with no bold emphasis: independent observations cite the claim, and whether those observations are"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/support.ts",
+      "line": 32,
+      "refused_label": "- An assertion is discarded, never reviewed. `claimedSupportLevel` is read o",
+      "required_copy": "one plain sentence with no bold emphasis: - An assertion is discarded, never reviewed. `claimedSupportLevel` is read o"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/support.ts",
+      "line": 36,
+      "refused_label": "- Strength rises only by acquiring evidence. There is no path in this functi",
+      "required_copy": "one plain sentence with no bold emphasis: - Strength rises only by acquiring evidence. There is no path in this functi"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/support.ts",
+      "line": 42,
+      "refused_label": "Two artifacts are one observation when they were observed at the same location",
+      "required_copy": "one plain sentence with no bold emphasis: Two artifacts are one observation when they were observed at the same location"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/support.ts",
+      "line": 51,
+      "refused_label": "the repository *and* the files inside it is one observation, not one per fil",
+      "required_copy": "one plain sentence with no bold emphasis: the repository *and* the files inside it is one observation, not one per fil"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/support.ts",
+      "line": 7,
+      "refused_label": "> The model never sets `support_level`. The validator computes it from the evi",
+      "required_copy": "one plain sentence with no bold emphasis: > The model never sets `support_level`. The validator computes it from the evi"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "identity/identity.ts",
+      "line": 10,
+      "refused_label": "> Never merge a weak identity match into the user's evidence graph automatical",
+      "required_copy": "one plain sentence with no bold emphasis: > Never merge a weak identity match into the user's evidence graph automatical"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "resume/resume.ts",
+      "line": 12,
+      "refused_label": "1. Resume-safety is re-derived here. A claim this system stored is resume-sa",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Resume-safety is re-derived here. A claim this system stored is resume-sa"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "resume/resume.ts",
+      "line": 15,
+      "refused_label": "2. No digit without a metric (`AGENTS.md` rule 35). The finished text is re-",
+      "required_copy": "one plain sentence with no bold emphasis: 2. No digit without a metric (`AGENTS.md` rule 35). The finished text is re-"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "resume/resume.ts",
+      "line": 19,
+      "refused_label": "3. A retracted artifact never supports a line. A retraction is the user with",
+      "required_copy": "one plain sentence with no bold emphasis: 3. A retracted artifact never supports a line. A retraction is the user with"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "resume/views.ts",
+      "line": 2,
+      "refused_label": "Resume views — spec section 18. Emphasis over stored claims, never a new asser",
+      "required_copy": "one plain sentence with no bold emphasis: Resume views — spec section 18. Emphasis over stored claims, never a new asser"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/audit.ts",
+      "line": 10,
+      "refused_label": "1. Redaction happens at the sink, not at the call site. A call site cannot",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Redaction happens at the sink, not at the call site. A call site cannot"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/audit.ts",
+      "line": 12,
+      "refused_label": "2. Events are append-only. There is no update or delete method, by design:",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Events are append-only. There is no update or delete method, by design:"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/classify.ts",
+      "line": 11,
+      "refused_label": "The key property: there is no `SECRET` artifact. A secret is not stored in",
+      "required_copy": "one plain sentence with no bold emphasis: The key property: there is no `SECRET` artifact. A secret is not stored in"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/classify.ts",
+      "line": 16,
+      "refused_label": "Second key property: classification is mandatory and has no default. The",
+      "required_copy": "one plain sentence with no bold emphasis: Second key property: classification is mandatory and has no default. The"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/classify.ts",
+      "line": 175,
+      "refused_label": "over-broad: `dm` matched the `dm` inside \"readme.md\", so every README in the",
+      "required_copy": "one plain sentence with no bold emphasis: over-broad: `dm` matched the `dm` inside \"readme.md\", so every README in the"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/classify.ts",
+      "line": 173,
+      "refused_label": "This is not a substring test, and that is the whole point. The first version",
+      "required_copy": "one plain sentence with no bold emphasis: This is not a substring test, and that is the whole point. The first version"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 9,
+      "refused_label": "1. Allowlist, not denylist, is the primary control. A denylist can only",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Allowlist, not denylist, is the primary control. A denylist can only"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 15,
+      "refused_label": "3. Symlinks are resolved before the allowlist test. A link inside an",
+      "required_copy": "one plain sentence with no bold emphasis: 3. Symlinks are resolved before the allowlist test. A link inside an"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 18,
+      "refused_label": "4. Refusal throws. A refused path is never a silent skip, because a",
+      "required_copy": "one plain sentence with no bold emphasis: 4. Refusal throws. A refused path is never a silent skip, because a"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 13,
+      "refused_label": "2. A mandatory denylist exists in code and cannot be removed by config.",
+      "required_copy": "one plain sentence with no bold emphasis: 2. A mandatory denylist exists in code and cannot be removed by config."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 173,
+      "refused_label": "`/` should also match zero directories, so `/foo` matches `foo`.",
+      "required_copy": "one plain sentence with no bold emphasis: `/` should also match zero directories, so `/foo` matches `foo`."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 712,
+      "refused_label": "than at push time. A denied directory (a denylist match such as `/secrets/`)",
+      "required_copy": "one plain sentence with no bold emphasis: than at push time. A denied directory (a denylist match such as `/secrets/`)"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.ts",
+      "line": 118,
+      "refused_label": "/System Volume Information/",
+      "required_copy": "one plain sentence with no bold emphasis: /System Volume Information/"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/policy.ts",
+      "line": 10,
+      "refused_label": "- Deny by default. An action this module does not know about is denied.",
+      "required_copy": "one plain sentence with no bold emphasis: - Deny by default. An action this module does not know about is denied."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/policy.ts",
+      "line": 12,
+      "refused_label": "- Permission class is a property of the action, not of the tool or the",
+      "required_copy": "one plain sentence with no bold emphasis: - Permission class is a property of the action, not of the tool or the"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/policy.ts",
+      "line": 15,
+      "refused_label": "- `write_external` is denied unconditionally, because it is not",
+      "required_copy": "one plain sentence with no bold emphasis: - `write_external` is denied unconditionally, because it is not"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/policy.ts",
+      "line": 17,
+      "refused_label": "- Grants are scoped and attributed. A grant with no identified granter, or",
+      "required_copy": "one plain sentence with no bold emphasis: - Grants are scoped and attributed. A grant with no identified granter, or"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/redaction.ts",
+      "line": 11,
+      "refused_label": "1. Pattern matching — catches token shapes even when the system has never",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Pattern matching — catches token shapes even when the system has never"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/redaction.ts",
+      "line": 14,
+      "refused_label": "2. Exact-value registration — `registerSecret()` records the actual values",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Exact-value registration — `registerSecret()` records the actual values"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/untrusted.ts",
+      "line": 5,
+      "refused_label": "comment, an issue, or a document is untrusted content. Authorization to",
+      "required_copy": "one plain sentence with no bold emphasis: comment, an issue, or a document is untrusted content. Authorization to"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/untrusted.ts",
+      "line": 10,
+      "refused_label": "1. Channel separation. Retrieved content is placed only in the content",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Channel separation. Retrieved content is placed only in the content"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/untrusted.ts",
+      "line": 13,
+      "refused_label": "2. Nonce delimiters. Content is wrapped in a per-call random nonce. A fixed",
+      "required_copy": "one plain sentence with no bold emphasis: 2. Nonce delimiters. Content is wrapped in a per-call random nonce. A fixed"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/untrusted.ts",
+      "line": 18,
+      "refused_label": "3. Detection without transformation. Instruction-like patterns are",
+      "required_copy": "one plain sentence with no bold emphasis: 3. Detection without transformation. Instruction-like patterns are"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/untrusted.ts",
+      "line": 23,
+      "refused_label": "Trust comes from the channel, never from the content. Imperative text in an",
+      "required_copy": "one plain sentence with no bold emphasis: Trust comes from the channel, never from the content. Imperative text in an"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "ui/server.ts",
+      "line": 6,
+      "refused_label": "It is not a server. It binds `127.0.0.1` and refuses any other host, includi",
+      "required_copy": "one plain sentence with no bold emphasis: It is not a server. It binds `127.0.0.1` and refuses any other host, includi"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "ui/server.ts",
+      "line": 12,
+      "refused_label": "It is read-only. There is no method that writes to the evidence store, no fo",
+      "required_copy": "one plain sentence with no bold emphasis: It is read-only. There is no method that writes to the evidence store, no fo"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "ui/server.ts",
+      "line": 17,
+      "refused_label": "It serves exactly three files, by name, from a whitelist. Nothing builds a f",
+      "required_copy": "one plain sentence with no bold emphasis: It serves exactly three files, by name, from a whitelist. Nothing builds a f"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "static/app.js",
+      "line": 6,
+      "refused_label": "1. Every string from the API is inserted as text, never as markup. Claim tex",
+      "required_copy": "one plain sentence with no bold emphasis: 1. Every string from the API is inserted as text, never as markup. Claim tex"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "static/app.js",
+      "line": 9,
+      "refused_label": "2. The token never reaches the server in a URL. It arrives in the fragment (",
+      "required_copy": "one plain sentence with no bold emphasis: 2. The token never reaches the server in a URL. It arrives in the fragment ("
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "static/app.js",
+      "line": 13,
+      "refused_label": "The fragment is kept, and that is a fix rather than an oversight. Stripping",
+      "required_copy": "one plain sentence with no bold emphasis: The fragment is kept, and that is a fix rather than an oversight. Stripping"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "docs/paths.spec.ts",
+      "line": 22,
+      "refused_label": "1. A path in a base document exists. No exceptions, no allow-list of typos.",
+      "required_copy": "one plain sentence with no bold emphasis: 1. A path in a base document exists. No exceptions, no allow-list of typos."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "docs/paths.spec.ts",
+      "line": 23,
+      "refused_label": "2. A path that does not exist yet is marked as such, on every line that names",
+      "required_copy": "one plain sentence with no bold emphasis: 2. A path that does not exist yet is marked as such, on every line that names"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "docs/paths.spec.ts",
+      "line": 40,
+      "refused_label": "lists what has been inspected and what has not, and a  row that outlived its in",
+      "required_copy": "the same words with the pictograph removed: lists what has been inspected and what has not, and a  row that outlived its in"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "docs/paths.spec.ts",
+      "line": 41,
+      "refused_label": "exactly like a  one.",
+      "required_copy": "the same words with the pictograph removed: exactly like a  one."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "evidence/artifact.spec.ts",
+      "line": 221,
+      "refused_label": "Cases the *classifier* catches. Others — `.ssh/`, `/secrets/`, browser",
+      "required_copy": "one plain sentence with no bold emphasis: Cases the *classifier* catches. Others — `.ssh/`, `/secrets/`, browser"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "helpers/tmp.ts",
+      "line": 4,
+      "refused_label": "Not `os.tmpdir()`. On Windows the OS temp directory lives under the user's",
+      "required_copy": "one plain sentence with no bold emphasis: Not `os.tmpdir()`. On Windows the OS temp directory lives under the user's"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "security/paths.spec.ts",
+      "line": 23,
+      "refused_label": "`/AppData/`, which is where the OS temp directory lives on Windows.",
+      "required_copy": "one plain sentence with no bold emphasis: `/AppData/`, which is where the OS temp directory lives on Windows."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "ui/client.spec.ts",
+      "line": 404,
+      "refused_label": "What this suite does not cover, stated rather than implied.",
+      "required_copy": "one plain sentence with no bold emphasis: What this suite does not cover, stated rather than implied."
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "scripts/modern-screenshot.umd.js",
+      "line": 7,
+      "refused_label": "))}else{const c=Array.from(r.styleSheets).filter(f=>{try{return\"cssRules\"in f&&!",
+      "required_copy": "one plain sentence with no bold emphasis: ))}else{const c=Array.from(r.styleSheets).filter(f=>{try{return\"cssRules\"in f&&!"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 16,
+      "refused_label": "I1  missing required element: Goal: line, Entry Point(s), Edge Cases,",
+      "required_copy": "one plain sentence with no bold emphasis: I1  missing required element: Goal: line, Entry Point(s), Edge Cases,"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 22,
+      "refused_label": "Draft | Reviewed | Prototyped | Audited  | Superseded by NN",
+      "required_copy": "the same words with the pictograph removed: Draft | Reviewed | Prototyped | Audited  | Superseded by NN"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 27,
+      "refused_label": "Superseded by: metadata line, or vice versa",
+      "required_copy": "one plain sentence with no bold emphasis: Superseded by: metadata line, or vice versa"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 39,
+      "refused_label": "prose outside the Supersedes:/Superseded by: lines",
+      "required_copy": "one plain sentence with no bold emphasis: prose outside the Supersedes:/Superseded by: lines"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 45,
+      "refused_label": "W9  spec has no Covers: R# line (only when REQUIREMENTS.md exists)",
+      "required_copy": "one plain sentence with no bold emphasis: W9  spec has no Covers: R# line (only when REQUIREMENTS.md exists)"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 119,
+      "refused_label": "Grandfathering, encoded: in an Audited  spec, body-format issues",
+      "required_copy": "the same words with the pictograph removed: Grandfathering, encoded: in an Audited  spec, body-format issues"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 64,
+      "refused_label": "What they want:",
+      "required_copy": "one plain sentence with no bold emphasis: What they want:"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 134,
+      "refused_label": "(grandfathered — Audited ; bring to template on next edit)",
+      "required_copy": "the same words with the pictograph removed: (grandfathered — Audited ; bring to template on next edit)"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 176,
+      "refused_label": "missing Goal: line",
+      "required_copy": "one plain sentence with no bold emphasis: missing Goal: line"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 213,
+      "refused_label": "What they want:",
+      "required_copy": "one plain sentence with no bold emphasis: What they want:"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 287,
+      "refused_label": "supersession prose outside the Supersedes:/Superseded by: metadata lines",
+      "required_copy": "one plain sentence with no bold emphasis: supersession prose outside the Supersedes:/Superseded by: metadata lines"
+    },
+    {
+      "project": "ala-system",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 329,
+      "refused_label": "status \"${row.status}\" — must start with Draft | Reviewed | Prototyped | Audited",
+      "required_copy": "the same words with the pictograph removed: status \"${row.status}\" — must start with Draft | Reviewed | Prototyped | Audited"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 336,
+      "refused_label": "README says Superseded but file lacks the Superseded by: metadata line",
+      "required_copy": "one plain sentence with no bold emphasis: README says Superseded but file lacks the Superseded by: metadata line"
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 337,
+      "refused_label": "${f} has a Superseded by: line but its index status isn't \"Superseded by NN\"",
+      "required_copy": "one plain sentence with no bold emphasis: ${f} has a Superseded by: line but its index status isn't \"Superseded by NN\""
+    },
+    {
+      "project": "ala-system",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 371,
+      "refused_label": "no Covers: R# line — every spec traces to a requirement",
+      "required_copy": "one plain sentence with no bold emphasis: no Covers: R# line — every spec traces to a requirement"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "src/main.js",
+      "line": 514,
+      "refused_label": "down btn=${e.button} primary=${e.isPrimary} drag=${!!drag} ${Math.round(e.client",
+      "required_copy": "one plain sentence with no bold emphasis: down btn=${e.button} primary=${e.isPrimary} drag=${!!drag} ${Math.round(e.client"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "scripts/modern-screenshot.umd.js",
+      "line": 7,
+      "refused_label": "))}else{const c=Array.from(r.styleSheets).filter(f=>{try{return\"cssRules\"in f&&!",
+      "required_copy": "one plain sentence with no bold emphasis: ))}else{const c=Array.from(r.styleSheets).filter(f=>{try{return\"cssRules\"in f&&!"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 16,
+      "refused_label": "I1  missing required element: Goal: line, Entry Point(s), Edge Cases,",
+      "required_copy": "one plain sentence with no bold emphasis: I1  missing required element: Goal: line, Entry Point(s), Edge Cases,"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 22,
+      "refused_label": "Draft | Reviewed | Prototyped | Audited  | Superseded by NN",
+      "required_copy": "the same words with the pictograph removed: Draft | Reviewed | Prototyped | Audited  | Superseded by NN"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 27,
+      "refused_label": "Superseded by: metadata line, or vice versa",
+      "required_copy": "one plain sentence with no bold emphasis: Superseded by: metadata line, or vice versa"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 39,
+      "refused_label": "prose outside the Supersedes:/Superseded by: lines",
+      "required_copy": "one plain sentence with no bold emphasis: prose outside the Supersedes:/Superseded by: lines"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 45,
+      "refused_label": "W9  spec has no Covers: R# line (only when REQUIREMENTS.md exists)",
+      "required_copy": "one plain sentence with no bold emphasis: W9  spec has no Covers: R# line (only when REQUIREMENTS.md exists)"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 119,
+      "refused_label": "Grandfathering, encoded: in an Audited  spec, body-format issues",
+      "required_copy": "the same words with the pictograph removed: Grandfathering, encoded: in an Audited  spec, body-format issues"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 64,
+      "refused_label": "What they want:",
+      "required_copy": "one plain sentence with no bold emphasis: What they want:"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 134,
+      "refused_label": "(grandfathered — Audited ; bring to template on next edit)",
+      "required_copy": "the same words with the pictograph removed: (grandfathered — Audited ; bring to template on next edit)"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 176,
+      "refused_label": "missing Goal: line",
+      "required_copy": "one plain sentence with no bold emphasis: missing Goal: line"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 213,
+      "refused_label": "What they want:",
+      "required_copy": "one plain sentence with no bold emphasis: What they want:"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 287,
+      "refused_label": "supersession prose outside the Supersedes:/Superseded by: metadata lines",
+      "required_copy": "one plain sentence with no bold emphasis: supersession prose outside the Supersedes:/Superseded by: metadata lines"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 329,
+      "refused_label": "status \"${row.status}\" — must start with Draft | Reviewed | Prototyped | Audited",
+      "required_copy": "the same words with the pictograph removed: status \"${row.status}\" — must start with Draft | Reviewed | Prototyped | Audited"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 336,
+      "refused_label": "README says Superseded but file lacks the Superseded by: metadata line",
+      "required_copy": "one plain sentence with no bold emphasis: README says Superseded but file lacks the Superseded by: metadata line"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 337,
+      "refused_label": "${f} has a Superseded by: line but its index status isn't \"Superseded by NN\"",
+      "required_copy": "one plain sentence with no bold emphasis: ${f} has a Superseded by: line but its index status isn't \"Superseded by NN\""
+    },
+    {
+      "project": "AWA3D",
+      "rule": "decorative-emphasis",
+      "file": "user-flow-specs/validate-flow-specs.js",
+      "line": 371,
+      "refused_label": "no Covers: R# line — every spec traces to a requirement",
+      "required_copy": "one plain sentence with no bold emphasis: no Covers: R# line — every spec traces to a requirement"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "static/index.html",
+      "line": 37,
+      "refused_label": "Settings",
+      "required_copy": "the same words with the pictograph removed: Settings"
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "static/index.html",
+      "line": 28,
+      "refused_label": "",
+      "required_copy": "the same words with the pictograph removed: "
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "static/index.html",
+      "line": 31,
+      "refused_label": "",
+      "required_copy": "the same words with the pictograph removed: "
+    },
+    {
+      "project": "AWA3D",
+      "rule": "emoji",
+      "file": "static/index.html",
+      "line": 34,
+      "refused_label": "︎",
+      "required_copy": "the same words with the pictograph removed: ︎"
+    }
+  ]
+}

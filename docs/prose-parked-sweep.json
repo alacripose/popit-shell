@@ -1,0 +1,110 @@
+{
+  "schema": "popit.prose-parked-sweep/1",
+  "generated_at": "2026-11-30T02:14:00Z",
+  "sweep_receipt": "portal-shell/artifacts/receipts/prose-sweep.json",
+  "rule": "the mission forbids committing or pushing in a tree with no remote, or one whose delivery it does not cover; the edits stay in place with this receipt",
+  "trees": [
+    {
+      "project": "deadlock-model-forge",
+      "root": "<home>/Documents/deadlock-model-forge",
+      "remotes": [
+        "origin"
+      ],
+      "delivery": "parked: remote origin exists, but the mission covers popit-shell delivery only",
+      "changed_count": 37,
+      "changed_files": [
+        " M AGENTS-INDEX.md",
+        " M AGENTS-LOG.md",
+        " M AGENTS.md",
+        " M forge/clipbake.py",
+        " M forge/meshbuild.py",
+        " M forge/modeldoc.py",
+        " M ledger/ledger.jsonl",
+        " M tools/agents_audit.py"
+      ]
+    },
+    {
+      "project": "db-mc-indev",
+      "root": "<home>/Documents/db-mc-indev",
+      "remotes": [],
+      "delivery": "parked: the tree has no remote, so there is nowhere to land the commit",
+      "changed_count": 201,
+      "changed_files": [
+        " M AGENTS.md",
+        " M DECISIONS.md",
+        " M README.md",
+        " M STATUS.md",
+        " M artifacts/client/deadlock-port-frame.png",
+        " M artifacts/client/deadlock-port-frame.ppm",
+        " M docs/ARCHITECTURE.md",
+        " M docs/DEADLOCK-PORT.md"
+      ]
+    },
+    {
+      "project": "portal-shell",
+      "root": "F:/Documents/portal-shell",
+      "remotes": [],
+      "delivery": "parked: the tree has no remote, so there is nowhere to land the commit",
+      "changed_count": 5,
+      "changed_files": [
+        " M AGENTS.md",
+        " M artifacts/receipts/prose-sweep.json",
+        " M prose-baseline.json",
+        " M tools/prose_sweep.py",
+        " M tools/ui_prose.py"
+      ]
+    },
+    {
+      "project": "AWA3D",
+      "root": "F:/Documents/AWA3D",
+      "remotes": [],
+      "delivery": "parked: the tree has no remote, so there is nowhere to land the commit",
+      "changed_count": 6,
+      "changed_files": [
+        " M AGENTS.md",
+        " M client/js/scenes.js",
+        " M client/src/main.js",
+        " M godot_demo/hyperskill-semantic-diffusion-prototype",
+        " M prose-baseline.json",
+        " M tools/cdp.mjs"
+      ]
+    },
+    {
+      "project": "ala-system",
+      "root": "F:/Documents/ala-system",
+      "remotes": [],
+      "delivery": "parked: the tree has no remote, so there is nowhere to land the commit",
+      "changed_count": 4,
+      "changed_files": [
+        " M AGENTS.md",
+        " M prose-baseline.json",
+        " M src/security/policy.ts",
+        " M src/ui/static/app.css"
+      ]
+    },
+    {
+      "project": "income-engine",
+      "root": "F:/Documents/income-engine",
+      "remotes": [],
+      "delivery": "parked: the tree has no remote, so there is nowhere to land the commit",
+      "changed_count": 0,
+      "changed_files": []
+    },
+    {
+      "project": "brass-meridian",
+      "root": "F:/Documents/brass-meridian",
+      "remotes": [
+        "origin"
+      ],
+      "delivery": "parked: remote origin exists, but the mission covers popit-shell delivery only",
+      "changed_count": 3,
+      "changed_files": [
+        " M AGENTS.md",
+        " M prose-baseline.json",
+        " M src/styles.css"
+      ]
+    }
+  ],
+  "popit_shell": "the only tree the mission covers; its repaired copy, register, ratchet and probe are committed and pushed there",
+  "note": "Roots are written relative to the account home, so the receipt can be committed."
+}

@@ -147,12 +147,13 @@ def main() -> int:
         pairs = json.loads(pairs_body)
         check("player-pairs-served", status == 200 and len(pairs.get("pairs", [])) == 37,
               f"{len(pairs.get('pairs', []))} player colours")
-        status, phone_html, _ = get(port, "/phone.html")
+        refused_status, _, _ = get(port, "/phone.html")
+        status, phone_html, _ = get(port, "/phone.html?embedded=1")
         phone_text = phone_html.decode("utf-8")
-        check("external-phone-surface", status == 200
+        check("external-phone-surface", status == 200 and refused_status == 409
               and all(marker in phone_text for marker in
                       ('id="agents-screen"', 'id="call-sheet"', 'id="call-audio"')),
-              "agents screen and incoming call sheet")
+              "agents screen and incoming call sheet, served only inside the springboard frame")
         status, phone_js, _ = get(port, "/phone-calls.js")
         check("external-phone-module", status == 200
               and b"PopitAgents" in phone_js and b"/api/toast/external/incoming" in phone_js,
@@ -454,8 +455,9 @@ def main() -> int:
         status, landing_body, _ = get(port, "/")
         landing = landing_body.decode("utf-8", "replace") if isinstance(landing_body, bytes) else landing_body
         check("root-is-the-springboard", status == 200
-              and "SPRINGBOARD" in landing and "class=\"toast\"" not in landing,
-              "the LAN root is the phone home, not the desk wrapped in a shell")
+              and 'id="springboard"' in landing and 'springboard-frame' in landing
+              and 'id="app-grid"' not in landing,
+              "the LAN root is the agent window carrying the springboard frame, not a standalone home")
         check("surface-audit-gates-packages",
               "app-ui-audit" in (ROOT / "app_package.py").read_text(encoding="utf-8")
               and "/api/toast/ui-audit" in (ROOT / "toast.py").read_text(encoding="utf-8")
@@ -463,7 +465,7 @@ def main() -> int:
               "a package is signed only after its surface measures clean")
         phone_js = (ROOT / "ui" / "phone.js").read_text(encoding="utf-8")
         check("springboard-is-the-phone-home", 'id="springboard"' in html
-              and 'data-src="/phone.html"' in html and 'id="app-grid"' not in html
+              and 'data-src="/phone.html?embedded=1"' in html and 'id="app-grid"' not in html
               and "setSurface" in js and 'data.source !== "popit-springboard"' in js
               and '/api/toast/apps' in phone_js and 'data-package-identity' in phone_js
               and 'label: "Commons"' not in phone_js

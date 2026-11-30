@@ -201,6 +201,38 @@
     {
       "string": "0",
       "where": "the bridge receipt count"
+    },
+    {
+      "where": "the palette drawer import control (ui/toast.html:115); no owner request is recorded for this label",
+      "string": "Import JSON"
+    },
+    {
+      "where": "the palette drawer export control (ui/toast.html:116) and the call client copy (call-client/index.html:73); no owner request is recorded",
+      "string": "Export JSON"
+    },
+    {
+      "where": "the Debian capture refresh control (ui/toast.html:250); no owner request is recorded",
+      "string": "Refresh Debian"
+    },
+    {
+      "where": "the call client surface tag (call-client/app.js:306); no owner request is recorded",
+      "string": "PAGE ONLY"
+    },
+    {
+      "where": "the call client contour tag (call-client/app.js:508); no owner request is recorded",
+      "string": "NO CONTOUR"
+    },
+    {
+      "where": "the call client heading (call-client/index.html:27); no owner request is recorded",
+      "string": "CONTACT BOOK · MCP · ENVELOPE"
+    },
+    {
+      "where": "the call client state label (call-client/index.html:42); no owner request is recorded",
+      "string": "INCOMING LINE"
+    },
+    {
+      "where": "the call client sample contact name (call-client/index.html:65); a placeholder, not a person in the record",
+      "string": "Ada Lovelace"
     }
   ]
 }

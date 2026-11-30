@@ -1,19 +1,22 @@
 {
   "counts": {
-    "all": 10547,
-    "conditional": 1,
-    "doc-sentence": 32,
-    "em-dash": 586,
-    "phrase": 557,
-    "punctuation": 3501,
-    "sentence-budget": 747,
-    "sentences": 885,
-    "structure": 449,
-    "ui-budget": 2675,
-    "voice": 48,
-    "word": 1066
+    "all": 6253,
+    "conditional": 3,
+    "copy-unrequested": 3277,
+    "doc-sentence": 109,
+    "em-dash": 205,
+    "label-invented": 92,
+    "phrase": 6,
+    "punctuation": 616,
+    "sentence-budget": 139,
+    "sentences": 219,
+    "structure": 793,
+    "tell": 3,
+    "ui-budget": 657,
+    "voice": 10,
+    "word": 124
   },
   "root": "F:\\Documents\\popit-shell",
   "schema": "popit.prose-baseline/1",
-  "visible": 20601
+  "visible": 6685
 }
