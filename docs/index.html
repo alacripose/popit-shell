@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>popit-shell on Debian 13</title>
 <meta name="description" content="This machine scores the repository 65 in band amber">
-<meta name="openlock-build" content="7aaad8cbd6">
+<meta name="openlock-build" content="13626bac1d">
 <style>
   :root {
     --paper: #d9c9a6;
@@ -139,7 +139,7 @@
         <tr><td>Stars and axes</td><td>6 over 9</td></tr>
         <tr><td>Machine score</td><td>65 in band amber</td></tr>
       </table>
-      <p class="caption">The reading is e7b7059e307f over three routes</p>
+      <p class="caption">The reading is 466a92d3813b over three routes</p>
     </div>
   </section>
 
@@ -184,7 +184,7 @@ python shell.py</pre>
   // The assets are named by their own bytes, so a page and the module it asks for cannot be from
   // two different builds: a fresh page never pairs with a module an old visit left in the cache.
   import { loadContour, fillContours } from "./contour.js?v=3b495f8b5e";
-  await loadContour("./contour.json?v=70a236b701");
+  await loadContour("./contour.json?v=57eac3ff2a");
   fillContours(document);
   // Every surface is measured again when its box changes, exactly as the shell does it.
   const again = () => fillContours(document);

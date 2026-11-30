@@ -24,6 +24,13 @@
       "fill": "the contour material layer",
       "padding": "4px",
       "radius": "0",
+      "motion": {
+        "transition": "color, background and transform over var(--t-fast), the settings window's own timing tokens",
+        "hover": "transform: translateY(-1px), ink to var(--title)",
+        "press": "the lift returns to rest while the pointer is down",
+        "pressed": "aria-pressed true reads var(--emphasis) for the frame stroke",
+        "reduced": "no transition and no lift under prefers-reduced-motion"
+      },
       "note": "the plus button is a contour card; a rectangular border on it is a second shape"
     }
   }

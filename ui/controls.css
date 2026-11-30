@@ -1,4 +1,4 @@
-/* popit-controls/1 — generated from app_base.CONTROLS blake3:5bf565dbd555ba4ad07d3d58f214673d28986ac1a4999a426d0ccfc7f1cfe238
+/* popit-controls/1 — generated from app_base.CONTROLS blake3:d91fd0dff428f8b25b61c89f1f7821fba3dee2fdec818c5105c0a817a0ce6ff7
    Every app links this and paints its buttons with it. A local padding, motion or
    pressed state on a button is divergence; the audit reads the app sheets for it. */
 :root {
@@ -30,6 +30,9 @@
 #dpi-up:hover {
   transform: var(--control-lift);
   color: var(--title);
+}
+#dpi-up:active {
+  transform: none;
 }
 #dpi-up:focus-visible {
   outline: 1px solid var(--emphasis);

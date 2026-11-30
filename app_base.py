@@ -241,6 +241,12 @@ def controls_css() -> str:
         "  transform: var(--control-lift);\n"
         "  color: var(--title);\n"
         "}\n"
+        # The press is part of the button's motion, not only its hover: the lift returns to rest
+        # while the pointer is down, and a pressed control reads the emphasis ink on its frame.
+        f"{PINNED_CONTROL}:active {{\n"
+        "  transform: none;\n"
+        "}\n"
+
         f"{PINNED_CONTROL}:focus-visible {{\n"
         f"  outline: {focus['outline']};\n"
         f"  outline-offset: {focus['offset']};\n"
