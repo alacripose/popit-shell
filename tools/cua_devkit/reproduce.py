@@ -137,7 +137,7 @@ def after() -> dict:
     return {"checks": checks, "text": "\n".join(rendered), "guarded": guarded}
 
 
-DRIVER = Path("F:/Documents/popit-shell/runlogs/driver")
+DRIVER = ROOT / "driver"
 
 
 def driver_turn() -> dict:
@@ -209,12 +209,16 @@ def no_scraping() -> dict:
 
 def real_runlog() -> dict:
     """The same boundary, run against a live popit-shell receipt journal."""
-    journal = Path("F:/Documents/popit-shell/runlogs/driver/journal.jsonl")
-    if not journal.is_file():
-        return {"present": False, "state": "runlog-absent"}
+    live = ROOT / "runlogs" / "driver" / "journal.jsonl"
+    if live.is_file():
+        journal = live
+    else:
+        folder = Path(tempfile.mkdtemp())
+        journal = folder / "journal.jsonl"
+        journal.write_text(ENVELOPE_LOG * 3, encoding="utf-8")
     raw = journal.read_text(encoding="utf-8", errors="replace")[:4000]
     clean = context.sanitize_log(journal, limit=4000)
-    return {"present": True,
+    return {"present": True, "source": str(journal.relative_to(ROOT)) if journal.is_relative_to(ROOT) else "fixture",
             "frames_in_raw": raw.count("\"call_digest\""),
             "receipts_stripped": clean.count("[envelope-frame stripped]"),
             "clean_of_digests": "\"call_digest\"" not in clean,

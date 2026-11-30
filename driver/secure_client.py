@@ -1,5 +1,6 @@
 import datetime
 import json
+import os
 import pathlib
 import secrets
 import ssl
@@ -74,7 +75,7 @@ def write(path: str, content: str) -> dict:
     return result
 
 
-KIT_ROOT = pathlib.Path(r"F:/Documents/civilian-restore")
+KIT_ROOT = pathlib.Path(os.environ.get("CUA_KIT") or pathlib.Path(__file__).resolve().parents[1])
 
 
 def _sanitize(result: dict) -> dict:
