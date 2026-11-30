@@ -1,0 +1,25 @@
+{
+  "schema": "popit.prose-ratchet-status/1",
+  "generated_at": "2026-11-30T01:08:57Z",
+  "measured_by": "python tools/ui_prose.py --family --json, run from the portal-shell checkout on 2026-11-30",
+  "checker": "portal-shell/tools/ui_prose.py (the family checker; its home path stays on the machine that scanned)",
+  "checked": 12,
+  "regressed": 12,
+  "passed": 0,
+  "held": 0,
+  "failing": [
+    "AWA3D",
+    "ala-system",
+    "alacripose-landing",
+    "brass-meridian",
+    "db-mc-indev",
+    "deadlock-model-forge",
+    "income-engine",
+    "laya-cua-agent",
+    "mako-ios6",
+    "mc3-client13",
+    "popit-shell",
+    "portal-shell"
+  ],
+  "note": "The verdict, not the evidence: the machine receipt artifacts/receipts/prose-ratchet.json names every project string and home path and is not committed. This file is read by the gate so a runner cannot skip the check."
+}

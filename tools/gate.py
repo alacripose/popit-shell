@@ -1355,32 +1355,42 @@ def main(argv: list[str]) -> int:
         family_body = json.loads(family_receipt.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         family_body = {}
-    # The family checkout sits beside this one, which is how every other family tool finds it.
+        # The family checkout sits beside this one, which is how every other family tool finds it.
     checker_now = ROOT.parent / "portal-shell" / "tools" / "ui_prose.py"
     fresh_enough = (family_receipt.is_file() and checker_now.is_file()
                     and family_receipt.stat().st_mtime >= checker_now.stat().st_mtime)
-    failed_projects = sorted(name for name, row in (family_body.get("projects") or {}).items()
-                             if (row or {}).get("state") != "passed")
+    # The machine receipt names every project's strings and home paths, so it stays on the host
+    # that scanned. docs/prose-ratchet-status.json is the same verdict with those paths removed,
+    # so a runner reads the verdict the machine recorded instead of skipping the check.
+    status_path = ROOT / "docs" / "prose-ratchet-status.json"
+    status_body: dict = {}
+    try:
+        status_body = json.loads(status_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        status_body = {}
+    numbers = family_body or status_body
+    failed_projects = sorted(name for name, row in (numbers.get("projects") or {}).items()
+                             if (row or {}).get("state") != "passed") \
+        or [str(name) for name in (status_body.get("failing") or [])]
+    agreement = True
+    if family_body and status_body:
+        agreement = (int(status_body.get("checked") or 0) == int(family_body.get("checked") or 0)
+                     and int(status_body.get("regressed") or 0) == int(family_body.get("regressed") or 0))
     family_detail = (f"the family prose ratchet reads "
-                     f"{int(family_body.get('checked') or 0)} checked, "
-                     f"{int(family_body.get('regressed') or 0)} regressed"
+                     f"{int(numbers.get('checked') or 0)} checked, "
+                     f"{int(numbers.get('regressed') or 0)} regressed"
                      + (f": {', '.join(failed_projects)}" if failed_projects else "")
-                     + ("" if fresh_enough else"; the receipt is stale against the checker"))
-    if checker_now.is_file():
-        check(
-            "family-prose-ratchet",
-            "every family project is held by its own prose ratchet, none regressed",
-            bool(family_body) and int(family_body.get("checked") or 0) >= 11
-            and int(family_body.get("regressed") or 0) == 0 and fresh_enough,
-            "artifacts/receipts/prose-ratchet.json",
-            family_detail,
-        )
-    else:
-        host_bound(
-            "family-prose-ratchet",
-            "every family project is held by its own prose ratchet, none regressed",
-            "the family checkout that writes the receipt is not on this host",
-        )
+                     + ("; the receipt is stale against the checker"
+                        if checker_now.is_file() and not fresh_enough else "")
+                     + ("" if agreement else "; the status file disagrees with the receipt"))
+    check(
+        "family-prose-ratchet",
+        "every family project is held by its own prose ratchet, none regressed",
+        bool(numbers) and int(numbers.get("checked") or 0) >= 11
+        and int(numbers.get("regressed") or 0) == 0 and fresh_enough and agreement,
+        "artifacts/receipts/prose-ratchet.json + docs/prose-ratchet-status.json",
+        family_detail,
+    )
     check(
         "app-windows-are-delivered-over-https",
         "every window route loads the TLS origin; bare http is a refusal, not a fallback",
