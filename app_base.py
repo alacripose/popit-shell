@@ -98,26 +98,32 @@ CONTROLS = {
     "schema": "popit.controls/1",
     "source": ("ui/toast.html #dpi-up — the settings window's plus button; footprint, fill,\n"
                "hover and pressed read from `.settings-row button` in ui/toast.css"),
-    "padding": "4px",
+    # The shared buttons keep the look they had before the pin was read from the endpoint: a
+    # rectangle is the wrong silhouette for the plus, not for every control in the family.
+    "padding": "3px",
     "paddingTight": "1px 4px",
-    "minHeight": "",
-    # The plus button has no border and no radius of its own. Its frame is the contour's frame
-    # stroke and its silhouette is the clip contour.js writes onto it from the shape authority,
-    # so a rectangular border here would be a second shape laid over the measured one.
-    "border": "0",
+    "minHeight": "29px",
+    "border": "1px solid var(--line)",
     "radius": "0",
     "silhouette": "clip-path: var(--clip)",
     "contour": "card",
-    "fill": "the contour-material layer",
-    "background": "none",
+    "background": "rgba(0, 0, 0, 0.20)",
     "ink": "var(--text)",
     "gap": "4px",
-    "motion": ("color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), "
-               "background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-pop)"),
+    # The timings are pinned here with fallbacks. The settings window defines --t-fast and the
+    # eases on its own panel, so a control in another window used to resolve an undefined token,
+    # drop its transition and sit still; motion now travels with the pin, not with the surface.
+    "motion": ("color var(--control-t-fast) var(--control-ease-out), "
+               "border-color var(--control-t-fast) var(--control-ease-out), "
+               "background var(--control-t-fast) var(--control-ease-out), "
+               "transform var(--control-t-fast) var(--control-ease-pop)"),
+    "timing": {"fast": "var(--t-fast, 120ms)",
+               "easeOut": "var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1))",
+               "easePop": "var(--ease-pop, cubic-bezier(0.22, 1.18, 0.36, 1))"},
     "hover": {"lift": "translateY(-1px)", "border": "var(--emphasis)",
-              "background": "rgba(255, 255, 255, 0.10)"},
-    "pressed": {"border": "var(--primary)", "background": "var(--primary)",
-                "ink": "var(--on-bubble)"},
+              "background": "rgba(255, 255, 255, 0.09)"},
+    "pressed": {"border": "var(--primary)", "background": "rgba(255, 255, 255, 0.12)",
+                "ink": "var(--title)"},
     "focus": {"outline": "1px solid var(--emphasis)", "offset": "2px"},
 }
 # The plus button is the pinned control. Its selector names that one element and nothing else, so
@@ -227,12 +233,13 @@ def controls_css() -> str:
     # The pinned control is drawn, not boxed: the contour clip contour.js writes onto it is its
     # silhouette, the frame stroke is its edge, and the material layer is its fill. Nothing here
     # reaches a material row, the DPI row or the motion row, because the selector names one id.
+    plus = contour_control("plus")
     plus_block = (
         f"{PINNED_CONTROL} {{\n"
-        f"  padding: {CONTROLS['padding']};\n"
-        f"  border: {CONTROLS['border']};\n"
-        f"  background: {CONTROLS['background']};\n"
-        f"  color: {CONTROLS['ink']};\n"
+        f"  padding: {plus.get('padding') or CONTROLS['padding']};\n"
+        f"  border: 0;\n"
+        f"  background: none;\n"
+        f"  color: var(--text);\n"
         f"  cursor: pointer;\n"
         f"  transition: var(--control-motion);\n"
         f"  clip-path: var(--clip);\n"
@@ -266,6 +273,9 @@ def controls_css() -> str:
         f"  --control-ink: {CONTROLS['ink']};\n"
         f"  --control-gap: {CONTROLS['gap']};\n"
         f"  --control-radius: {CONTROLS['radius']};\n"
+        f"  --control-t-fast: {CONTROLS['timing']['fast']};\n"
+        f"  --control-ease-out: {CONTROLS['timing']['easeOut']};\n"
+        f"  --control-ease-pop: {CONTROLS['timing']['easePop']};\n"
         f"  --control-motion: {CONTROLS['motion']};\n"
         f"  --control-lift: {hover['lift']};\n"
         f"  --control-hover-border: {hover['border']};\n"

@@ -1,22 +1,25 @@
-/* popit-controls/1 — generated from app_base.CONTROLS blake3:d91fd0dff428f8b25b61c89f1f7821fba3dee2fdec818c5105c0a817a0ce6ff7
+/* popit-controls/1 — generated from app_base.CONTROLS blake3:1de1cbe23ae67b5157c06cc102995c51838ba7e02861678355dabf56b47e8bff
    Every app links this and paints its buttons with it. A local padding, motion or
    pressed state on a button is divergence; the audit reads the app sheets for it. */
 :root {
-  --control-padding: 4px;
+  --control-padding: 3px;
   --control-padding-tight: 1px 4px;
-  --control-min-height: auto;
-  --control-border: 0;
-  --control-background: none;
+  --control-min-height: 29px;
+  --control-border: 1px solid var(--line);
+  --control-background: rgba(0, 0, 0, 0.20);
   --control-ink: var(--text);
   --control-gap: 4px;
   --control-radius: 0;
-  --control-motion: color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-pop);
+  --control-t-fast: var(--t-fast, 120ms);
+  --control-ease-out: var(--ease-out, cubic-bezier(0.22, 0.68, 0.28, 1));
+  --control-ease-pop: var(--ease-pop, cubic-bezier(0.22, 1.18, 0.36, 1));
+  --control-motion: color var(--control-t-fast) var(--control-ease-out), border-color var(--control-t-fast) var(--control-ease-out), background var(--control-t-fast) var(--control-ease-out), transform var(--control-t-fast) var(--control-ease-pop);
   --control-lift: translateY(-1px);
   --control-hover-border: var(--emphasis);
-  --control-hover-background: rgba(255, 255, 255, 0.10);
+  --control-hover-background: rgba(255, 255, 255, 0.09);
   --control-pressed-border: var(--primary);
-  --control-pressed-background: var(--primary);
-  --control-pressed-ink: var(--on-bubble);
+  --control-pressed-background: rgba(255, 255, 255, 0.12);
+  --control-pressed-ink: var(--title);
 }
 #dpi-up {
   padding: 4px;
@@ -55,6 +58,7 @@
 .agent-button,
 .voice-button {
   padding: var(--control-padding);
+  min-height: var(--control-min-height);
   border: var(--control-border);
   background: var(--control-background);
   color: var(--control-ink);
