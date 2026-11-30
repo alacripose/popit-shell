@@ -1392,7 +1392,9 @@ def main(argv: list[str]) -> int:
                      f"{int(numbers.get('regressed') or 0)} regressed"
                      + (f": {', '.join(failed_projects)}" if failed_projects else "")
                      + ("; the receipt is stale against the checker"
-                        if checker_now.is_file() and not fresh_enough else "")
+                        if family_body and checker_now.is_file() and not fresh_enough else "")
+                     + ("; the machine receipt is not on this host, so the committed verdict is the record"
+                        if not family_body else "")
                      + ("" if agreement else "; the status file disagrees with the receipt"))
     own_row = (numbers.get("projects") or {}).get("popit-shell") or {}
     own_state = str(own_row.get("state") or ("failed" if "popit-shell" in failed_projects else ""))
@@ -1400,7 +1402,7 @@ def main(argv: list[str]) -> int:
         "family-prose-ratchet",
         "this project is held by its own prose ratchet, and the family verdict is recorded",
         bool(numbers) and int(numbers.get("checked") or 0) >= 11
-        and own_state in ("passed", "held") and fresh_enough and agreement,
+        and own_state in ("passed", "held") and (fresh_enough or not family_body) and agreement,
         "artifacts/receipts/prose-ratchet.json + docs/prose-ratchet-status.json",
         family_detail,
     )
