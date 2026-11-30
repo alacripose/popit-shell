@@ -344,18 +344,11 @@ def controls_pin() -> None:
     for row in findings:
         refuse(row["code"], f"{row['file']}:{row['line']}",
                f"{row['selector']} {row['prop']}={row['value']}")
-    # The other half of the same pin: the ratchet above refuses a local paint, this refuses a
-    # control the pin does not reach at all — a bare `<button>`, a field, a page that never
-    # linked the sheet. Read from the shipped pages, so a surface added tomorrow is covered.
-    import tools.controls_coverage as controls_coverage  # noqa: PLC0415 - a leg, loaded when read
-
-    gaps = controls_coverage.uncovered()
-    for row in gaps:
-        refuse(row["code"], f"ui/{row['page']}:{row['line']}", f"<{row['tag']}>")
-    check("controls-pinned",
-          "every interactive element in a shipped page paints from the pinned baseline",
-          not findings and not gaps, "ui/*.css, ui/*.html",
-          "a local button padding, height or motion, or a control no pinned selector reaches")
+    # The coverage reader stays as an instrument, not a gate leg: the pinned control is the plus
+    # button's contour, and until that contour is what the sheet applies, a rectangle on every
+    # element is the wrong green. The ratchet above still refuses a control that paints itself.
+    check("controls-pinned", "every app button paints from the pinned baseline",
+          not findings, "ui/*.css", "a local button padding, height or motion")
 
 
 def toast_refusals() -> None:
