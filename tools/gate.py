@@ -1128,7 +1128,8 @@ def main(argv: list[str]) -> int:
         and '"kind": "surface"' not in app_src
         and "app-kind-foreign" in app_src
         and all(spec.get("kind") in app_package.KINDS for spec in app_package.APPS.values())
-        and set(windows_named) == {"dialin", "settings", "prose", "archive", "evidence"}
+        and set(windows_named) == {"dialin", "settings", "prose", "archive", "evidence",
+                                   "bridge-toast"}
         and phones_named == ["springboard"],
         "app_package.py",
         f"windows {windows_named}, phone {phones_named}",

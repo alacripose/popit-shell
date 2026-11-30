@@ -165,6 +165,20 @@ APPS = {
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
                   "ui-audit.js", "chrome.js"),
     },
+    "bridge-toast": {
+        "kind": "window",
+        "entry": "toast.html",
+        "window": "popit-settings-package",
+        "launch": "/toast.html?window=bridge-toast",
+        "title": "Bridge toast",
+        "summary": "the Steam login handoff on the minimized bridge surface",
+        "pages": ["login"],
+        "adds": ["steam login handoff", "wish receipt", "secure bridge link"],
+        "regions": REGIONS,
+        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
+                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
+                  "ui-audit.js", "chrome.js", "bridge-toast.html"),
+    },
     "springboard": {
         "kind": "phone",
         "entry": "phone.html",
@@ -449,7 +463,7 @@ class AppPackages:
             return []
         return [str(row.get("id")) for row in rows if row.get("id")]
 
-    def publish(self, name: str, driver: str = "") -> dict:
+    def publish(self, name: str, driver: str = "", second: tuple | None = None) -> dict:
         """Sign the app's current files and keep the package beside the settings ones."""
         _ = _spec(name)
         with self.lock:
@@ -508,6 +522,20 @@ class AppPackages:
                 "signature_algorithm": envelope.SIGNATURE_ALGORITHM,
             }
             record["signature"] = envelope.sign_payload(record, self.key)
+            if second:
+                signer, key_path, public_key = second
+                if not envelope.trusted(public_key, trust_path=self.trust_path):
+                    raise Refused("app-dual-untrusted",
+                                  f"{name}: {signer} is not in the trust registry")
+                unsigned = {key: value for key, value in record.items() if key != "signature"}
+                record["signatures"] = [
+                    {"signer": "popit-publisher", "public_key": self.public_key,
+                     "signature": record["signature"],
+                     "algorithm": envelope.SIGNATURE_ALGORITHM},
+                    {"signer": signer, "public_key": public_key,
+                     "signature": envelope.sign_payload(unsigned, key_path),
+                     "algorithm": envelope.SIGNATURE_ALGORITHM},
+                ]
             (target / "signature.json").write_text(
                 json.dumps(record, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
                 encoding="utf-8")
@@ -735,11 +763,29 @@ class AppPackages:
         public_key = str(record.get("public_key") or "")
         # The signature is over the record without its own signature field, exactly as the
         # settings publisher signs its record.
-        unsigned = {key: value for key, value in record.items() if key != "signature"}
+        unsigned = {key: value for key, value in record.items()
+                    if key not in ("signature", "signatures")}
         if not envelope.verify_payload(unsigned, signature, public_key):
             raise Refused("app-signature", name)
         if not envelope.trusted(public_key, trust_path=self.trust_path):
             raise Refused("app-untrusted", name)
+        signatures = record.get("signatures")
+        if signatures:
+            if not isinstance(signatures, list) or len(signatures) < 2:
+                raise Refused("app-dual-required", f"{name}: two signatures are required")
+            dual_unsigned = {key: value for key, value in record.items()
+                             if key not in ("signature", "signatures")}
+            seen = set()
+            for item in signatures:
+                dual_public = str(item.get("public_key") or "")
+                if not envelope.verify_payload(dual_unsigned, str(item.get("signature") or ""),
+                                               dual_public):
+                    raise Refused("app-dual-signature", f"{name}: {item.get('signer')}")
+                if not envelope.trusted(dual_public, trust_path=self.trust_path):
+                    raise Refused("app-dual-untrusted", f"{name}: {item.get('signer')}")
+                seen.add(dual_public)
+            if len(seen) < 2:
+                raise Refused("app-dual-distinct", f"{name}: one key signed twice")
         return {
             "app": name,
             "verified": True,
@@ -763,6 +809,8 @@ class AppPackages:
             "public_key": public_key,
             "signature": signature,
             "signature_algorithm": record.get("signature_algorithm", ""),
+            "dual_signed": bool(signatures),
+            "signers": [str(item.get("signer") or "") for item in (signatures or [])],
         }
 
     def document(self, name: str) -> dict:

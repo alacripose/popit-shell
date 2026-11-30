@@ -22,7 +22,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs" / "app-store.json"
 KINDS = ("window", "phone")
-NAMES = ("dialin", "settings", "prose", "springboard", "archive", "evidence")
+NAMES = ("dialin", "settings", "prose", "springboard", "archive", "evidence", "bridge-toast")
 
 
 def fetch(path: str, port: int) -> tuple[int, dict]:
@@ -90,6 +90,7 @@ def main() -> int:
                             "cache clean"],
                 "evidence": ["evidence root state", "copy receipts", "recorded assets",
                              "backup act"],
+                "bridge-toast": ["steam login handoff", "wish receipt", "secure bridge link"],
             }[name],
         })
     for name, row in (registry.get("foreign") or {}).items():

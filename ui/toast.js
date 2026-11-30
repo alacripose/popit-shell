@@ -3401,6 +3401,17 @@ async function main() {
   if (new URLSearchParams(location.search).get("window") === "evidence") {
     popitSession.boot("evidence").catch(() => popitSession.say("evidence-refused"));
   }
+  if (new URLSearchParams(location.search).get("window") === "bridge-toast") {
+    document.body.dataset.windowMode = "bridge-toast";
+    const bridgePanel = $("#bridge-toast-panel");
+    if (bridgePanel) bridgePanel.hidden = false;
+    attach("bridge-toast", { identitySelector: "#package-identity" })
+      .then((doc) => {
+        if (!doc) { refuseWindow("bridge-toast"); return; }
+        nameWindow(doc, "bridge-toast", "bridge-toast");
+      })
+      .catch(() => refuseWindow("bridge-toast"));
+  }
   await poll();
   if (typeof EventSource !== "undefined") {
     const events = new EventSource("/api/toast/events");

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Popit bridge toast</title>
+<link rel="stylesheet" href="/contour-theme.css">
+<link rel="stylesheet" href="/toast.css">
+<link rel="stylesheet" href="/settings.css">
+<link rel="stylesheet" href="/controls.css">
+</head>
+<body data-popit="popit-bridge-toast">
+<header>
+  <h1>Popit bridge</h1>
+  <span class="mono" id="origin"></span>
+  <span class="pill" id="transport">https</span>
+</header>
+<div class="stack">
+  <section class="toast" id="bridge-toast">
+    <div class="row"><span class="title">Bridge</span><span class="pill" id="bridge-state">reading</span></div>
+    <div class="body" id="bridge-body">Hand the Steam login to Debian</div>
+    <div class="quiet" id="bridge-target">target not set</div>
+  </section>
+
+  <section class="toast" id="wish-toast">
+    <div class="row"><span class="title">Wish</span><span class="pill" id="wish-state">none</span></div>
+    <div class="body">A wish is adopted as a task</div>
+    <div class="quiet">It carries no authority and executes nothing</div>
+    <div class="quiet" id="wish-body">no wish on this bridge yet</div>
+    <div class="actions"><button id="wish-button">Submit wish</button></div>
+  </section>
+
+  <section class="toast" id="login-toast">
+    <div class="row"><span class="title">Steam login</span><span class="pill" id="login-state">ready</span></div>
+    <div class="body">The values are sent once to the Debian receiver</div>
+    <div class="quiet">This page never stores them</div>
+    <form id="login-form" autocomplete="off">
+      <label for="account">account</label>
+      <input id="account" name="account" type="text" spellcheck="false" autocomplete="username">
+      <label for="password">password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password">
+      <label for="guard">steam guard</label>
+      <input id="guard" name="guard" type="text" inputmode="numeric" autocomplete="one-time-code">
+      <div class="actions">
+        <button class="primary" type="submit" id="send-button">Send to Debian</button>
+        <button type="button" id="clear-button">Clear</button>
+      </div>
+    </form>
+    <pre id="login-result"></pre>
+  </section>
+
+  <section class="toast" id="receipt-toast">
+    <div class="row"><span class="title">Receipts</span><span class="pill" id="receipt-count">0</span></div>
+    <pre id="receipts">none</pre>
+  </section>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const origin = location.origin;
+$("origin").textContent = origin;
+
+async function state() {
+  const answer = await fetch("/api/state", {cache: "no-store"});
+  return answer.json();
+}
+
+function paint(data) {
+  $("transport").textContent = data.https ? "https · tls" : "http";
+  $("transport").className = "pill ok";
+  $("bridge-state").textContent = data.debian ? "target set" : "target absent";
+  $("bridge-state").className = "pill " + (data.debian ? "ok" : "");
+  $("bridge-target").textContent = data.debian ? ("debian " + data.debian + " · cert " + (data.tls?.cert || "")) : "target not set (--debian)";
+  if (data.wish) {
+    $("wish-state").textContent = data.wish.answer?.code || "accepted";
+    $("wish-state").className = "pill ok";
+    $("wish-body").textContent = data.wish.task_id + " · " + (data.wish.answer?.request || "");
+    $("wish-toast").className = "toast good";
+  }
+  const receipts = data.receipts || [];
+  $("receipt-count").textContent = String(receipts.length);
+  $("receipts").textContent = receipts.length
+    ? receipts.slice(-4).map(r => r.at + "  " + r.kind + "  " + (r.code || r.status || r.accepted || "")).join("\n")
+    : "none";
+  if (data.window) {
+    $("bridge-state").title = JSON.stringify(data.window);
+  }
+}
+
+async function submitWish() {
+  const envelope = {
+    schema: "popit.wish/1",
+    sender: "bridge toast",
+    scope: "popit-shell/bridge-toast",
+    speech_act: "request",
+    content: {
+      intent: "build",
+      request: "Deliver a separate bridge toast app with the Steam login controls over https."
+    },
+    expiry: new Date(Date.now() + 4 * 3600 * 1000).toISOString(),
+    provenance: {source: "bridge-toast", project: "popit-shell", session: "bridge", authority: "none"}
+  };
+  const answer = await fetch("/api/wish", {method: "POST", headers: {"Content-Type": "application/json"},
+                                           body: JSON.stringify(envelope)});
+  const body = await answer.json();
+  if (body.ok) {
+    $("wish-state").textContent = body.code;
+    $("wish-state").className = "pill ok";
+    $("wish-body").textContent = body.task_id + " · " + body.request;
+    $("wish-toast").className = "toast good";
+  } else {
+    $("wish-state").textContent = body.refusal || "refused";
+    $("wish-state").className = "pill bad";
+  }
+  paint(await state());
+}
+
+$("wish-button").addEventListener("click", submitWish);
+
+$("login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  $("login-state").textContent = "sending";
+  $("login-state").className = "pill";
+  $("login-result").textContent = "";
+  const payload = {
+    account: $("account").value,
+    password: $("password").value,
+    guard: $("guard").value
+  };
+  const answer = await fetch("/api/login", {method: "POST", headers: {"Content-Type": "application/json"},
+                                            body: JSON.stringify(payload)});
+  const body = await answer.json();
+  $("login-result").textContent = JSON.stringify(body, null, 2);
+  if (body.ok) {
+    $("login-state").textContent = "sent";
+    $("login-state").className = "pill ok";
+    $("login-toast").className = "toast good";
+    $("password").value = ""; $("guard").value = "";
+  } else {
+    $("login-state").textContent = body.refusal || "refused";
+    $("login-state").className = "pill bad";
+    $("login-toast").className = "toast bad";
+  }
+  paint(await state());
+});
+
+$("clear-button").addEventListener("click", () => {
+  $("password").value = ""; $("guard").value = ""; $("login-result").textContent = "";
+});
+
+state().then(paint);
+setInterval(() => state().then(paint), 4000);
+</script>
+</body>
+</html>

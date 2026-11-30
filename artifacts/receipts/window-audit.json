@@ -1,31 +1,46 @@
 {
   "schema": "popit.window-audit/1",
-  "at": "2026-11-25T20:12:13+00:00",
+  "at": "2026-11-30T00:07:16+00:00",
   "checks": [
     {
       "check": "popit-surface",
       "ok": true,
-      "detail": "port 60589"
+      "detail": "port 59194"
     },
     {
       "check": "report-schema",
       "ok": true,
-      "detail": "3 rows"
+      "detail": "6 rows"
     },
     {
       "check": "window-measured-dialin",
-      "ok": true,
-      "detail": "passed \u00b7 app-dialin@97 \u00b7 360x664 \u00b7 no refusal \u00b7 at 2026-11-25T20:11:35Z"
+      "ok": false,
+      "detail": "route-needs-measurement-window \u00b7 at \u2014"
     },
     {
       "check": "window-measured-settings",
-      "ok": true,
-      "detail": "passed \u00b7 app-settings@88 \u00b7 360x664 \u00b7 no refusal \u00b7 at 2026-11-25T20:11:40Z"
+      "ok": false,
+      "detail": "route-needs-measurement-window \u00b7 at \u2014"
     },
     {
       "check": "window-measured-springboard",
-      "ok": true,
-      "detail": "passed \u00b7 app-springboard@67 \u00b7 347x574 \u00b7 no refusal \u00b7 at 2026-11-25T20:11:49Z"
+      "ok": false,
+      "detail": "pending \u00b7 app-springboard@107 \u00b7 590x917 \u00b7 no refusal \u00b7 at 2026-11-26T06:51:18Z"
+    },
+    {
+      "check": "window-measured-prose",
+      "ok": false,
+      "detail": "route-needs-measurement-window \u00b7 at \u2014"
+    },
+    {
+      "check": "window-measured-archive",
+      "ok": false,
+      "detail": "route-needs-measurement-window \u00b7 at \u2014"
+    },
+    {
+      "check": "window-measured-evidence",
+      "ok": false,
+      "detail": "route-needs-measurement-window \u00b7 at \u2014"
     },
     {
       "check": "store-rejects-bridge",
@@ -34,25 +49,25 @@
     },
     {
       "check": "springboard-hidden-until-painted",
-      "ok": true,
-      "detail": "{\"pending\": \"true\", \"src\": \"http://127.0.0.1:5207/phone.html?uiaudit=1&app=springboard\", \"origin\": \"http://127.0.0.1:5207\", \"painted\": false"
+      "ok": false,
+      "detail": "null"
     },
     {
       "check": "springboard-frame-is-the-signed-package",
-      "ok": true,
-      "detail": "frame app-springboard@67+blake3:c0656b6bbf989604281062e99b212995bfc3440c4dc4b48ca8693a58e3f42014 \u00b7 theme popit-settings@275 vs package app-springboard@67+blake3:c0656b6bbf989604281062e99b212995bfc3440c4dc4b48ca8693a58e3f42014"
+      "ok": false,
+      "detail": "frame \u2014 vs package app-springboard@107+blake3:5a0ff6fd415ddbdb629b81e8c10b9b472b99776a358f160cdcaca5b588a2e357"
     },
     {
       "check": "springboard-is-the-only-launcher",
-      "ok": true,
-      "detail": "1 frame(s), 0 extra launcher(s)"
+      "ok": false,
+      "detail": "None frame(s), None extra launcher(s)"
     },
     {
       "check": "springboard-revealed-after-paint",
-      "ok": true,
-      "detail": "{\"pending\": \"false\", \"ready\": \"true\", \"src\": \"http://127.0.0.1:5207/phone.html?uiaudit=1&app=springboard\", \"origin\": \"http://127.0.0.1:5207\""
+      "ok": false,
+      "detail": "null"
     }
   ],
-  "passed": 10,
-  "failed": 0
+  "passed": 3,
+  "failed": 10
 }

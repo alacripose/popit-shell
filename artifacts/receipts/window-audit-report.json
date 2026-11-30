@@ -1,42 +1,82 @@
 {
   "schema": "popit.window-audit/1",
-  "generated_at": "2026-11-25T20:11:33+00:00",
+  "generated_at": "2026-11-30T00:03:46+00:00",
   "shell": "http://127.0.0.1:5207",
   "rows": [
     {
       "app": "dialin",
-      "state": "passed",
-      "detail": "passed \u00b7 app-dialin@97 \u00b7 360x924 \u00b7 no refusal",
-      "audit": "passed",
-      "revision": 97,
-      "at": "2026-11-25T20:09:55Z",
+      "state": "refused",
+      "detail": "pending \u00b7 app-dialin@177 \u00b7 619x468 \u00b7 no refusal",
+      "audit": "pending",
+      "revision": 177,
+      "at": "2026-11-27T18:38:39Z",
       "findings": 0,
       "refusal": "",
       "act": "open /dialin in the delivered window with ?uiaudit=1&app=dialin"
     },
     {
       "app": "settings",
-      "state": "passed",
-      "detail": "passed \u00b7 app-settings@88 \u00b7 360x481 \u00b7 no refusal",
-      "audit": "passed",
-      "revision": 88,
-      "at": "2026-11-25T20:10:01Z",
+      "state": "refused",
+      "detail": "pending \u00b7 app-settings@165 \u00b7 400x823 \u00b7 no refusal",
+      "audit": "pending",
+      "revision": 165,
+      "at": "2026-11-27T19:00:07Z",
       "findings": 0,
       "refusal": "",
       "act": "open /settings in the delivered window with ?uiaudit=1&app=settings"
     },
     {
       "app": "springboard",
-      "state": "passed",
-      "detail": "passed \u00b7 app-springboard@67 \u00b7 347x574 \u00b7 no refusal",
-      "audit": "passed",
-      "revision": 67,
-      "at": "2026-11-25T20:10:21Z",
+      "state": "refused",
+      "detail": "pending \u00b7 app-springboard@107 \u00b7 590x917 \u00b7 no refusal",
+      "audit": "pending",
+      "revision": 107,
+      "at": "2026-11-26T06:51:18Z",
       "findings": 0,
       "refusal": "",
       "act": "open /springboard in the delivered window with ?uiaudit=1&app=springboard"
+    },
+    {
+      "app": "prose",
+      "state": "refused",
+      "detail": "pending \u00b7 app-prose@87 \u00b7 400x823 \u00b7 no refusal",
+      "audit": "pending",
+      "revision": 87,
+      "at": "2026-11-27T18:58:24Z",
+      "findings": 0,
+      "refusal": "",
+      "act": "open /prose in the delivered window with ?uiaudit=1&app=prose"
+    },
+    {
+      "app": "archive",
+      "state": "refused",
+      "detail": "pending \u00b7 app-archive@20 \u00b7 619x468 \u00b7 no refusal",
+      "audit": "pending",
+      "revision": 20,
+      "at": "2026-11-27T18:43:40Z",
+      "findings": 0,
+      "refusal": "",
+      "act": "open /archive in the delivered window with ?uiaudit=1&app=archive"
+    },
+    {
+      "app": "evidence",
+      "state": "refused",
+      "detail": "pending \u00b7 app-evidence@19 \u00b7 1115x842 \u00b7 no refusal",
+      "audit": "pending",
+      "revision": 19,
+      "at": "2026-11-27T18:56:39Z",
+      "findings": 0,
+      "refusal": "",
+      "act": "open /evidence in the delivered window with ?uiaudit=1&app=evidence"
     }
   ],
-  "refused": [],
+  "refused": [
+    "dialin",
+    "settings",
+    "springboard",
+    "prose",
+    "archive",
+    "evidence"
+  ],
   "live": true
 }

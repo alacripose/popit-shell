@@ -2,22 +2,205 @@
   "schema": "popit.prose-requests/1",
   "note": "The words this desk was asked to carry. A drawn label outside this list was written by an editor, not asked for by the owner, and the family checker refuses it by name.",
   "requests": [
-    { "text": "Popit", "where": "the shell's own name" },
-    { "text": "DialIn", "where": "the owner's name for the call desk" },
-    { "text": "Springboard", "where": "the owner's name for the tile surface" },
-    { "text": "Civilians", "where": "the owner's name for the lanes' life desk" },
-    { "text": "Axis", "where": "the owner's name for the camera service" },
-    { "text": "Commons", "where": "the lane that addresses every live lane" },
-    { "text": "Session Archive", "where": "the owner's name for the file index window" },
-    { "text": "Settings", "where": "the header control" },
-    { "text": "Pin", "where": "the header control" },
-    { "text": "Close", "where": "the header control" },
-    { "text": "Call", "where": "a participant control" },
-    { "text": "End", "where": "a participant control" },
-    { "text": "Answer", "where": "the incoming line control" },
-    { "text": "Hang up", "where": "the owner's word for closing a line" },
-    { "text": "Call back", "where": "the owner's word for a returned call" },
-    { "text": "Windows", "where": "the live window list" },
-    { "text": "Shell", "where": "the shell's own probe row" }
+    {
+      "where": "the shell's own name",
+      "string": "Popit"
+    },
+    {
+      "where": "the owner's name for the call desk",
+      "string": "DialIn"
+    },
+    {
+      "where": "the owner's name for the tile surface",
+      "string": "Springboard"
+    },
+    {
+      "where": "the owner's name for the lanes' life desk",
+      "string": "Civilians"
+    },
+    {
+      "where": "the owner's name for the camera service",
+      "string": "Axis"
+    },
+    {
+      "where": "the lane that addresses every live lane",
+      "string": "Commons"
+    },
+    {
+      "where": "the owner's name for the file index window",
+      "string": "Session Archive"
+    },
+    {
+      "where": "the header control",
+      "string": "Settings"
+    },
+    {
+      "where": "the header control",
+      "string": "Pin"
+    },
+    {
+      "where": "the header control",
+      "string": "Close"
+    },
+    {
+      "where": "a participant control",
+      "string": "Call"
+    },
+    {
+      "where": "a participant control",
+      "string": "End"
+    },
+    {
+      "where": "the incoming line control",
+      "string": "Answer"
+    },
+    {
+      "where": "the owner's word for closing a line",
+      "string": "Hang up"
+    },
+    {
+      "where": "the owner's word for a returned call",
+      "string": "Call back"
+    },
+    {
+      "where": "the live window list",
+      "string": "Windows"
+    },
+    {
+      "where": "the shell's own probe row",
+      "string": "Shell"
+    },
+    {
+      "string": "Popit bridge toast",
+      "where": "the signed bridge window title"
+    },
+    {
+      "string": "Popit bridge",
+      "where": "the bridge window heading"
+    },
+    {
+      "string": "Bridge toast",
+      "where": "the bridge window heading"
+    },
+    {
+      "string": "Bridge login",
+      "where": "the SpringBoard tile"
+    },
+    {
+      "string": "Hand the Steam login to Debian",
+      "where": "the bridge one job"
+    },
+    {
+      "string": "A wish is adopted as a task",
+      "where": "the bridge wish rule"
+    },
+    {
+      "string": "It carries no authority and executes nothing",
+      "where": "the bridge wish rule"
+    },
+    {
+      "string": "The values are sent once to the Debian receiver",
+      "where": "the bridge login rule"
+    },
+    {
+      "string": "This page never stores them",
+      "where": "the bridge login rule"
+    },
+    {
+      "string": "Open secure bridge",
+      "where": "the bridge link"
+    },
+    {
+      "string": "secure surface",
+      "where": "the bridge status line"
+    },
+    {
+      "string": "Steam login",
+      "where": "the bridge login section"
+    },
+    {
+      "string": "Submit wish",
+      "where": "the bridge wish control"
+    },
+    {
+      "string": "Send to Debian",
+      "where": "the bridge login control"
+    },
+    {
+      "string": "Clear",
+      "where": "the bridge login control"
+    },
+    {
+      "string": "ready",
+      "where": "the bridge login state"
+    },
+    {
+      "string": "target not set",
+      "where": "the bridge target state"
+    },
+    {
+      "string": "target set",
+      "where": "the bridge target state"
+    },
+    {
+      "string": "no wish on this bridge yet",
+      "where": "the bridge wish state"
+    },
+    {
+      "string": "https",
+      "where": "the bridge transport pill"
+    },
+    {
+      "string": "http",
+      "where": "the bridge transport pill"
+    },
+    {
+      "string": "wish",
+      "where": "the bridge wish section"
+    },
+    {
+      "string": "reading",
+      "where": "the bridge state"
+    },
+    {
+      "string": "none",
+      "where": "the bridge empty state"
+    },
+    {
+      "string": "account",
+      "where": "the bridge login field"
+    },
+    {
+      "string": "password",
+      "where": "the bridge login field"
+    },
+    {
+      "string": "steam guard",
+      "where": "the bridge login field"
+    },
+    {
+      "string": "Receipts",
+      "where": "the bridge receipt section"
+    },
+    {
+      "string": "sending",
+      "where": "the bridge login state"
+    },
+    {
+      "string": "sent",
+      "where": "the bridge login state"
+    },
+    {
+      "string": "refused",
+      "where": "the bridge refusal state"
+    },
+    {
+      "string": "Bridge",
+      "where": "the bridge section title"
+    },
+    {
+      "string": "0",
+      "where": "the bridge receipt count"
+    }
   ]
 }

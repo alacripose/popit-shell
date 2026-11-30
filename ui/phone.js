@@ -93,6 +93,7 @@ loadContour("/contour.json")
     archive: { label: "Archive", glyph: "▦" },
     evidence: { label: "Evidence", glyph: "⧉" },
     bridge: { label: "Bridge", glyph: "⇄" },
+    "bridge-toast": { label: "Bridge login", glyph: "⇥" },
   };
   // The settings tile opens the settings app package's window — the panel the desk draws —
   // never the package document page that names its revision.
@@ -101,7 +102,8 @@ loadContour("/contour.json")
   const APP_ROUTE = { settings: "/toast.html?window=settings", dialin: "/toast.html",
                       prose: "/toast.html?window=prose",
                       archive: "/toast.html?window=archive",
-                      evidence: "/toast.html?window=evidence", bridge: "/bridge.html" };
+                      evidence: "/toast.html?window=evidence", bridge: "/bridge.html",
+                      "bridge-toast": "/toast.html?window=bridge-toast" };
 
   // Every app is delivered the way the settings window is delivered: its own signed page in
   // the window that delivered the SpringBoard, not a second OS window rendering a copy.
@@ -122,7 +124,7 @@ loadContour("/contour.json")
   let appPackages = null;
 
   function shortIdentity(identity) {
-    const match = /^app-([a-z]+)@(\d+)\+blake3:([0-9a-f]{6})/.exec(identity || "");
+    const match = /^app-([a-z-]+)@(\d+)\+blake3:([0-9a-f]{6})/.exec(identity || "");
     return match ? `app-${match[1]}@${match[2]} · ${match[3]}` : "";
   }
 
