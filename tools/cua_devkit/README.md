@@ -15,6 +15,15 @@ popit-shell `runlogs/` envelope frames leaking into context taught the model the
 | `harness.py` | `kit_turn()`/`render()` produce THOUGHT / REFUSED / RUN / PROSE; `legacy_turn()`/`render_legacy()` are the pre-fix renderer. |
 | `reproduce.py` | runs five fixtures through both paths and writes the evidence. |
 
+## The family project setup baseline
+
+`setup_baseline.py` reads `app_base.PROJECT_SETUP` — the `popit.project-setup/1` record every app
+package is built against — rather than copying it, and pins the digest the kit was built against.
+A record that moved under the kit is the named refusal `project-setup-stale`; a missing field is
+`project-setup-field-empty:<names>`; an unreadable authority is `project-setup-unreadable:<error>`.
+The reproduction's `project-setup` check holds only when the record reads back with all eight
+fields and the pinned `blake3:` digest.
+
 ## Reproduce
 
 ```sh
