@@ -1,0 +1,4 @@
+Patching the report.
+```tool
+{"tool":"write_file","args":{"path":"artifacts/cua-devkit/x.md",}}
+```

@@ -1,0 +1,3 @@
+I will patch the audit and then rerun the report.
+[{"type":"json","value":{"command":"cd /f/Documents/popit-shell; python -u runlogs/driver/repair_rows.py"}}]
+}

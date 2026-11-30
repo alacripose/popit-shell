@@ -1,0 +1,7 @@
+Running the audit the quick way.
+```tool
+{"tool":"write_file","args":{"path":"artifacts/cua-devkit/inline.py","content":"python -c \"import x\""}}
+```
+```tool
+{"tool":"write_file","args":{"path":"artifacts/cua-devkit/bulk.py","content":"text = text.replace('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', 'b')\n"}}
+```
