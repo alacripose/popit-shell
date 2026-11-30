@@ -1359,6 +1359,13 @@ def main(argv: list[str]) -> int:
     checker_now = ROOT.parent / "portal-shell" / "tools" / "ui_prose.py"
     fresh_enough = (family_receipt.is_file() and checker_now.is_file()
                     and family_receipt.stat().st_mtime >= checker_now.stat().st_mtime)
+    failed_projects = sorted(name for name, row in (family_body.get("projects") or {}).items()
+                             if (row or {}).get("state") != "passed")
+    family_detail = (f"the family prose ratchet reads "
+                     f"{int(family_body.get('checked') or 0)} checked, "
+                     f"{int(family_body.get('regressed') or 0)} regressed"
+                     + (f": {', '.join(failed_projects)}" if failed_projects else "")
+                     + ("" if fresh_enough else"; the receipt is stale against the checker"))
     if checker_now.is_file():
         check(
             "family-prose-ratchet",
@@ -1366,7 +1373,7 @@ def main(argv: list[str]) -> int:
             bool(family_body) and int(family_body.get("checked") or 0) >= 11
             and int(family_body.get("regressed") or 0) == 0 and fresh_enough,
             "artifacts/receipts/prose-ratchet.json",
-            "the family prose ratchet is missing, stale, or a project regressed",
+            family_detail,
         )
     else:
         host_bound(
