@@ -118,11 +118,16 @@ def pins() -> dict:
         if name == "check" and isinstance(node.args[0], ast.Constant):
             refusals.append(str(node.args[0].value))
     run = [line.strip() for line in REQUIREMENTS.read_text(encoding="utf-8").splitlines() if line.strip()]
-    remote = subprocess.run(
-        ["git", "config", "--get", "remote.origin.url"],
-        cwd=ROOT, capture_output=True, text=True, check=False,
-    ).stdout.strip()
-    slug = remote.split("github.com")[-1].lstrip(":/").removesuffix(".git") if "github.com" in remote else ""
+    # The published slug is a pinned fact, not a property of the checkout. Reading it from the
+    # git remote made the page depend on how the tree was cloned: a clone of a local path has no
+    # github.com remote, so its build rendered empty links and the sealed copy read as stale.
+    slug = str(pin.get("repo") or "").strip().strip("/").removesuffix(".git")
+    if not slug:
+        remote = subprocess.run(
+            ["git", "config", "--get", "remote.origin.url"],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        ).stdout.strip()
+        slug = remote.split("github.com")[-1].lstrip(":/").removesuffix(".git") if "github.com" in remote else ""
     corner = pin["corner_px"]
     constants = pin["constants"]
     return {

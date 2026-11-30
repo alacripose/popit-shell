@@ -3,6 +3,7 @@
   "version": 1,
   "pinned_at": "2026-11-22",
   "authority": "contour.json, the page 9 profile, used as one nine-slice on every surface",
+  "repo": "alacripose/popit-shell",
   "constants": {
     "corner_units": 27.8,
     "units_height": 121.348,
