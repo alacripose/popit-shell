@@ -1482,6 +1482,8 @@ WINDOW_AUDIT_ROUTES = {
     # The SpringBoard is measured as its own signed app, top level in the shell's window: never
     # by reading it through the frame it is delivered in.
     "springboard": "/phone.html?embedded=1&uiaudit=1&app=springboard",
+    "desk": "/toast.html",
+    "bridge-toast": "/toast.html?window=bridge-toast&uiaudit=1&app=bridge-toast",
     "bridge": "/bridge.html?uiaudit=1&app=bridge",
     # No springboard route: the home is only ever the frame inside this window, so it is
     # measured there rather than loaded as a page of its own.
@@ -1521,6 +1523,7 @@ def window_audit(route: str) -> bool:
 # paint) and an act gets a measurement window of its own. The owner has been repainted by a
 # "choose" probe twice; this is the refusal that stops a third.
 ACTING_PROBES = ("choose", "fallback", "goHome", "openApp", "windowClose")
+MEASUREMENT = {"on": False, "app": ""}
 
 
 def window_eval(name: str, argument: object = None) -> str:
@@ -1528,7 +1531,7 @@ def window_eval(name: str, argument: object = None) -> str:
     WINDOW_EVAL_SEQ[0] += 1
     key = f"{name}-{WINDOW_EVAL_SEQ[0]}"
     WINDOW_RESULTS[key] = {"state": "queued", "value": None, "at": None}
-    if name in ACTING_PROBES:
+    if name in ACTING_PROBES and not MEASUREMENT["on"]:
         WINDOW_RESULTS[key] = {"state": "refused", "value": None, "at": time.time(),
                                "refused": "probe-act-needs-measurement-window",
                                "detail": f"{name} changes the page; the desk is not a fixture"}
@@ -2035,6 +2038,11 @@ class Handler(BaseHTTPRequestHandler):
             # An audit loads its route in the page it measures, and that page is the owner's
             # desk. The refusal is here so a caller is told no instead of being promised a
             # navigation the window will not perform.
+            if MEASUREMENT["on"]:
+                if not window_audit(route):
+                    return self.json({"ok": False, "refused": "window-absent"}, 409)
+                return self.json({"ok": True, "app": app, "route": route,
+                                  "window": "measurement"})
             return self.json({"ok": False, "app": app, "route": route,
                               "refused": "route-needs-measurement-window",
                               "detail": f"{route} would navigate the owner's desk"}, 409)
@@ -2054,6 +2062,28 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({"ok": False, "refused": error.as_dict()}, 409)
             # A passing measurement republishes the app it measured, so the shell's
             # identity returns to green without waiting for the next start.
+            published = None
+            try:
+                published = toast.apps.ensure(app)
+            except app_package.Refused as error:
+                published = {"app": app, "verified": False, "refused": error.as_dict()}
+            return self.json({"ok": True, "audit": row, "package": published})
+        if path == "/api/toast/ui-audit/observed":
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                body = json.loads(self.rfile.read(length) or b"{}")
+            except (ValueError, json.JSONDecodeError):
+                return self.json({"ok": False, "refused": "ui-audit-body"}, 400)
+            if self.client_address[0] not in ("127.0.0.1", "::1"):
+                return self.json({"ok": False, "refused": "loopback-only"}, 403)
+            app = str((body or {}).get("app") or "")
+            observed = (body or {}).get("observed")
+            if not isinstance(observed, dict) or not observed.get("digest"):
+                return self.json({"ok": False, "refused": "ui-audit-observation"}, 400)
+            try:
+                row = toast.apps.attach_observed(app, observed)
+            except app_package.Refused as error:
+                return self.json({"ok": False, "refused": error.as_dict()}, 409)
             published = None
             try:
                 published = toast.apps.ensure(app)
@@ -2885,12 +2915,15 @@ def main() -> int:
     # opens is the app window, so the measurement that signs it is taken there, in the desk's
     # one view, over the origin it pins — never in a page opened beside the app.
     parser.add_argument("--window-route", default="")
+    parser.add_argument("--measure", action="store_true")
+    parser.add_argument("--archive-port", type=int, default=5208)
     args = parser.parse_args()
+    MEASUREMENT["on"] = bool(args.measure)
 
     toast = Toast(probe_seconds=args.probe_seconds)
     server = serve(toast, args.port)
     lan_bind = args.lan_bind or lan_address()
-    archive_server = serve(toast, 5208, bind=lan_bind, archive=True)
+    archive_server = serve(toast, args.archive_port, bind=lan_bind, archive=True)
     lan_server = None
     https_server = None
     window_https = None
@@ -2961,7 +2994,7 @@ def main() -> int:
     window.setWindowFlags(Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
                           | Qt.NoDropShadowWindowHint)
     window.setAttribute(Qt.WA_TranslucentBackground, True)
-    window.setWindowTitle("Popit toast")
+    window.setWindowTitle("Popit toast · measurement" if MEASUREMENT["on"] else "Popit toast")
     view = QWebEngineView(window)
     WINDOW_VIEW["view"] = view
     # A hidden second QWebEngineView in this process killed the desk: the window process died
@@ -2987,11 +3020,19 @@ def main() -> int:
                                          "at": time.time()}
                 print(f"toast-window route-refused {first} window-not-secure ({note})", flush=True)
                 return
-            WINDOW_RESULTS[first] = {"state": "refused",
-                                     "refused": "route-needs-measurement-window",
-                                     "detail": f"{first} would navigate the owner's desk",
+            if not MEASUREMENT["on"]:
+                WINDOW_RESULTS[first] = {"state": "refused",
+                                         "refused": "route-needs-measurement-window",
+                                         "detail": f"{first} would navigate the owner's desk",
+                                         "at": time.time()}
+                print(f"toast-route-refused {first} route-needs-measurement-window", flush=True)
+                return
+            MEASUREMENT["app"] = first
+            view.load(QUrl(base + first))
+            WINDOW_RESULTS[first] = {"state": "measured",
+                                     "value": {"route": first, "window": "measurement"},
                                      "at": time.time()}
-            print(f"toast-route-refused {first} route-needs-measurement-window", flush=True)
+            print(f"toast-window route={first} measurement", flush=True)
             return
         call = "window.popitProbe && window.popitProbe[" + json.dumps(name) + "]("
         script = call + ")" if argument is None else call + json.dumps(argument) + ")"

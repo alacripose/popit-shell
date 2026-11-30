@@ -490,7 +490,7 @@ class AppPackages:
                 codes = sorted({str(row.get("code", "ui")) for row in audit["findings"]
                                 if isinstance(row, dict)})
                 raise Refused("app-ui-audit", f"{name}: " + ", ".join(codes[:6]))
-            audit_state = "passed" if audit is not None else "pending"
+            audit_state = "passed" if audit is not None and audit.get("observed") else "pending"
             manifest = {
                 "name": f"app-{name}",
                 "revision": revision,
@@ -578,7 +578,7 @@ class AppPackages:
             return self.publish(name, driver=driver)
         if record.get("ui_audit") != "passed":
             audit = self.ui_audit(name)
-            if (audit and not audit.get("findings")
+            if (audit and audit.get("observed") and not audit.get("findings")
                     and audit.get("payload_digest") == "blake3:" + blake3(payload).hexdigest()):
                 return self.publish(name, driver=driver)
         return self.document(name)
@@ -665,17 +665,38 @@ class AppPackages:
             except (OSError, json.JSONDecodeError):
                 held = {}
             apps = held.get("apps") if isinstance(held.get("apps"), dict) else {}
+            observed = report.get("observed") if isinstance(report.get("observed"), dict) else {}
             apps[name] = {
                 "payload_digest": digest,
                 "findings": [row for row in findings[:12] if isinstance(row, dict)],
                 "size": report.get("size") if isinstance(report.get("size"), dict) else {},
                 "at": iso(),
                 "schema": str(report.get("schema") or "popit.ui-audit/1"),
+                "observed": observed,
             }
             self.ui_audit_path.write_text(
                 json.dumps({"schema": "popit.ui-audit-store/1", "apps": apps},
                            indent=2, sort_keys=True) + "\n", encoding="utf-8")
         return apps[name]
+
+    def attach_observed(self, name: str, observed: dict) -> dict:
+        _ = _spec(name)
+        with self.lock:
+            try:
+                held = json.loads(self.ui_audit_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                held = {}
+            apps = held.get("apps") if isinstance(held.get("apps"), dict) else {}
+            row = apps.get(name)
+            if not isinstance(row, dict):
+                raise Refused("ui-audit-absent", f"{name}: no measurement to observe")
+            row["observed"] = dict(observed or {})
+            row["observed_at"] = iso()
+            apps[name] = row
+            self.ui_audit_path.write_text(
+                json.dumps({"schema": "popit.ui-audit-store/1", "apps": apps},
+                           indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        return row
 
     # -- verifying ----------------------------------------------------------------------
     def verify(self, name: str) -> dict:
@@ -786,6 +807,10 @@ class AppPackages:
                 seen.add(dual_public)
             if len(seen) < 2:
                 raise Refused("app-dual-distinct", f"{name}: one key signed twice")
+        audit = self.ui_audit(name) or {}
+        if record.get("ui_audit") == "passed" and not audit.get("observed"):
+            raise Refused("app-ui-audit-unobserved",
+                          f"{name}: passed names no kit observation of this surface")
         return {
             "app": name,
             "verified": True,

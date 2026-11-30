@@ -1368,3 +1368,12 @@ body[data-window-state="pending"] .toast,
 body[data-window-state="pending"] .springboard {
   visibility: hidden;
 }
+
+@media (max-width: 560px) {
+  .session-head, .session-row {
+    grid-template-columns: minmax(0, 1.4fr) 52px 60px 60px 56px minmax(0, 1.2fr);
+    gap: 4px;
+    font-size: 10px;
+  }
+  .session { padding: 10px 10px 12px; }
+}

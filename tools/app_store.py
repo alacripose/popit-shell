@@ -67,7 +67,13 @@ def main() -> int:
         if not row.get("verified"):
             refused = (row.get("refused") or {}).get("code") or "unverified"
             print(f"store-unverified: {name} is refused {refused}", file=sys.stderr)
-            return 1
+            refusals.append({"name": name, "kind": kind,
+                             "refused": {"code": refused, "detail": ""}})
+            continue
+        audit_state = str(row.get("ui_audit") or "")
+        if audit_state != "passed":
+            print(f"store-not-ready: {name} carries ui_audit {audit_state or 'absent'}",
+                  file=sys.stderr)
         rows.append({
             "name": name,
             "kind": kind,
@@ -76,8 +82,8 @@ def main() -> int:
             "regions": row.get("regions", 0),
             "identity": row.get("identity", ""),
             "revision": row.get("revision", 0),
-            "ui_audit": row.get("ui_audit", ""),
-            "verified": True,
+            "ui_audit": audit_state,
+            "verified": audit_state == "passed",
             "driver": row.get("driver", ""),
             "added_to_the_family": {
                 "dialin": ["call desk", "lane selection", "voice document", "probe log",
