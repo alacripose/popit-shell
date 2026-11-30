@@ -76,6 +76,9 @@ def main() -> int:
         except app_package.Refused as error:
             check("app-ui-audit-refuses-findings", error.code == "app-ui-audit", error.code)
         apps.record_ui_audit(APP, clean)
+        check("app-ui-audit-unobserved-keeps-pending",
+              apps.publish(APP, driver="cua-1").get("ui_audit") == "pending",
+              "a clean page report with no observation")
         # A mutation before the fleet names a driver is refused: the store has to know who
         # developed a new revision, and "nobody" is not an author.
         try:
@@ -84,9 +87,11 @@ def main() -> int:
         except app_package.Refused as error:
             no_driver = error.code
         check("app-no-driver-refused", no_driver == "app-no-driver", str(no_driver))
+        apps.attach_observed(APP, {"observer": "probe", "digest": "blake3:" + "0" * 64,
+                                   "at": app_package.iso()})
         check("app-ui-audit-passed-recorded",
               apps.publish(APP, driver="cua-1").get("ui_audit") == "passed",
-              "clean measurement recorded")
+              "clean measurement recorded with its observation")
         identity = document.get("identity", "")
         check("app-package-signed", document.get("verified") is True
               and identity.startswith(f"app-{APP}@1+")
