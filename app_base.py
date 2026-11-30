@@ -96,27 +96,57 @@ def _plain(value: object) -> object:
 # and a package built against a different baseline is refused instead of merely noticed.
 CONTROLS = {
     "schema": "popit.controls/1",
-    "source": "ui/toast.css .style-option — the settings window's material and motion choices",
-    "padding": "3px",
+    "source": ("ui/toast.html #dpi-up — the settings window's plus button; footprint, fill,\n"
+               "hover and pressed read from `.settings-row button` in ui/toast.css"),
+    "padding": "4px",
     "paddingTight": "1px 4px",
-    "minHeight": "29px",
-    "border": "1px solid var(--line)",
-    "background": "rgba(0, 0, 0, 0.20)",
+    "minHeight": "",
+    # The plus button has no border and no radius of its own. Its frame is the contour's frame
+    # stroke and its silhouette is the clip contour.js writes onto it from the shape authority,
+    # so a rectangular border here would be a second shape laid over the measured one.
+    "border": "0",
+    "radius": "0",
+    "silhouette": "clip-path: var(--clip)",
+    "contour": "card",
+    "fill": "the contour-material layer",
+    "background": "none",
     "ink": "var(--text)",
     "gap": "4px",
     "motion": ("color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), "
                "background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-pop)"),
     "hover": {"lift": "translateY(-1px)", "border": "var(--emphasis)",
-              "background": "rgba(255, 255, 255, 0.09)"},
-    "pressed": {"border": "var(--primary)", "background": "rgba(255, 255, 255, 0.12)",
-                "ink": "var(--title)"},
+              "background": "rgba(255, 255, 255, 0.10)"},
+    "pressed": {"border": "var(--primary)", "background": "var(--primary)",
+                "ink": "var(--on-bubble)"},
     "focus": {"outline": "1px solid var(--emphasis)", "offset": "2px"},
 }
+# The plus button is the pinned control. Its selector names that one element and nothing else, so
+# an app can read the pin without the sheet reaching a material row, the DPI row or the motion row.
+PINNED_CONTROL = "#dpi-up"
+
+
+def contour_control(name: str = "plus") -> dict:
+    """The control's silhouette as the contour endpoint publishes it.
+
+    `/contour.json` is the shape authority the window masks itself to and every surface clips to.
+    The plus button's outline lives there, so the pin reads it from that file instead of stating a
+    radius or a border of its own; a changed endpoint moves the pin.
+    """
+    import json  # noqa: PLC0415 - read at the moment the pin is asked for
+    import pathlib  # noqa: PLC0415
+
+    shape = json.loads((pathlib.Path(__file__).resolve().parent / "contour.json")
+                       .read_text(encoding="utf-8"))
+    return dict((shape.get("controls") or {}).get(name) or {})
+
+
+# The pin carries the endpoint's own description of the plus button, so a changed endpoint is a
+# changed pin and an app cannot paint the plus with a silhouette the endpoint does not publish.
+CONTROLS["shape"] = contour_control("plus")
 # One list, used both by the served stylesheet and by the audit that reads the app sheets.
 # The baseline reaches a control by the class that names it, never by a bare element. A rule on
-# `button` painted every settings row with an external rectangular box, and the pinned control is
-# the plus button's contour, not a rectangle. The element tiers stay empty until that contour is
-# the thing they apply; a surface that wants the pin opts in by its class.
+# `button` painted every settings row with an external rectangular box, so the element tiers are
+# empty; the plus button joins by its own id.
 CONTROL_ELEMENTS: tuple[str, ...] = ()
 FIELD_SELECTORS: tuple[str, ...] = ()
 CONTROL_SELECTORS = CONTROL_ELEMENTS + (".popit-button", ".style-option", ".theme-choice", ".settings-row button",
@@ -182,34 +212,65 @@ def controls_css() -> str:
     focus_selectors = ",\n".join(f"{name}:focus-visible" for name in CONTROL_SELECTORS)
     hover_selectors = ",\n".join(f"{name}:hover" for name in CONTROL_SELECTORS)
     pressed_selectors = ",\n".join(f'{name}[aria-pressed="true"]' for name in CONTROL_SELECTORS)
+    # The plus button carries no height floor and a zero radius: its footprint is the flex row
+    # and its silhouette is the family contour, so neither declaration is emitted.
+    base_declarations = ("  padding: var(--control-padding);\n"
+                        + ("  min-height: var(--control-min-height);\n"
+                           if CONTROLS["minHeight"] else "")
+                        + "  border: var(--control-border);\n"
+                        + ("  border-radius: var(--control-radius);\n"
+                           if CONTROLS["radius"] not in ("", "0") else "")
+                        + "  background: var(--control-background);\n"
+                        "  color: var(--control-ink);\n"
+                        "  transition: var(--control-motion);\n"
+                        "  cursor: pointer;\n")
+    # The pinned control is drawn, not boxed: the contour clip contour.js writes onto it is its
+    # silhouette, the frame stroke is its edge, and the material layer is its fill. Nothing here
+    # reaches a material row, the DPI row or the motion row, because the selector names one id.
+    plus_block = (
+        f"{PINNED_CONTROL} {{\n"
+        f"  padding: {CONTROLS['padding']};\n"
+        f"  border: {CONTROLS['border']};\n"
+        f"  background: {CONTROLS['background']};\n"
+        f"  color: {CONTROLS['ink']};\n"
+        f"  cursor: pointer;\n"
+        f"  transition: var(--control-motion);\n"
+        f"  clip-path: var(--clip);\n"
+        "}\n"
+        f"{PINNED_CONTROL}:hover {{\n"
+        "  transform: var(--control-lift);\n"
+        "  color: var(--title);\n"
+        "}\n"
+        f"{PINNED_CONTROL}:focus-visible {{\n"
+        f"  outline: {focus['outline']};\n"
+        f"  outline-offset: {focus['offset']};\n"
+        "}\n"
+        f"@media (prefers-reduced-motion: reduce) {{ {PINNED_CONTROL} {{ transition: none; }}\n"
+        f"{PINNED_CONTROL}:hover {{ transform: none; }} }}\n")
     return (
         "/* popit-controls/1 — generated from app_base.CONTROLS " + controls_digest() + "\n"
         "   Every app links this and paints its buttons with it. A local padding, motion or\n"
         "   pressed state on a button is divergence; the audit reads the app sheets for it. */\n"
         ":root {\n"
-        f'  --control-padding: {CONTROLS["padding"]};\n'
-        f'  --control-padding-tight: {CONTROLS["paddingTight"]};\n'
-        f'  --control-min-height: {CONTROLS["minHeight"]};\n'
-        f'  --control-border: {CONTROLS["border"]};\n'
-        f'  --control-background: {CONTROLS["background"]};\n'
-        f'  --control-ink: {CONTROLS["ink"]};\n'
-        f'  --control-gap: {CONTROLS["gap"]};\n'
-        f'  --control-motion: {CONTROLS["motion"]};\n'
-        f'  --control-lift: {hover["lift"]};\n'
-        f'  --control-hover-border: {hover["border"]};\n'
-        f'  --control-hover-background: {hover["background"]};\n'
-        f'  --control-pressed-border: {pressed["border"]};\n'
-        f'  --control-pressed-background: {pressed["background"]};\n'
-        f'  --control-pressed-ink: {pressed["ink"]};\n'
+        f"  --control-padding: {CONTROLS['padding']};\n"
+        f"  --control-padding-tight: {CONTROLS['paddingTight']};\n"
+        f"  --control-min-height: {CONTROLS['minHeight'] or 'auto'};\n"
+        f"  --control-border: {CONTROLS['border']};\n"
+        f"  --control-background: {CONTROLS['background']};\n"
+        f"  --control-ink: {CONTROLS['ink']};\n"
+        f"  --control-gap: {CONTROLS['gap']};\n"
+        f"  --control-radius: {CONTROLS['radius']};\n"
+        f"  --control-motion: {CONTROLS['motion']};\n"
+        f"  --control-lift: {hover['lift']};\n"
+        f"  --control-hover-border: {hover['border']};\n"
+        f"  --control-hover-background: {hover['background']};\n"
+        f"  --control-pressed-border: {pressed['border']};\n"
+        f"  --control-pressed-background: {pressed['background']};\n"
+        f"  --control-pressed-ink: {pressed['ink']};\n"
         "}\n"
+        f"{plus_block}"
         f"{selectors} {{\n"
-        "  padding: var(--control-padding);\n"
-        "  min-height: var(--control-min-height);\n"
-        "  border: var(--control-border);\n"
-        "  background: var(--control-background);\n"
-        "  color: var(--control-ink);\n"
-        "  transition: var(--control-motion);\n"
-        "  cursor: pointer;\n"
+        f"{base_declarations}"
         "}\n"
         f"{hover_selectors} {{\n"
         "  transform: var(--control-lift);\n"

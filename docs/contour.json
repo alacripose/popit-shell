@@ -14,5 +14,17 @@
     [451.29, 516.0, 447.0, 524.85, 447.0, 537.83],
     [445.05, 558.48, 445.05, 591.52, 447.0, 612.17],
     [447.0, 625.15, 451.29, 634.0, 461.43, 634.0]
-  ]
+  ],
+  "controls": {
+    "plus": {
+      "selector": "#dpi-up",
+      "surface": "card",
+      "silhouette": "the measured outline above, clipped at the control's own size",
+      "frame": "the contour frame stroke",
+      "fill": "the contour material layer",
+      "padding": "4px",
+      "radius": "0",
+      "note": "the plus button is a contour card; a rectangular border on it is a second shape"
+    }
+  }
 }

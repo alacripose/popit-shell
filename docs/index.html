@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>popit-shell on Debian 13</title>
-<meta name="description" content="This machine scores the repository 10 in band red">
-<meta name="openlock-build" content="6beb5ac208">
+<meta name="description" content="This machine scores the repository 65 in band amber">
+<meta name="openlock-build" content="7aaad8cbd6">
 <style>
   :root {
     --paper: #d9c9a6;
@@ -94,7 +94,7 @@
   <header>
     <p class="eyebrow">Debian 13 reading</p>
     <h1>CUA v2.7.3 holds 6 stars over 9 axes</h1>
-    <p class="lede">This machine scores the repository 10 in band red</p>
+    <p class="lede">This machine scores the repository 65 in band amber</p>
     <figure class="surface hero" data-contour="card">
       <img src="hero.png" alt="The pin is 7.67 by 11.00 px on 4 surfaces">
       <figcaption class="caption">The pin is 7.67 by 11.00 px on 4 surfaces</figcaption>
@@ -137,9 +137,9 @@
         <tr><td>Machine</td><td>Debian 13 CUA v2.7.3</td></tr>
         <tr><td>Gate checks</td><td>83 named</td></tr>
         <tr><td>Stars and axes</td><td>6 over 9</td></tr>
-        <tr><td>Machine score</td><td>10 in band red</td></tr>
+        <tr><td>Machine score</td><td>65 in band amber</td></tr>
       </table>
-      <p class="caption">The reading is 04a01155ca34 over three routes</p>
+      <p class="caption">The reading is e7b7059e307f over three routes</p>
     </div>
   </section>
 
@@ -184,7 +184,7 @@ python shell.py</pre>
   // The assets are named by their own bytes, so a page and the module it asks for cannot be from
   // two different builds: a fresh page never pairs with a module an old visit left in the cache.
   import { loadContour, fillContours } from "./contour.js?v=3b495f8b5e";
-  await loadContour("./contour.json?v=b6d678b1c3");
+  await loadContour("./contour.json?v=70a236b701");
   fillContours(document);
   // Every surface is measured again when its box changes, exactly as the shell does it.
   const again = () => fillContours(document);
