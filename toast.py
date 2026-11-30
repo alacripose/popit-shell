@@ -1058,6 +1058,14 @@ class Toast:
                 if answer:
                     try:
                         made = self.voice.render(profile, answer)
+                        # The owner is not the phone. The endpoint gets its WAV and the desk
+                        # monitor speaks the same line in the same profile, so a dial-in turn
+                        # is audible here too instead of only on the machine at the far end.
+                        try:
+                            self.voice.say(profile, answer)
+                            self._lane(profile, "speaking", "desk monitor + phone endpoint")
+                        except voice.Refused as error:
+                            self._line(f"voice · monitor · {error.code}", "refused")
                         result.update({
                             "answer": answer, "audio_b64": base64.b64encode(made["audio"]).decode("ascii"),
                             "audio_mime": "audio/wav", "profile": made["profile"],
