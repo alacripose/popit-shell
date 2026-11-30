@@ -666,6 +666,10 @@ class AppPackages:
                 held = {}
             apps = held.get("apps") if isinstance(held.get("apps"), dict) else {}
             observed = report.get("observed") if isinstance(report.get("observed"), dict) else {}
+            previous = apps.get(name) if isinstance(apps.get(name), dict) else {}
+            if not observed and previous.get("payload_digest") == digest \
+                    and isinstance(previous.get("observed"), dict):
+                observed = previous["observed"]
             apps[name] = {
                 "payload_digest": digest,
                 "findings": [row for row in findings[:12] if isinstance(row, dict)],
