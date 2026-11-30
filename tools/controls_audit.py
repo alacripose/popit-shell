@@ -39,12 +39,26 @@ def line_of(text: str, offset: int) -> int:
     return text.count("\n", 0, offset) + 1
 
 
+def pinned_heads() -> set[str]:
+    """The pinned selectors as bare heads, so a sheet's own rule can be matched exactly."""
+    heads = set()
+    for selector in app_base.CONTROL_SELECTORS + app_base.FIELD_SELECTORS:
+        head = selector.strip().split(":")[0]
+        heads.add(head)
+        heads.add(head.lstrip("."))
+    return heads
+
+
 def control_selector(selectors: str) -> bool:
-    """True when this rule paints a control: a button element or one of the baseline's classes."""
+    """True when this rule paints a control: a pinned selector, or a button by its name."""
+    pinned = pinned_heads()
     for part in selectors.split(","):
-        head = part.strip().lstrip(".").split()[0] if part.strip() else ""
-        head = head.split(":")[0].split("[")[0]
-        if any(word in head for word in CONTROL_WORDS):
+        head = part.strip().split()[0] if part.strip() else ""
+        head = head.split(":")[0]
+        if head in pinned or head.lstrip(".") in pinned:
+            return True
+        name = head.lstrip(".").split("[")[0]
+        if any(word in name for word in CONTROL_WORDS):
             return True
     return False
 

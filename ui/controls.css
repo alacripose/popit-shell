@@ -1,4 +1,4 @@
-/* popit-controls/1 — generated from app_base.CONTROLS blake3:d0321425fc02b409579df6dbaac84e9813d633ec7603bc5b2fcaca62cbbb8d5b
+/* popit-controls/1 — generated from app_base.CONTROLS blake3:8eb4246626fcacba0dc20b98d42d73fc88253be050b83e3a70ae425b28e4ea75
    Every app links this and paints its buttons with it. A local padding, motion or
    pressed state on a button is divergence; the audit reads the app sheets for it. */
 :root {
@@ -17,6 +17,16 @@
   --control-pressed-background: rgba(255, 255, 255, 0.12);
   --control-pressed-ink: var(--title);
 }
+button,
+[role="button"],
+select,
+summary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="file"],
+input[type="color"],
+input[type="range"],
 .popit-button,
 .style-option,
 .theme-choice,
@@ -39,6 +49,16 @@
   transition: var(--control-motion);
   cursor: pointer;
 }
+button:hover,
+[role="button"]:hover,
+select:hover,
+summary:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="file"]:hover,
+input[type="color"]:hover,
+input[type="range"]:hover,
 .popit-button:hover,
 .style-option:hover,
 .theme-choice:hover,
@@ -57,6 +77,16 @@
   border-color: var(--control-hover-border);
   background: var(--control-hover-background);
 }
+button[aria-pressed="true"],
+[role="button"][aria-pressed="true"],
+select[aria-pressed="true"],
+summary[aria-pressed="true"],
+input[type="button"][aria-pressed="true"],
+input[type="submit"][aria-pressed="true"],
+input[type="reset"][aria-pressed="true"],
+input[type="file"][aria-pressed="true"],
+input[type="color"][aria-pressed="true"],
+input[type="range"][aria-pressed="true"],
 .popit-button[aria-pressed="true"],
 .style-option[aria-pressed="true"],
 .theme-choice[aria-pressed="true"],
@@ -75,6 +105,16 @@
   background: var(--control-pressed-background);
   color: var(--control-pressed-ink);
 }
+button:focus-visible,
+[role="button"]:focus-visible,
+select:focus-visible,
+summary:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="reset"]:focus-visible,
+input[type="file"]:focus-visible,
+input[type="color"]:focus-visible,
+input[type="range"]:focus-visible,
 .popit-button:focus-visible,
 .style-option:focus-visible,
 .theme-choice:focus-visible,
@@ -93,7 +133,50 @@
   outline-offset: 2px;
 }
 [data-control-size="tight"] { padding: var(--control-padding-tight); }
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] {
+  padding: var(--control-padding);
+  min-height: var(--control-min-height);
+  border: var(--control-border);
+  background: var(--control-background);
+  color: var(--control-ink);
+  transition: var(--control-motion);
+  cursor: text;
+}
+textarea:focus-visible,
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="email"]:focus-visible,
+input[type="password"]:focus-visible,
+input[type="number"]:focus-visible,
+input[type="tel"]:focus-visible,
+input[type="url"]:focus-visible,
+input[type="date"]:focus-visible,
+input[type="time"]:focus-visible,
+input[type="datetime-local"]:focus-visible {
+  outline: 1px solid var(--emphasis);
+  outline-offset: 2px;
+}
 @media (prefers-reduced-motion: reduce) {
+button,
+[role="button"],
+select,
+summary,
+input[type="button"],
+input[type="submit"],
+input[type="reset"],
+input[type="file"],
+input[type="color"],
+input[type="range"],
 .popit-button,
 .style-option,
 .theme-choice,
@@ -108,6 +191,27 @@
 .palette-community button,
 .agent-button,
 .voice-button { transition: none; }
+textarea,
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"] { transition: none; }
+button:hover,
+[role="button"]:hover,
+select:hover,
+summary:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="file"]:hover,
+input[type="color"]:hover,
+input[type="range"]:hover,
 .popit-button:hover,
 .style-option:hover,
 .theme-choice:hover,
