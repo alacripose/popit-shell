@@ -1,5 +1,4 @@
 # Restart the Popit desk as one process.
-#
 # Run detached, never from a shell that belongs to a supervisor's own tree: killing a
 # supervisor takes its descendants with it, so a command that is itself a descendant dies
 # mid-cleanup (exit 255). Supervisors are found by command line on every process (a WMI

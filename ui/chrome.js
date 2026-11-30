@@ -1,11 +1,9 @@
 // The window chrome's last line of defence.
-//
 // A Popit window is delivered with its own script, and that script is where the bar works
 // from. When the script does not run (a package refused, a stale copy, an app with no body
 // logic), the window must still answer: settings opens the settings window, home returns to
 // the springboard, close closes, and a window whose surface is empty returns to the
 // springboard instead of showing a blank sheet.
-//
 // This file binds those four controls only when the window's own script did not take the
 // window: it reads the state the desk writes (`data-window-state="ready"`), waits, and then
 // binds as a fallback. It never rebinds a working window, so a live desk is not double-driven.

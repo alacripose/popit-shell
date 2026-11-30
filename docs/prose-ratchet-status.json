@@ -1,7 +1,7 @@
 {
   "schema": "popit.prose-ratchet-status/1",
-  "generated_at": "2026-11-30T01:08:57Z",
-  "measured_by": "python tools/ui_prose.py --family --json, run from the portal-shell checkout on 2026-11-30",
+  "generated_at": "2026-11-30T01:48:56Z",
+  "measured_by": "python tools/ui_prose.py --family --json after portal-shell/tools/prose_sweep.py --apply, 2026-11-30",
   "checker": "portal-shell/tools/ui_prose.py (the family checker; its home path stays on the machine that scanned)",
   "checked": 12,
   "regressed": 12,
@@ -21,5 +21,6 @@
     "popit-shell",
     "portal-shell"
   ],
+  "repair": "portal-shell/tools/prose_sweep.py --apply removed every comment line the checker refuses as a banner (receipt artifacts/receipts/prose-sweep.json); popit-shell own emoji and restating comment were fixed in the drawn surface and its packages were republished and re-observed",
   "note": "The verdict, not the evidence: the machine receipt artifacts/receipts/prose-ratchet.json names every project string and home path and is not committed. This file is read by the gate so a runner cannot skip the check."
 }

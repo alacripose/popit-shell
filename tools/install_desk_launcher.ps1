@@ -1,10 +1,8 @@
 # Install the desk's launcher as the only way the desk starts.
-#
 # It writes one shortcut (`Popit Desk`) in the Start Menu and on the Desktop, gives it the
 # family icon, and takes the logon watchdog out of the Startup folder: the watchdog restarted
 # a healthy desk whenever a status call took longer than its 2.5-second probe. Nothing here
 # starts or stops a desk; the shortcut is the launch path.
-#
 #   powershell -NoProfile -ExecutionPolicy Bypass -File tools\install_desk_launcher.ps1
 
 $ErrorActionPreference = 'Stop'

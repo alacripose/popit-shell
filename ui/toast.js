@@ -1775,14 +1775,14 @@ function renderContactBook(state) {
     actions.className = "contact-actions";
     const call = document.createElement("button");
     call.type = "button";
-    call.textContent = "☎";
+    call.textContent = "Call";
     call.disabled = activeNames.has(row.name);
     call.title = `Call ${row.name}`;
     call.setAttribute("aria-label", `Call ${row.name}`);
     call.addEventListener("click", (event) => { event.stopPropagation(); callParticipant(row); });
     const end = document.createElement("button");
     end.type = "button";
-    end.textContent = "✕";
+    end.textContent = "End";
     end.disabled = !activeNames.has(row.name);
     end.title = `End ${row.name}'s call`;
     end.setAttribute("aria-label", `End ${row.name}'s call`);

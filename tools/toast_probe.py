@@ -477,8 +477,9 @@ def main() -> int:
               and "scrollbar-color: var(--popit-primary" in css
               and "scrollbar-color: var(--brass)" not in css,
               "DPI track and scrollbars inherit the selected theme")
-        check("participant-glyphs", "☎" in js and "✕" in js and "End " in js,
-              "number buttons carry call and end glyphs")
+        check("participant-words", 'call.textContent = "Call"' in js and 'end.textContent = "End"' in js
+              and "☎" not in js and "✕" not in js,
+              "the participant controls carry the requested words, not glyphs")
         people = ["Buffy", "Qwen", "Ash", "Bram"]
         check("addressing-named", app._recipients("Qwen, what do you see?", people) == ["Qwen"],
               "Qwen")
