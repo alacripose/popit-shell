@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import context, harness
+from . import context, harness, setup_baseline
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "artifacts" / "cua-devkit"
@@ -131,6 +131,7 @@ def after() -> dict:
     checks["real-runlog"] = real_runlog()
     checks["driver-turn"] = driver_turn()
     checks["no-scraping"] = no_scraping()
+    checks["project-setup"] = project_setup()
     e2e = end_to_end()
     checks["end-to-end"] = e2e["checks"]
     rendered.append(f"=== end-to-end (kit) ===\n{e2e['text']}\n")
@@ -186,6 +187,18 @@ def driver_turn() -> dict:
                              and any(call["args"]["path"].endswith("driver_turn.txt")
                                      for call in executed)) else "refused",
     }
+
+
+def project_setup() -> dict:
+    """The family project setup baseline the kit was built against, read not copied."""
+    refusal = setup_baseline.refusal()
+    record = {} if refusal else setup_baseline.baseline()
+    return {"schema": record.get("schema", ""),
+            "digest": setup_baseline.PINNED_DIGEST,
+            "fields": len([name for name in record if name != "schema"]),
+            "refusal": refusal or "",
+            "state": "held" if refusal is None and len([name for name in record
+                                                        if name != "schema"]) == 8 else "refused"}
 
 
 SCRAPE = ("legacy_parse", "chr(", "re.findall")
