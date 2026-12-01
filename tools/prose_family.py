@@ -107,7 +107,7 @@ MAX_BUNDLE_BYTES = 40 * 1024 * 1024
 # Where prose is written in this family. Discovery is by presence, so a project that adds one of
 # these trees is read and a project with none still has its root documents read.
 PROSE_TREES = ("ui", "src", "app", "apps", "client", "lib", "internal", "cmd", "core",
-               "tools", "public", "docs", "scripts", "web", "static", "addon", "companion",
+               "tools", "public", "docs", "site", "scripts", "web", "static", "addon", "companion",
                "business-mind", ".agents", "tests", "cua")
 
 

@@ -118,6 +118,23 @@
   outline: 1px solid var(--emphasis);
   outline-offset: 2px;
 }
+.popit-button[data-contour],
+.style-option[data-contour],
+.theme-choice[data-contour],
+.settings-row button[data-contour],
+.settings-source button[data-contour],
+.settings-tabs button[data-contour],
+.planet-filter button[data-contour],
+.planet-readout button[data-contour],
+.palette-editor-head button[data-contour],
+.palette-library-row button[data-contour],
+.palette-actions button[data-contour],
+.palette-community button[data-contour],
+.agent-button[data-contour],
+.voice-button[data-contour] {
+  border: 0;
+  background: none;
+}
 [data-control-size="tight"] { padding: var(--control-padding-tight); }
 @media (prefers-reduced-motion: reduce) {
 .popit-button,

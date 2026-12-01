@@ -218,6 +218,7 @@ def controls_css() -> str:
     focus_selectors = ",\n".join(f"{name}:focus-visible" for name in CONTROL_SELECTORS)
     hover_selectors = ",\n".join(f"{name}:hover" for name in CONTROL_SELECTORS)
     pressed_selectors = ",\n".join(f'{name}[aria-pressed="true"]' for name in CONTROL_SELECTORS)
+    contoured_selectors = ",\n".join(f"{name}[data-contour]" for name in CONTROL_SELECTORS)
     # The plus button carries no height floor and a zero radius: its footprint is the flex row
     # and its silhouette is the family contour, so neither declaration is emitted.
     base_declarations = ("  padding: var(--control-padding);\n"
@@ -301,6 +302,10 @@ def controls_css() -> str:
         f"{focus_selectors} {{\n"
         f'  outline: {focus["outline"]};\n'
         f'  outline-offset: {focus["offset"]};\n'
+        "}\n"
+        f"{contoured_selectors} {{\n"
+        "  border: 0;\n"
+        "  background: none;\n"
         "}\n"
         "[data-control-size=\"tight\"] { padding: var(--control-padding-tight); }\n"
         f"{field_block}"
