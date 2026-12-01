@@ -63,7 +63,7 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
     (
         "home-path-posix",
         "medium",
-        re.compile(r"(?<![A-Za-z]:)/(?:home|Users)/([A-Za-z0-9._-]{2,})/"),
+        re.compile(r"(?<![A-Za-z]:)(?<!<debian>)/(?:home|Users)/([A-Za-z0-9._-]{2,})/"),
     ),
     (
         "email-address",

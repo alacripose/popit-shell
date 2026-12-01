@@ -1,6 +1,6 @@
 {
   "schema": "popit.freshness/1",
-  "generated_at": "2026-11-27T19:11:25Z",
+  "generated_at": "2026-12-01T07:06:59Z",
   "shell": "http://127.0.0.1:5207",
   "families": [
     "landing",
@@ -48,6 +48,14 @@
     },
     {
       "family": "audits",
+      "code": "audit-bridge-toast",
+      "state": "fresh",
+      "subject": "app-bridge-toast",
+      "detail": "ui_audit passed",
+      "act": "cua driver: audit bridge-toast (?uiaudit=1&app=bridge-toast) and republish"
+    },
+    {
+      "family": "audits",
       "code": "audit-dialin",
       "state": "fresh",
       "subject": "app-dialin",
@@ -90,16 +98,16 @@
       "family": "failures",
       "code": "probe-receipt-newer",
       "state": "fresh",
-      "subject": "runlogs\\toast\\app-package-probe.json",
-      "detail": "newest receipt app-package-probe.json is newer than the surfaces",
+      "subject": "runlogs\\toast\\bridge-target.json",
+      "detail": "newest receipt bridge-target.json is newer than the surfaces",
       "act": "python tools/app_package_probe.py && python tools/toast_probe.py"
     },
     {
       "family": "ledgers",
       "code": "ledger-newest-row",
       "state": "fresh",
-      "subject": "logs\\authority\\2026-11-27-composer-read-is-agent-initiated.jsonl",
-      "detail": "newest authority row is 0 day(s) old",
+      "subject": "logs\\authority\\2026-11-30-descopped-push-pr-ci.jsonl",
+      "detail": "newest authority row is 1 day(s) old",
       "act": "append the next unit's authority row under logs/authority/"
     },
     {
@@ -131,7 +139,7 @@
       "code": "dialin-rebuild",
       "state": "fresh",
       "subject": "ui/toast.html",
-      "detail": "desk app-dialin@175+blake3:e63f4035858d79a19a2810a5cd5c5ab302e040dc2abcdce46aee897eb4cebca5 on entry toast.html (settings app-settings@163+blake3:24255d9fc2acfd7ddab01f84d770dbec1fda76d907b36f816570d8f3f7fa36eb); served page 22186B panel=True contour=True window=True",
+      "detail": "desk app-dialin@198+blake3:f9d80364fdb1876c53c3335557019b72def371589da9c155dacd426d87c00a42 on entry toast.html (settings app-settings@187+blake3:28a1d831d859eadc2fff1029837b79720cbea09f5bb848d997713d17f9fa2e35); served page 22623B panel=True contour=True window=True",
       "act": "re-sign the desk from the settings package and serve the window page"
     },
     {
