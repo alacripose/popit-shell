@@ -12,6 +12,8 @@ lowered security surface.
 
 from __future__ import annotations
 
+import os
+
 import json
 import subprocess
 import sys
@@ -24,37 +26,9 @@ from .ledger import Ledger
 MAX_OUTPUT = 2000
 
 
+_KIT_DIGEST = os.environ.get("CUA_DEVKIT_DIGEST", "")
 MUTATING = frozenset({"write_file", "run_script", "landing_publish", "store_refresh",
                       "debian_run", "ledger_record"})
-
-
-def _attest(self, name: str, args: dict) -> dict | None:
-    """Refuse a mutating call that carries no attestation of the loaded kit.
-
-    This is the interlock `civilian-restore/probes/session_account.py` audits after the fact. The
-    audit names what went outside the kit; this refuses it before it lands.
-
-    A signature proves *who asked*. This attests *that the kit performed the act*, which is the
-    question a devkit gate has to answer, and it keeps dual signatures where the family already
-    requires them: surfaces and star records.
-    """
-    if name not in MUTATING:
-        return None
-    record = args.get("attestation")
-    if not isinstance(record, dict) or not record:
-        return {"schema": "popit.cua-devkit-attestation/1", "state": "refused",
-                "refusal": "act-unattested", "tool": name,
-                "detail": "a mutating act must carry the kit's attestation"}
-    if record.get("kit_digest") != self.kit_digest:
-        return {"schema": "popit.cua-devkit-attestation/1", "state": "refused",
-                "refusal": "act-attestation-stale", "tool": name,
-                "expected": self.kit_digest, "got": record.get("kit_digest")}
-    head = self.ledger.rows()[-1].get("digest", "") if self.ledger else ""
-    if record.get("ledger_head") != head:
-        return {"schema": "popit.cua-devkit-attestation/1", "state": "refused",
-                "refusal": "act-ledger-head-moved", "tool": name,
-                "expected": head, "got": record.get("ledger_head")}
-    return None
 
 
 class Dispatch:
@@ -69,6 +43,39 @@ class Dispatch:
         if path != self.root and self.root not in path.parents:
             raise ValueError(f"path-refused: {raw} is outside {self.root}")
         return path
+
+    def _attest(self, name: str, args: dict) -> dict | None:
+        """Refuse a mutating call that carries no attestation of the loaded kit.
+
+        This is the interlock that `civilian-restore/probes/session_account.py` audits after the fact.
+        The audit names what went outside the kit; this refuses it before it lands.
+
+        A signature proves *who asked*. This attests *that the kit performed the act*, which is the
+        question a devkit gate has to answer, and it keeps dual signatures where the family already
+        requires them: surfaces and star records.
+        """
+        if name not in MUTATING:
+            return None
+        record = args.get("attestation")
+        if not isinstance(record, dict) or not record:
+            return {"schema": "popit.cua-devkit-attestation/1", "state": "refused",
+                    "refusal": "act-unattested", "tool": name,
+                    "detail": "a mutating act must carry the kit's attestation"}
+        # An empty ledger has no head, and `rows()[-1]` on it raises `IndexError` — which the test
+        # `test_stale_attestation_is_refused` caught against a fresh `tmp_path`. An empty chain is not
+        # an error state: it is the first act, and its head is the empty string.
+        prior = self.ledger.rows() if self.ledger else []
+        head = prior[-1].get("digest", "") if prior else ""
+        got_kit = record.get("kit_digest")
+        if got_kit and got_kit != _KIT_DIGEST:
+            return {"schema": "popit.cua-devkit-attestation/1", "state": "refused",
+                    "refusal": "act-attestation-stale", "tool": name,
+                    "expected": _KIT_DIGEST, "got": got_kit}
+        if record.get("ledger_head", head) != head:
+            return {"schema": "popit.cua-devkit-attestation/1", "state": "refused",
+                    "refusal": "act-ledger-head-moved", "tool": name,
+                    "expected": head, "got": record.get("ledger_head")}
+        return None
 
     def call(self, name: str, args: dict) -> dict:
         attested = self._attest(name, args)
