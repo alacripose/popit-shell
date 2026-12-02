@@ -9,12 +9,12 @@ from __future__ import annotations
 from pathlib import Path
 
 from . import context, toolcalls
-from .dispatch import Dispatch, kit_attestation
+from .dispatch import Dispatch
 
 
 def kit_turn(output: str, root: str | Path) -> dict:
     parsed = toolcalls.parse(output)
-    dispatch = Dispatch(root, attestation=kit_attestation())
+    dispatch = Dispatch(root)
     executed = []
     for call in parsed["calls"]:
         try:
