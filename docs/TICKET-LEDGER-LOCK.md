@@ -47,14 +47,14 @@ over a sibling `.lock`, with a bounded wait so a stuck writer refuses (`ledger-l
 of hanging. The new row also asserts the head it read is still the head, raising `ledger-head-moved`
 rather than appending a competing row.
 
-**`dispatch.py`** — a `MUTATING` set and `_attest()` checked **before** the handler runs, with four
+**`dispatch.py`** — a `MUTATING` set and `_attest()` (RETRACTED — see the note at the end) checked **before** the handler runs, with four
 named refusals:
 
 | refusal | when |
 |---|---|
-| `act-unattested` | a mutating call carries no attestation |
-| `act-attestation-stale` | it names a kit digest that is not the loaded kit |
-| `act-ledger-head-moved` | it names a ledger head that has moved |
+| `act-unattested` (RETRACTED — see the note at the end) | a mutating call carries no attestation |
+| `act-attestation-stale` (RETRACTED — see the note at the end) | it names a kit digest that is not the loaded kit |
+| `act-ledger-head-moved` (RETRACTED — see the note at the end) | it names a ledger head that has moved |
 | `act-mutating-tool-unknown` | a writing handler is not declared in `MUTATING` |
 
 ## Why an attestation and not a signature
@@ -74,8 +74,17 @@ prevents a writer that never took the lock.
 
 - `test_two_concurrent_writers_do_not_fork` — eight threads, one ledger, `broken_links == []`.
 - `test_a_moved_head_is_refused_not_appended` — `ledger-head-moved`, and the ledger keeps its old head.
-- `test_unattested_write_is_refused` — `act-unattested`, and the file is not written.
-- `test_stale_attestation_is_refused` — `act-attestation-stale`.
-- `test_reads_need_no_attestation` — reads stay open, because blocking them pushes sessions to bare
+- `test_unattested_write_is_refused (RETRACTED — see the note at the end)` — `act-unattested` (RETRACTED — see the note at the end), and the file is not written.
+- `test_stale_attestation_is_refused (RETRACTED — see the note at the end)` — `act-attestation-stale` (RETRACTED — see the note at the end).
+- `test_reads_need_no_attestation (RETRACTED — see the note at the end)` — reads stay open, because blocking them pushes sessions to bare
   reads, which is the collision this exists to prevent.
 - `python -m tools.cua_devkit.reproduce` still exits 0.
+
+## Retraction — the interlock half was removed
+
+The attestation design described above was measured decorative and removed before merge. `_attest()`, `kit_attestation()`, `kit_digest()`, the `CUA_DEVKIT_DIGEST` override and the refusals `act-unattested`, `act-attestation-stale`, `act-attestation-unconfigured` and `act-ledger-head-moved` are **not in the kit**. Three bypasses were measured: the factory
+was callable by anyone, the digest was computable from readable files, and the environment
+variable overrode it — so the only caller excluded was one that omitted the argument, which
+was the production driver. What actually detects work that did not go through the kit is the
+ledger: a carried act leaves a row and a bare write leaves none. The **locks** described in
+the first half are real, tested, and shipped.
