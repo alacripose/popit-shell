@@ -264,8 +264,8 @@ def end_to_end() -> dict:
     )
     turn = harness.kit_turn(output, ROOT)
     states = [call["state"] for call in turn["calls"]]
-    run = turn["calls"][1]["result"] if len(turn["calls"]) > 1 else {}
-    content = turn["calls"][2]["result"].get("content", "") if len(turn["calls"]) > 2 else ""
+    run = turn["calls"][1].get("result", {}) if len(turn["calls"]) > 1 else {}
+    content = turn["calls"][2].get("result", {}).get("content", "") if len(turn["calls"]) > 2 else ""
     checks = {
         "three_calls_executed": states == ["executed", "executed", "executed"],
         "script_exit_zero": run.get("exit") == 0,
