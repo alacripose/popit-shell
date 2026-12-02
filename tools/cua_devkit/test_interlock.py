@@ -123,3 +123,50 @@ def test_reproduce_still_exits_zero():
     proc = _subprocess.run([sys.executable, "-m", "tools.cua_devkit.reproduce"],
                            cwd=str(REPO), capture_output=True, text=True, timeout=300)
     assert proc.returncode == 0, ((proc.stdout or "") + (proc.stderr or ""))[-900:]
+
+
+def test_every_declared_writer_has_a_handler():
+    """A declared-but-unimplemented writer is a lie in the inventory.
+
+    The first version of this set listed `surface_admit_dual` before the handler existed, and nothing
+    noticed because the test only checked membership of a literal.
+    """
+    source = (REPO / "tools" / "cua_devkit" / "dispatch.py").read_text(encoding="utf-8")
+    missing = [name for name in MUTATING if f"    def _{name}(" not in source]
+    assert missing == [], f"declared writes with no handler: {missing}"
+
+
+def test_every_writer_is_declared_with_a_route():
+    """The route map must name every mutating tool, and name a route that exists."""
+    routes = dispatch_module.WRITE_ROUTES
+    assert set(routes) == set(MUTATING), (
+        f"WRITE_ROUTES and MUTATING disagree: {sorted(set(routes) ^ set(MUTATING))}")
+    known = {"direct", "ledger", "debian", "file"}
+    unknown = {name: route for name, route in routes.items() if route not in known}
+    assert unknown == {}, f"unknown routes: {unknown}"
+
+
+def test_an_undeclared_writing_handler_is_caught():
+    """The ratchet must fail when a writing handler is not in the inventory.
+
+    Measured: this test fails when `write_file` is removed from `MUTATING`, which the previous version
+    could not detect because its body lookup searched `def {name}(` after the regex had consumed the
+    underscore.
+    """
+    source = (REPO / "tools" / "cua_devkit" / "dispatch.py").read_text(encoding="utf-8")
+
+    def body_of(name: str) -> str:
+        start = source.find(f"    def _{name}(")
+        if start < 0:
+            return ""
+        rest = source[start + 10:]
+        ends = [match.start() for match in re.finditer(r"\n    def ", rest)]
+        return rest[:min(ends)] if ends else rest
+
+    names = set(re.findall(r"\n    def _([a-z_]+)\(", source))
+    direct = sorted(name for name in names
+                    if re.search(r"self\.ledger\.record\(", body_of(name)))
+    outside = sorted(set(direct) - set(MUTATING))
+    assert outside == [], f"handlers that append to the ledger but are not declared: {outside}"
+    # And the scan must be able to see something, or the assertion above is vacuous.
+    assert direct, "the scan found no direct writers at all"

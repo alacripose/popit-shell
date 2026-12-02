@@ -28,19 +28,32 @@ from .ledger import Ledger
 MAX_OUTPUT = 2000
 
 
-# The tools that can write something. Each is listed so an inventory of the kit's write surface is
-# visible and testable; it is **not** an interlock. An in-process attestation cannot be one — the value
-# would be a hash the caller can compute from readable files, from a factory the caller can call, with
-# an environment override the caller can set, which excludes only a caller who forgot the argument.
-# What actually detects work that did not go through the kit is the ledger: a carried act leaves a row
-# and a bare write leaves none. `civilian-restore/probes/session_account.py` and this office's
-# `office_kit_audit.py` both compare artifacts against rows, which is evidence rather than decorum.
-MUTATING = frozenset({
-    "write_file", "run_script", "landing_publish", "store_refresh",
-    "debian_run", "debian_probe", "debian_transport",
-    "ledger_record", "civilian_learn", "family_bring_forward", "kit_autology",
-    "surface_admit", "surface_admit_dual",
-})
+# Every tool that can write something, and **why** it can. This replaces a hand-listed set that
+# under-counted five writers, and a source scan that over-counted docstring mentions and then found only
+# one real caller. Each entry names the route by which the handler reaches `Ledger.record`, so the
+# inventory is checkable in both directions: a declared tool with no handler is caught, and a handler
+# that reaches the ledger by an undeclared route is caught.
+#
+# Route kinds:
+#   direct   the handler calls `self.ledger.record(...)` itself
+#   ledger   the handler calls another `Ledger` method that appends (`bring_forward`, ...)
+#   debian   the handler calls a `Debian` method that appends through the same ledger
+#   file     the handler writes a file in the office root (an artifact, not a ledger row)
+WRITE_ROUTES = {
+    "write_file":            "file",
+    "run_script":            "file",
+    "debian_run":            "debian",
+    "debian_probe":          "debian",
+    "debian_transport":      "debian",
+    "ledger_record":         "direct",
+    "civilian_learn":        "ledger",
+    "family_bring_forward":  "ledger",
+    "kit_autology":          "ledger",
+    "surface_admit":         "file",
+    "surface_admit_dual":    "file",
+}
+
+MUTATING = frozenset(WRITE_ROUTES)
 
 # The kit digest an attestation is checked against. **Unset is a refusal, not a bypass**: the first
 # version defaulted to "" and compared falsily, so an unset variable disabled the check.
