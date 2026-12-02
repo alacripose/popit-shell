@@ -88,7 +88,7 @@ def test_the_write_inventory_covers_every_ledger_writer():
     """`body_of` must find the handler it is looking for.
 
     The previous version searched `"    def {name}("` while `name` already had its underscore consumed
-    by the regex `def _([a-z_]+)\\\(`, so every lookup returned `""` and the assertion could never
+    by the regex `def _([a-z_]+)(`, so every lookup returned `""` and the assertion could never
     fail — measured: emptying `MUTATING` entirely still passed. This version looks up
     `def _{name}(`, and the companion test below proves the lookup works before trusting it.
     """
