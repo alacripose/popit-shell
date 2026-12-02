@@ -24,10 +24,12 @@ the family's prior refusals instead of rediscovering them. `recall()` reads the 
 
 from __future__ import annotations
 
-import contextlib
-import threading
-import os
 import time
+
+import threading
+
+import contextlib
+import os
 
 
 
@@ -78,17 +80,21 @@ def digest(row: dict) -> str:
 
 # `flock` and `msvcrt.locking` are per-*process* locks: two threads of one process both hold them
 # without excluding each other, which `test_two_concurrent_writers_do_not_fork` measured directly.
-# The in-process lock is therefore necessary beside the file lock, not instead of it — the file lock
-# covers separate processes, this covers threads.
+# This lock covers threads; `_exclusive` covers processes. Both are needed.
 _PROCESS_LOCK = threading.Lock()
 
 
 @contextlib.contextmanager
 def _exclusive(lock: pathlib.Path):
-    """One writer at a time across processes: `msvcrt` on Windows, `fcntl` elsewhere.
+    """One writer at a time across **processes**: `msvcrt` on Windows, `fcntl` elsewhere.
 
-    A bounded wait is deliberate. An unbounded one turns a stuck writer into a hung session, and a
-    named refusal (`ledger-lock-timeout`) is a better record than a hang.
+    A bounded wait is deliberate: an unbounded one turns a stuck writer into a hung session, and a
+    named refusal is a better record than a hang.
+
+    `open("a+")` positions at EOF, so on Windows `msvcrt.locking(fd, LK_NBLCK, 1)` locks byte *N* —
+    the current file size — not byte 0. That works today only because nothing ever writes to the
+    `.lock` file, so every contender computes the same *N*. A single `write()` here would silently
+    end exclusion, so the handle is explicitly seeked to 0 first.
     """
     lock.parent.mkdir(parents=True, exist_ok=True)
     handle = lock.open("a+")
@@ -98,6 +104,7 @@ def _exclusive(lock: pathlib.Path):
             import msvcrt
             while True:
                 try:
+                    handle.seek(0)
                     msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
                     break
                 except OSError:
@@ -172,9 +179,9 @@ class Ledger:
             raise ValueError(f"ledger-kind-unknown: {kind}")
         if authority not in AUTHORITY:
             raise ValueError(f"ledger-authority-unknown: {authority}")
-        # A ledger is an append-only chain, so reading the tail and appending the new row are one
-        # critical section. Two locks, because the failure has two shapes: threads of one process
-        # (which `flock` cannot exclude) and separate processes (which it can).
+        # Reading the tail and appending the new row are one critical section. Two locks, because the
+        # failure has two shapes: threads of one process (which `flock` cannot exclude) and separate
+        # processes (which it can).
         lock_path = self.path.with_suffix(self.path.suffix + ".lock")
         lock_path.parent.mkdir(parents=True, exist_ok=True)
         with _PROCESS_LOCK, _exclusive(lock_path):
