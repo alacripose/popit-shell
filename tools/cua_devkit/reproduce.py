@@ -150,6 +150,9 @@ def driver_turn() -> dict:
     import importlib
     turn_module = importlib.import_module("driver_turn")
     importlib.reload(turn_module)
+    # Clear the artifact BEFORE the turn runs. Reading it afterwards cannot distinguish "this turn
+    # wrote it" from "an earlier run left it", which is how a no-op writer still reported held.
+    (ROOT / "artifacts" / "cua-devkit" / "driver_turn.txt").unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as folder:
         runlog = Path(folder) / "journal.jsonl"
         runlog.write_text(ENVELOPE_LOG, encoding="utf-8")
@@ -169,6 +172,14 @@ def driver_turn() -> dict:
         turn = turn_module.run_turn(model_output, runlogs=[runlog], root=ROOT)
     codes = [refusal["code"] for refusal in turn["refusals"]]
     executed = [call for call in turn["calls"] if call["state"] == "executed"]
+    # The call's **arguments** are not the act. A handler that silently does nothing, or that returns a
+    # refusal payload, still yields an executed entry naming the path it was asked to write -- so the
+    # previous version returned held with driver_turn.txt absent on disk. The artifact is the evidence.
+    # The artifact is the evidence, not the call's arguments: a handler that silently does nothing,
+    # or that returns a refusal payload, still yields an `executed` entry naming the path it was
+    # asked to write. Cleared before the turn, so its presence now means THIS turn wrote it.
+    artifact = ROOT / "artifacts" / "cua_devkit".replace("_", "-") / "driver_turn.txt"
+    artifact_present = artifact.is_file()
     return {
         "present": True,
         "refused_by_name": "tool-call-leaked-json" in codes and "inline-probe-refused" in codes,
@@ -185,7 +196,8 @@ def driver_turn() -> dict:
                              and bool(executed)
                              and all(call["tool"] == "write_file" for call in executed)
                              and any(call["args"]["path"].endswith("driver_turn.txt")
-                                     for call in executed)) else "refused",
+                                     for call in executed)
+                             and artifact_present) else "refused",
     }
 
 

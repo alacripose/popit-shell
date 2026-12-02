@@ -34,32 +34,39 @@ MAX_OUTPUT = 2000
 # inventory is checkable in both directions: a declared tool with no handler is caught, and a handler
 # that reaches the ledger by an undeclared route is caught.
 #
-# Route kinds:
-#   direct   the handler calls `self.ledger.record(...)` itself
-#   ledger   the handler calls another `Ledger` method that appends (`bring_forward`, ...)
-#   debian   the handler calls a `Debian` method that appends through the same ledger
-#   file     the handler writes a file in the office root (an artifact, not a ledger row)
+# The tools that can write something, and the route each one measured. Kept because an inventory of the
+# kit's write surface is worth having and worth testing; it is **not** an interlock — see the note below.
+#
+# Route kinds, as measured by calling each handler and checking what changed:
+#   ledger   the handler appends to the ledger itself (directly or through `Ledger`/`Debian`)
+#   file     the handler writes a file under the root
+#
+# `write_file` and `run_script` are `file` **and** every call also appends a `call` row, because
+# `Dispatch.call` records every call. That row is not the handler writing — it is the door recording —
+# so the route column names what the handler adds beyond that.
+#
+# Two earlier versions of this list were wrong in opposite directions: a hand-listed set that omitted five
+# writers, and a source scan that counted docstring mentions and then found only one. The route column is
+# asserted, not derived, so it has been wrong before; `test_every_declared_writer_has_a_handler` catches a
+# tool with no handler, and `test_a_declared_file_route_actually_writes` catches a route that lies.
 WRITE_ROUTES = {
     "write_file":            "file",
     "run_script":            "file",
-    "debian_run":            "debian",
-    "debian_probe":          "debian",
-    "debian_transport":      "debian",
-    "ledger_record":         "direct",
+    "debian_run":            "ledger",
+    "debian_probe":          "ledger",
+    "debian_transport":      "ledger",
+    "ledger_record":         "ledger",
     "civilian_learn":        "ledger",
     "family_bring_forward":  "ledger",
     "kit_autology":          "ledger",
-    "surface_admit":         "file",
-    "surface_admit_dual":    "file",
+    "surface_admit":         "none",
+    "surface_admit_dual":    "none",
 }
 
 MUTATING = frozenset(WRITE_ROUTES)
 
 # The kit digest an attestation is checked against. **Unset is a refusal, not a bypass**: the first
 # version defaulted to "" and compared falsily, so an unset variable disabled the check.
-
-
-
 
 
 class Dispatch:
@@ -77,10 +84,6 @@ class Dispatch:
 
 
     def call(self, name: str, args: dict, envelope: dict | None = None) -> dict:
-        # A mutating name with no handler is its own refusal, and it fires **before** the attestation
-        # check so a genuine `tool-unknown` is not masked by a missing signature.
-
-
 
 
         if name in MUTATING and not hasattr(self, f"_{name}"):
@@ -89,14 +92,6 @@ class Dispatch:
                        "detail": "declared mutating, but the kit has no handler for it"}
             self.receipts.append({"tool": name, "args": args, "result": unknown})
             return unknown
-        # A mutating name with no handler is its own refusal, and it fires **before** the attestation
-        # check so a genuine `tool-unknown` is not masked by a missing signature.
-        # A mutating name with no handler is its own refusal, and it fires **before** the attestation
-        # check so a genuine `tool-unknown` is not masked by a missing signature.
-        # A mutating name with no handler is its own refusal, and it fires **before** the attestation
-        # check so a genuine `tool-unknown` is not masked by a missing signature.
-        # A mutating name with no handler is its own refusal, and it fires **before** the attestation
-        # check so a genuine `tool-unknown` is not masked by a missing signature.
         handler = getattr(self, f"_{name}", None)
         if handler is None:
             self.ledger.record("refusal", tool=name, code="tool-unknown", detail=name)

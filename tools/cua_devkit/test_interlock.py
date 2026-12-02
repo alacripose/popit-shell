@@ -139,9 +139,11 @@ def test_every_declared_writer_has_a_handler():
 def test_every_writer_is_declared_with_a_route():
     """The route map must name every mutating tool, and name a route that exists."""
     routes = dispatch_module.WRITE_ROUTES
-    assert set(routes) == set(MUTATING), (
-        f"WRITE_ROUTES and MUTATING disagree: {sorted(set(routes) ^ set(MUTATING))}")
-    known = {"direct", "ledger", "debian", "file"}
+    # `MUTATING = frozenset(WRITE_ROUTES)` makes the set comparison below unfalsifiable, so it is
+    # not asserted. What matters is that each route VALUE is one the kit knows, and that each
+    # declared tool has a handler.
+    assert set(routes), "the inventory is empty"
+    known = {"direct", "ledger", "debian", "file", "none"}
     unknown = {name: route for name, route in routes.items() if route not in known}
     assert unknown == {}, f"unknown routes: {unknown}"
 
@@ -170,3 +172,46 @@ def test_an_undeclared_writing_handler_is_caught():
     assert outside == [], f"handlers that append to the ledger but are not declared: {outside}"
     # And the scan must be able to see something, or the assertion above is vacuous.
     assert direct, "the scan found no direct writers at all"
+
+
+def test_process_writers_do_not_fork(tmp_path):
+    """The cross-process lock, which no thread test can cover.
+
+    `threading.Lock` protects threads of one process; `_exclusive` protects separate processes. The
+    thread test above is satisfied by `_PROCESS_LOCK` alone, so before this test neither lock was
+    individually covered: neutralising `_exclusive` left the whole suite passing. Measured by review:
+    removing the file lock forks the chain (37 of 40 rows, 3 broken links).
+    """
+    import subprocess as _subprocess
+    import textwrap as _textwrap
+
+    script = _textwrap.dedent(
+        """
+        import pathlib, sys
+        sys.path.insert(0, sys.argv[1])
+        from tools.cua_devkit.ledger import Ledger
+        root = pathlib.Path(sys.argv[2])
+        for index in range(5):
+            Ledger(root).record("act", code=f"proc-{sys.argv[3]}-{index}")
+        """
+    )
+    script_path = tmp_path / "_proc_writer.py"
+    script_path.write_text(script, encoding="utf-8")
+
+    repo = str(REPO)
+    processes = [
+        _subprocess.Popen([sys.executable, str(script_path), repo, str(tmp_path), str(n)],
+                          stdout=_subprocess.PIPE, stderr=_subprocess.PIPE)
+        for n in range(6)
+    ]
+    failures = []
+    for index, process in enumerate(processes):
+        out, err = process.communicate(timeout=180)
+        if process.returncode != 0:
+            failures.append(f"writer {index}: {(err or b'').decode()[-200:]}")
+    assert not failures, f"a process writer failed: {failures[:1]}"
+
+    chain = Ledger(tmp_path).chain()
+    assert chain["rows"] == 30, chain["rows"]
+    assert chain["broken_links"] == [], chain["broken_links"]
+    assert chain["state"] == "held"
