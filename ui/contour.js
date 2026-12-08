@@ -258,6 +258,10 @@ export function auditSurfaces(root) {
     // clipToContour. They are not independent surfaces, so the audit does not refuse them.
     if (element.classList.contains("contour-material")
         || element.classList.contains("contour-frame")) return;
+    // The one declared exception: a decorative mark whose motion IS the point (a waiting spinner).
+    // A ring has a border, so without this the audit refuses it and strips the border inline, which
+    // turns a spinner into a still block. The exception is claimed in markup, not by !important.
+    if (element.closest("[data-contour-exempt]")) return;
     if (element === document.documentElement || element === document.body) return;
     if (refuse(element, "surface-not-nine-slice")) refused += 1;
   });
