@@ -1,7 +1,11 @@
 # What the OpenLock brief asks of civilians, and what the desk still lacks
 
 **Source:** `deadlock-model-forge/docs/openlock_thread_consolidated_brief.md` (compiled 2026-11-18, 1197 lines), read in full on 2026-11-26.
-**Register:** `civilian_scope.py`, 54 rows after this pass (30 blocked, 8 partial, 13 wired, 1 owed, 2 designed).
+**Register:** `civilian_scope.py`, 54 rows. The counts are no longer restated here: run the register and quote
+its own `measured` block (`at` plus `register_sha256`), because the numbers in this line were stale against
+the register for at least nine days — this line said *30 blocked, 8 partial* while the register measured
+**27 blocked, 11 partial** at `popit-shell` `cfa81a0` (register sha256 `4fd09a3f…`), recorded in
+`systems_orchestration_manager/logs/investigations/2026-12-08-civilians/verdicts-memory-and-identity.md`.
 **Rule:** a row moves only on its own evidence. Nothing here is claimed as done because the brief asks for it.
 
 ## 1. The brief's civilian doctrine, in its own words

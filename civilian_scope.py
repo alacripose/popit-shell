@@ -16,6 +16,9 @@ from __future__ import annotations
 
 SCHEMA = "popit.civilian-scope/1"
 STATUSES = ("wired", "partial", "designed", "blocked", "owed")
+# Counts here were read out of a stale note once and reported as current. `state()` now carries this date
+# and the digest of this file, so a reader can always tell which register produced the counts.
+MEASURED_AT = "2026-12-08"
 
 CIVILIANS = "agent_god_files/reference/CIVILIANS.md"
 C9 = "openlock_modern/tools/cua_civilian.py"
@@ -28,11 +31,15 @@ BRIEF = "deadlock-model-forge/docs/openlock_thread_consolidated_brief.md"
 
 def _item(id: str, group: str, title: str, status: str, evidence: str,
           surface: str, blocker: str = "", research: str = "",
-          detail: str = "") -> dict:
+          detail: str = "", family_state: str = "") -> dict:
+    """`status` is a statement about this desk; `family_state` is the measured state of the family
+    implementation the row's evidence names. They are separate axes because a capability can exist in the
+    family and not here, and the rows used to read as if the family had nothing."""
     return {
         "id": id, "group": group, "title": title, "status": status,
         "evidence": evidence, "surface": surface,
         "blocker": blocker, "research": research, "detail": detail,
+        "family_state": family_state or "not measured",
     }
 
 
@@ -47,9 +54,14 @@ ITEMS = (
     _item("durable-identity", "being", "Identity survives process, session and body replacement",
           "blocked", f"{V4} §7.1; {CIVILIANS} §2",
           "none",
-          "No AgentId/identity record is built; Popit's lane identity is a name string in civilians.json.",
+          "No AgentId record is built here: Popit's lane identity is a name string in civilians.json.",
           "What stable identifier and revision model survives reconnect and body replacement without treating a session as the person?",
-          "The V4 record lists agent_id, origin, lifecycle, lineage and immutable revision."),
+          "The V4 record lists agent_id, origin, lifecycle, lineage and immutable revision.",
+          family_state="partial in the family: AgentIdentity carries agentId, displayName, gender, created, "
+                       "birth tick and lineage, and MindPersistence.save/restore plus the append-only "
+                       "MindJournal carry it across a restart. origin_record, species/body reference, "
+                       "lifecycle state and identity_revision are absent "
+                       "(logs/investigations/2026-12-08-civilians/verdicts-memory-and-identity.md §1)."),
     _item("affect-wheel", "being", "Full 510-label feeling wheel with radius and drift",
           "partial", f"{V4} §7.3; {CIVILIANS} §3.2",
           "POST /api/toast/civilian/name (the page is retired)",
@@ -139,37 +151,54 @@ ITEMS = (
           "none",
           "Popit has a conversation archive, not a typed working-memory record with intentions and conflicts.",
           "What bounded working-memory schema can be rehydrated without storing the whole transcript?",
-          ""),
+          "",
+          family_state="partial in the family: Intention carries skill, target, start and expiry tick, cost "
+                       "and a state machine with FAILED/INTERRUPTED/BLOCKED reasons; no sensory buffer or "
+                       "nearby-entity record was found (verdicts-memory-and-identity.md §2)."),
     _item("memory-episodic", "memory", "Episodic memory: dated, located events with participants and outcome",
           "blocked", f"{V4} §7.2",
           "none",
-          "Archive rows are not an episodic memory; no location, participant set, causal outcome or correction path exists.",
+          "Archive rows are not an episodic memory; no participant set, causal outcome or correction path exists.",
           "What episode schema preserves who, where, what changed and the original evidence pointer?",
-          ""),
+          "",
+          family_state="partial in the family: Episode carries episodeId, tick, kind, summary, where, "
+                       "provenance and evidenceRef, bounded to 256 and restorable; location exists, "
+                       "participants and outcome do not (verdicts-memory-and-identity.md §3)."),
     _item("memory-semantic", "memory", "Semantic memory: beliefs with evidence refs and revision history",
           "blocked", f"{V4} §7.2",
           "none",
           "No belief store or revision history exists; the decision ledger is not a world belief model.",
           "How are beliefs revised and corrected without overwriting the evidence that supported the old belief?",
-          ""),
+          "",
+          family_state="absent in the family too: no belief record exists in the Java tree; 'semantic' "
+                       "appears only in prose (verdicts-memory-and-identity.md §4)."),
     _item("memory-procedural", "memory", "Procedural memory: verified skills with preconditions and failure modes",
           "blocked", f"{V4} §7.2; {CIVILIANS} §3.5",
           "none",
           "C9 records work counts and completed ids, not validated motor schemas or skill preconditions.",
           "What skill record makes a verified procedure reusable by a different body or after restart?",
-          ""),
+          "",
+          family_state="implemented in the family: SkillDefinition carries preconditions, postconditions, "
+                       "failure modes, revision and gate scope, with SkillRoutine, SkillRuntime, SkillStats, "
+                       "SkillRegistry and a PROCEDURAL_GATE in the axis vocabulary "
+                       "(verdicts-memory-and-identity.md §5)."),
     _item("memory-social", "memory", "Social memory: relationships, promises, debts, trust and reputation",
           "blocked", f"{V4} §7.2; {CIVILIANS} §3.8",
           "none",
           "No relationship, promise, debt, trust or reputation record exists; contacts are an address book.",
           "What relationship evidence model distinguishes a promise from permission and a reputation from a score?",
-          ""),
+          "",
+          family_state="absent as specified in the family too: social events are recorded as "
+                       "EpisodeKind.SOCIAL through a SocialSeam bus, with no relationship, promise or "
+                       "trust record (verdicts-memory-and-identity.md §6)."),
     _item("memory-autobiographical", "memory", "Autobiographical continuity derived from canonical episodes",
           "blocked", f"{V4} §7.2",
           "none",
           "No identity-relevant event sequence or episode reference exists.",
           "How is a life story derived without replacing the episodes it summarizes?",
-          ""),
+          "",
+          family_state="absent in the family too: EpisodicMemory.recent() returns a window; nothing derives "
+                       "an identity-relevant sequence (verdicts-memory-and-identity.md §7)."),
     _item("per-lane-memory", "memory", "Each lane answers from its own history",
           "partial", f"{POPIT} state/context",
           "/api/toast/civilians; call grounding",
@@ -372,6 +401,12 @@ def validate() -> list[str]:
     return errors
 
 
+def _self_digest() -> str:
+    from hashlib import sha256
+    from pathlib import Path
+    return sha256(Path(__file__).read_bytes()).hexdigest()
+
+
 def state() -> dict:
     rows = _unique()
     counts = {status: 0 for status in STATUSES}
@@ -382,6 +417,8 @@ def state() -> dict:
         groups.setdefault(row["group"], []).append(row)
     return {
         "schema": SCHEMA,
+        "measured": {"at": MEASURED_AT, "register_sha256": _self_digest(),
+                     "note": "counts are computed from ITEMS at call time; quote these with the digest"},
         "counts": {**counts, "total": len(rows)},
         "groups": [{"group": name, "items": items} for name, items in groups.items()],
         "blocked": [row for row in rows if row["status"] in ("blocked", "owed")],
