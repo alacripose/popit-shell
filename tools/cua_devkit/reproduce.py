@@ -128,6 +128,7 @@ def after() -> dict:
             guarded[command] = str(error)
     checks["guarded-command"] = {"inline_refused": guarded["python -c \"print(1)\""].startswith("inline-probe-refused"),
                                  "frame_refused": guarded["echo [{\"type\":\"json\",\"value\":{}}]"].startswith("envelope-frame-in-command")}
+    checks["surface-gate"] = surface_gate()
     checks["real-runlog"] = real_runlog()
     checks["driver-turn"] = driver_turn()
     checks["no-scraping"] = no_scraping()
@@ -273,6 +274,33 @@ def end_to_end() -> dict:
         "no_refusals": not turn["refusals"],
     }
     return {"checks": checks, "text": harness.render(turn)}
+
+
+def surface_gate() -> dict:
+    """The kit's surface admission: https plus the family dual signature, never a bare loopback."""
+    from . import surface
+    settings = "blake3:bd1365d29c356b1ecd218b536f3e8eabee689a73"
+    desk = "blake3:fd55a62beef92470ac4b8d40b7afcd8a0414b8e9"
+    dual = [{"name": "Popit settings publisher", "key": settings, "verified": True},
+            {"name": "Owner desk", "key": desk, "verified": True}]
+    plain = surface.admit("http://127.0.0.1:40959/auth/login/launch/token", None)
+    signed = surface.admit("https://desk.example/session", dual)
+    twice = surface.admit("https://desk.example/session", [dual[0], dual[0]])
+    forged = surface.admit("https://desk.example/session",
+                           [dual[0], {"key": "blake3:" + "0" * 40, "verified": True}])
+    guarded = surface.guard({"signin_link": "http://127.0.0.1:40959/auth/login/launch/token"})
+    return {
+        "plaintext_loopback_refused": plain["state"] == "refused"
+                                       and plain["refusal"] == "plaintext-loopback-surface",
+        "dual_signed_https_held": signed["state"] == "held",
+        "one_key_twice_refused": twice["state"] == "refused"
+                                 and twice["refusal"] == "surface-one-key-signed-twice",
+        "untrusted_key_refused": forged["state"] == "refused"
+                                 and "surface-signer-untrusted" in [row["code"] for row in forged["refusals"]],
+        "result_carrying_link_refused": bool(guarded)
+                                        and guarded["refusal"] == "plaintext-loopback-surface",
+        "gate_recorded": json.loads(json.dumps(plain))["digest"].startswith("blake3:"),
+    }
 
 
 def main() -> int:

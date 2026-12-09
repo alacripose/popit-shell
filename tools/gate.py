@@ -1044,6 +1044,22 @@ def selftest() -> int:
     return 0 if failures == 0 else 1
 
 
+def misalignment_refusals() -> None:
+    if str(ROOT / "tools") not in sys.path:
+        sys.path.insert(0, str(ROOT / "tools"))
+    import misalignment
+    body = misalignment.state()
+    uncovered = [row["file"] for row in body["rows"] if not row["covered"]]
+    check(
+        "work-outside-devkit",
+        "every worktree change carries a signed driver call",
+        body["state"] == "held",
+        "runlogs/driver/journal.jsonl",
+        f"{len(uncovered)} change(s) without a signed fs.write: "
+        + ", ".join(uncovered[:12]),
+    )
+
+
 def main(argv: list[str]) -> int:
     if "--selftest" in argv:
         return selftest()
@@ -1062,6 +1078,7 @@ def main(argv: list[str]) -> int:
     family_look_pin()
     landing_pin()
     toast_refusals()
+    misalignment_refusals()
     probe_isolation()
     controls_pin()
     bar_control_refusals()
@@ -1142,8 +1159,8 @@ def main(argv: list[str]) -> int:
         and '"kind": "surface"' not in app_src
         and "app-kind-foreign" in app_src
         and all(spec.get("kind") in app_package.KINDS for spec in app_package.APPS.values())
-        and set(windows_named) == {"dialin", "settings", "prose", "archive", "evidence",
-                                   "bridge-toast"}
+        and set(windows_named) == {"dialin", "settings", "store", "prose", "archive",
+                                   "evidence", "bridge-toast"}
         and phones_named == ["springboard"],
         "app_package.py",
         f"windows {windows_named}, phone {phones_named}",
@@ -1173,8 +1190,8 @@ def main(argv: list[str]) -> int:
     subscribed = all(
         f'attach("{name}"' in (UI / script).read_text(encoding="utf-8")
         for name, script in (("dialin", "toast.js"), ("settings", "settings.js"),
-                             ("springboard", "phone.js"), ("archive", "toast.js"),
-                             ("evidence", "toast.js")))
+                             ("springboard", "phone.js"), ("store", "toast.js"),
+                             ("archive", "toast.js"), ("evidence", "toast.js")))
     bridged = ("app_package.FOREIGN" in app_src or 'FOREIGN: dict[str, str] = {"bridge": "window page"}' in app_src)
     check(
         "packages-subscribe-the-settings-app",
@@ -1337,6 +1354,8 @@ def main(argv: list[str]) -> int:
     app_src_now = (ROOT / "app_package.py").read_text(encoding="utf-8")
     toast_html = sources.get("ui/toast.html", "")
     toast_js = sources.get("ui/toast.js", "")
+    prose_body = (ROOT / "ui" / "app-bodies" / "prose.html").read_text(encoding="utf-8")
+    store_body = (ROOT / "ui" / "app-bodies" / "store.html").read_text(encoding="utf-8")
     phone_js_now = sources.get("ui/phone.js", "")
     css_now = sources.get("ui/toast.css", "")
     check(
@@ -1345,7 +1364,8 @@ def main(argv: list[str]) -> int:
         '"prose": {' in app_src_now and '"kind": "window"' in app_src_now
         and '"entry": "toast.html"' in app_src_now
         and 'attach("prose"' in toast_js
-        and 'id="prose-panel"' in toast_html
+        and 'id="prose-panel"' in prose_body
+        and '"body": "app-bodies/prose.html"' in app_src_now
         and 'body[data-window-mode="prose"]' in css_now,
         "app_package.py",
         "the prose surface is not the settings window with a prose body",
@@ -1359,6 +1379,30 @@ def main(argv: list[str]) -> int:
         and 'popitProse' in toast_js and 'prose-spin' in css_now,
         "ui/phone.js",
         "the prose window is not tiled, not audited, or has no spinner",
+    )
+    check(
+        "store-app-is-a-signed-window",
+        "the store is a package delivered in the settings window, not a page of its own",
+        '"store": {' in app_src_now and '"kind": "window"' in app_src_now
+        and '"entry": "toast.html"' in app_src_now
+        and 'attach("store"' in toast_js
+        and 'id="store-panel"' in store_body
+        and '"body": "app-bodies/store.html"' in app_src_now
+        and 'body[data-window-mode="store"]' in css_now,
+        "app_package.py",
+        "the store surface is not the settings window with a store body",
+    )
+    check(
+        "store-app-is-tiled-and-measured",
+        "the SpringBoard carries the store tile and the window audit opens its window",
+        "store: { label:" in phone_js_now
+        and 'store: "/toast.html?window=store"' in phone_js_now
+        and '"store": "/toast.html?window=store&uiaudit=1&app=store"' in (ROOT / "toast.py").read_text(encoding="utf-8")
+        and '"store": "/toast.html?window=store&uiaudit=1&app=store"' in (ROOT / "tools" / "ui_audit_kit.py").read_text(encoding="utf-8")
+        and 'APPS = ("settings", "springboard", "prose", "store"' in (ROOT / "tools" / "ui_audit_kit.py").read_text(encoding="utf-8")
+        and 'popitStore' in toast_js,
+        "ui/phone.js",
+        "the store window is not tiled or not audited",
     )
     toast_src_now = (ROOT / "toast.py").read_text(encoding="utf-8")
     # The family's prose ratchet: the shared checker writes a receipt naming every project's

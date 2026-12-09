@@ -42,6 +42,7 @@ ENGINE = ROOT / "ui" / "contour.js"
 GATE = ROOT / "tools" / "gate.py"
 REQUIREMENTS = ROOT / "requirements.txt"
 COPY = DOCS / "landing-copy.json"
+STORE = DOCS / "app-store.json"
 SERVICE_WORKER = ROOT / "ui" / "sw.js"
 
 MACHINE = os.environ.get("FAMILY_AXIS", "http://127.0.0.1:8787")
@@ -49,10 +50,11 @@ WSL_DISTRO = os.environ.get("FAMILY_AXIS_DISTRO", "Debian")
 READINGS = ("/api/axis/system", "/api/axis/civilians", "/api/axis/stars")
 
 PROSE_TOOLS = (
+    ROOT / "tools" / "family" / "ui_prose.py",
     Path(os.path.expanduser("~/Documents/deadlock-model-forge/tools/ui_prose.py")),
     Path("F:/Documents/portal-shell/tools/ui_prose.py"),
 )
-PROSE_MJS = Path("F:/Documents/brass-meridian/tools/prose.mjs")
+PROSE_MJS = ROOT / "tools" / "family" / "prose.mjs"
 
 MAX_WORDS = 18
 MAX_CHARS = 92
@@ -246,6 +248,29 @@ def sw(build: str) -> str:
     return SERVICE_WORKER.read_text(encoding="utf-8").replace("__BUILD__", build)
 
 
+def store_rows() -> str:
+    if not STORE.exists():
+        return ""
+    try:
+        store = json.loads(STORE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return ""
+    rows = []
+    for row in store.get("apps") or []:
+        if not isinstance(row, dict) or not row.get("name"):
+            continue
+        name = str(row["name"])
+        if str(row.get("kind") or "") != "phone":
+            continue
+        if name == "settings":
+            continue
+        label = name if name == "springboard" else f'<a href="/landing/{name}">{name}</a>'
+        rows.append(f'<tr><td>{label}</td>'
+                    f'<td>{row.get("identity", "")}</td>'
+                    f'<td>{row.get("ui_audit", "")}</td></tr>')
+    return "\n".join(rows)
+
+
 def build_id(copy: dict[str, str], p: dict, m: dict) -> str:
     """One build name for the page and its worker, from the page's own bytes.
 
@@ -271,6 +296,7 @@ def page(copy: dict[str, str], p: dict, m: dict, v: dict[str, str] | None = None
         for index in (1, 2, 3)
     )
     run = "\n".join(p["requirements"] + ["python shell.py"])
+    store = store_rows()
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -363,13 +389,13 @@ def page(copy: dict[str, str], p: dict, m: dict, v: dict[str, str] | None = None
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="eyebrow">{copy['eyebrow']}</p>
+<main data-region="body">
+  <header data-region="bar">
+    <p class="eyebrow" data-region="status">{copy['eyebrow']}</p>
     <h1>{copy['headline']}</h1>
     <p class="lede">{copy['lede']}</p>
     <figure class="surface hero" data-contour="card">
-      <img src="hero.png" alt="{copy['caption']}">
+      <img src="/hero.png" alt="{copy['caption']}">
       <figcaption class="caption">{copy['caption']}</figcaption>
     </figure>
     <div class="links">
@@ -382,6 +408,17 @@ def page(copy: dict[str, str], p: dict, m: dict, v: dict[str, str] | None = None
     <h2>The record</h2>
     <div class="grid">
 {cards}
+    </div>
+  </section>
+
+  <section>
+    <section>
+    <h2>Public family app stores</h2>
+    <div class="surface panel" data-contour="card">
+      <table>
+        <tr><td>store</td><td>identity</td><td>audit</td></tr>
+        {store}
+      </table>
     </div>
   </section>
 
@@ -422,13 +459,13 @@ def page(copy: dict[str, str], p: dict, m: dict, v: dict[str, str] | None = None
     </div>
   </section>
 
-  <footer>{copy['footer']} <a href="family-look.md">The look in prose</a></footer>
+  <footer data-region="foot">{copy['footer']} <a href="family-look.md">The look in prose</a></footer>
 </main>
 <script type="module">
   // The assets are named by their own bytes, so a page and the module it asks for cannot be from
   // two different builds: a fresh page never pairs with a module an old visit left in the cache.
-  import {{ loadContour, fillContours }} from "./contour.js?v={v['js']}";
-  await loadContour("./contour.json?v={v['json']}");
+  import {{ loadContour, fillContours }} from "/contour.js?v={v['js']}";
+  await loadContour("/contour.json?v={v['json']}");
   fillContours(document);
   // Every surface is measured again when its box changes, exactly as the shell does it.
   const again = () => fillContours(document);
@@ -471,7 +508,7 @@ def page(copy: dict[str, str], p: dict, m: dict, v: dict[str, str] | None = None
   // it already had. The worker takes over the document and the module and always asks the server
   // first, which is what makes this page converge on the deployment rather than on a memory of it.
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {{
-    navigator.serviceWorker.register("./sw.js", {{ updateViaCache: "none", scope: "./" }}).catch(() => {{}});
+    navigator.serviceWorker.register("/sw.js", {{ updateViaCache: "none", scope: "/" }}).catch(() => {{}});
   }}
 </script>
 </body>
@@ -569,9 +606,9 @@ def check() -> int:
         elif worker.read_text(encoding="utf-8") != sw(build_id(copy, p, m)):
             problems.append("docs/sw.js is not this build's worker")
         v = versions()
-        if f'from "./contour.js?v={v["js"]}"' not in target:
+        if f'from "/contour.js?v={v["js"]}"' not in target:
             problems.append("landing-assets-unversioned: the module URL is not the module's own bytes")
-        if f'loadContour("./contour.json?v={v["json"]}")' not in target:
+        if f'loadContour("/contour.json?v={v["json"]}")' not in target:
             problems.append("landing-drawing-unversioned: the drawing URL is not the drawing's own bytes")
     for problem in problems:
         print(f"[FAIL] {problem}")

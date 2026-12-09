@@ -46,8 +46,12 @@ def post(path: str, body: dict, timeout: float = 60.0) -> dict:
     request = urllib.request.Request(
         BASE + path, data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json"}, method="POST")
-    with urllib.request.urlopen(request, timeout=timeout, context=context) as answer:
-        return json.loads(answer.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(request, timeout=timeout, context=context) as answer:
+            return json.loads(answer.read().decode("utf-8"))
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode("utf-8", "replace")
+        raise SystemExit(f"dialin-call-refused: {error.code}: {detail[:600]}") from error
 
 
 def keygen() -> dict:

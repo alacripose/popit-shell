@@ -36,6 +36,18 @@ TOOLS = {
     "list_dir": {"required": {"path": str}},
     "search": {"required": {"pattern": str}},
     "run_script": {"required": {"path": str}},
+    "debian_probe": {"required": {}},
+    "debian_transport": {"required": {}},
+    "debian_run": {"required": {"command": str}},
+    "family_bring_forward": {"required": {}},
+    "ledger_record": {"required": {"kind": str}},
+    "ledger_chain": {"required": {}},
+    "civilian_learn": {"required": {"store": str}},
+    "kit_autology": {"required": {}},
+    "surface_admit": {"required": {"url": str}},
+    "surface_admit_dual": {"required": {"url": str, "signers": str}},
+    "landing_publish": {"required": {"name": str, "ticket": str}},
+    "store_refresh": {"required": {"ticket": str}},
     "done": {"required": {}},
 }
 FORBIDDEN_ARGS = ("python -c", "bash -c", "sh -c", "node -e")

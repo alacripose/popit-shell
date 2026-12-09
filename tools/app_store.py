@@ -22,7 +22,13 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs" / "app-store.json"
 KINDS = ("window", "phone")
-NAMES = ("dialin", "settings", "prose", "springboard", "archive", "evidence", "bridge-toast")
+PUBLICATION_REFUSED = {"refusal": "app-store-refusal-surface"}
+NAMES = ()
+
+
+def publication_refusal(name: str) -> str:
+    """A surface that is allowed to draw but is never allowed onto the store shelf."""
+    return PUBLICATION_REFUSED.get(name, "")
 
 
 def fetch(path: str, port: int) -> tuple[int, dict]:
@@ -57,13 +63,21 @@ def main() -> int:
         return 1
     apps = registry.get("apps") or {}
     rows, refusals = [], []
-    for name in NAMES:
+    names = [name for name in apps if name != "settings"]
+    for name in names:
         row = apps.get(name) or {}
         kind = str(row.get("kind") or "")
         if kind not in KINDS:
             print(f"store-foreign-package: {name} is {kind or 'untyped'}, not {' or '.join(KINDS)}",
                   file=sys.stderr)
             return 1
+        if publication_refusal(name):
+            code = publication_refusal(name)
+            print(f"store-refused-surface: {name} is refused {code}", file=sys.stderr)
+            refusals.append({"name": name, "kind": kind,
+                             "refused": {"code": code,
+                                         "detail": "the surface declares it cannot be published"}})
+            continue
         if not row.get("verified"):
             refused = (row.get("refused") or {}).get("code") or "unverified"
             print(f"store-unverified: {name} is refused {refused}", file=sys.stderr)
@@ -85,19 +99,24 @@ def main() -> int:
             "ui_audit": audit_state,
             "verified": audit_state == "passed",
             "driver": row.get("driver", ""),
+            "icon_frame": row.get("icon_frame", ""),
+            "launch_proof": row.get("launch_proof", ""),
+            "admission": row.get("admission", ""),
+            "witness": row.get("witness", ""),
+            "depends": row.get("depends", []),
             "added_to_the_family": {
                 "dialin": ["call desk", "lane selection", "voice document", "probe log",
                            "the bridge surface"],
-                "settings": ["appearance", "motion", "layout", "apps", "functions", "device",
-                             "package"],
                 "prose": ["prose inventory", "per-project progress", "external document links"],
-                "springboard": ["signed tiles", "app launch", "offline shell"],
+                "springboard": ["signed tiles", "app launch", "offline home app"],
                 "archive": ["project index", "per-project files", "evidence state",
                             "cache clean"],
                 "evidence": ["evidence root state", "copy receipts", "recorded assets",
                              "backup act"],
                 "bridge-toast": ["steam login handoff", "wish receipt", "secure bridge link"],
-            }[name],
+                "misalignment": ["bridge receipt", "project surface", "live diff blocks",
+                                 "driver coverage", "feeling-wheel self-state", "family audio"],
+            }.get(name, ["generated landing page", "devkit publication", "public store subscription"]),
         })
     for name, row in (registry.get("foreign") or {}).items():
         refusal = row.get("refused") or {}

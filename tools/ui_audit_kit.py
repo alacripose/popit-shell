@@ -18,15 +18,19 @@ import cua
 
 PORT = 5307
 TITLE = "popit toast · measurement"
-APPS = ("settings", "springboard", "prose", "archive", "evidence", "bridge-toast", "dialin")
+APPS = ("settings", "springboard", "prose", "store", "refusal", "archive", "evidence", "bridge-toast",
+        "dialin", "misalignment")
 ROUTES = {
     "dialin": "/toast.html?uiaudit=1&app=dialin",
     "settings": "/toast.html?window=settings&uiaudit=1&app=settings",
     "springboard": "/phone.html?embedded=1&uiaudit=1&app=springboard",
     "prose": "/toast.html?window=prose&uiaudit=1&app=prose",
+    "store": "/toast.html?window=store&uiaudit=1&app=store",
+    "refusal": "/toast.html?window=refusal&uiaudit=1&app=refusal",
     "archive": "/toast.html?window=archive&uiaudit=1&app=archive",
     "evidence": "/toast.html?window=evidence&uiaudit=1&app=evidence",
     "bridge-toast": "/toast.html?window=bridge-toast&uiaudit=1&app=bridge-toast",
+    "misalignment": "/toast.html?window=misalignment&uiaudit=1&app=misalignment",
 }
 AUDIT_STORE = ROOT / "runlogs" / "toast" / "apps" / "ui-audit.json"
 RECEIPT = ROOT / "artifacts" / "receipts" / "ui-audit-kit.json"

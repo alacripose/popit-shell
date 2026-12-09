@@ -80,19 +80,48 @@ STAGE_URL = STAGE_BASE + "/{name}.tar.gz"
 PROFILE_URL = STAGE_BASE + "/{name}.json"
 CORPUS_INGEST = "/opt/cua-driver/tools/cua_ingest_profile.py"
 
-ROSTER = (
-    "deadlock-model-forge",
-    "popit-shell",
-    "portal-shell",
-    "brass-meridian",
-    "mc3-client13",
-    "db-mc-indev",
-    "ala-system",
-    "alacripose-landing",
-    "AWA3D",
-    "income-engine",
-    "laya-cua-agent",
+REGISTER = PROJECTS_ROOT / "civilian-restore" / "docs" / "FAMILY-PROJECT-AUDIT.md"
+# The canonical record's digest as the permanent fixture names it (civilian-restore/AGENTS.md
+# line 136), and the three Debian roots the fixture requires beside the record's desktop table.
+REGISTER_DIGEST = "blake3:a5bfccd60184"
+DEBIAN_PROJECTS = (
+    ("debian-popit-shell", "<debian>/home/<user>/civilian-restore"),
+    ("debian-cua-devkit", "<debian>/home/<user>/cua-devkit"),
+    ("debian-popit-driver", "<debian>/home/<user>/popit-driver"),
 )
+
+
+def family_register() -> dict[str, pathlib.Path]:
+    """The record's project table only (it states 55 roots), plus the fixture's Debian rows."""
+    rows: dict[str, pathlib.Path] = {}
+    if REGISTER.is_file():
+        in_table = False
+        for line in REGISTER.read_text(encoding="utf-8").splitlines():
+            if line.startswith("| Project | Root |"):
+                in_table = True
+                continue
+            if not in_table:
+                continue
+            if not line.startswith("|"):
+                break
+            cells = [cell.strip() for cell in line.strip("|").split("|")]
+            if len(cells) != 8 or cells[0].startswith("---"):
+                continue
+            name = cells[0].strip("`")
+            root = cells[1].strip("`")
+            if not name or not root.startswith("<"):
+                continue
+            path = (root.replace("<drive-F>", "F:")
+                    .replace("<home>", str(pathlib.Path.home()))
+                    .replace("<legacy-home>", "D:/home/<user>"))
+            rows[name] = pathlib.Path(path)
+    for name, _root in DEBIAN_PROJECTS:
+        rows[name] = PROJECTS_ROOT / name
+    return rows
+
+
+REGISTERED = family_register()
+ROSTER = tuple(REGISTERED)
 
 PHASES = ("inventory", "driver", "stage", "docs", "verify")
 PHASE_WEIGHT = {"inventory": 52, "driver": 10, "stage": 18, "docs": 15, "verify": 5}
@@ -135,6 +164,8 @@ def display(path: pathlib.Path) -> str:
 
 
 def project_root(name: str) -> pathlib.Path:
+    if name in REGISTERED:
+        return REGISTERED[name]
     for base in PROJECTS_ROOTS:
         candidate = base / name
         if candidate.is_dir():
@@ -196,6 +227,7 @@ class Job:
             "project": display(self.root),
             "present": self.present,
             "phase": self.phase,
+            "state": "refused" if self.refusal else ("copy_held" if self.hits else "passed"),
             "percent": self.percent,
             "busy": self.busy,
             "visible": self.visible,
@@ -537,8 +569,8 @@ def render_project(job: Job) -> pathlib.Path:
                  f'{esc(job.name)}</h1></header><main>')
     parts.append('<nav><a href="/api/toast/prose/doc/../index.html">family index</a>'
                  f'<span class="mono">{esc(display(job.root))}</span></nav>')
-    state = "refused" if job.refusal else "passed"
-    parts.append(f'<p><span class="badge {"bad" if job.refusal else "ok"}">{esc(state)}</span> '
+    state = "refused" if job.refusal else ("copy_held" if job.hits else "passed")
+    parts.append(f'<p><span class="badge {"bad" if job.refusal or job.hits else "ok"}">{esc(state)}</span> '
                  f'<span class="mono">{esc(job.visible)} drawn string(s) &middot; {esc(job.hits)} hit(s) &middot; '
                  f'{esc(job.files)} file(s)</span></p>')
     if job.refusal:
@@ -754,6 +786,7 @@ def report(projects: tuple[str, ...] = ROSTER) -> dict:
     jobs = run(projects)
     rows = [job.as_dict() for job in jobs]
     refused = [row["name"] for row in rows if row["refusal"]]
+    held = [row["name"] for row in rows if row["hits"] and not row["refusal"]]
     body = {
         "schema": SCHEMA,
         "at": iso(),
@@ -764,6 +797,12 @@ def report(projects: tuple[str, ...] = ROSTER) -> dict:
             "ui_chars": CHECKER.MAX_UI_CHARS if CHECKER else None,
             "extractors": sorted(CHECKER.EXTRACTORS) if CHECKER else [],
         },
+        "register": {"path": display(REGISTER), "digest": REGISTER_DIGEST,
+                      "lines": len(REGISTER.read_text(encoding="utf-8").splitlines())
+                      if REGISTER.is_file() else 0,
+                      "section": "the record's project table, 55 roots as its header states",
+                      "projects": len(REGISTERED),
+                      "debian": [name for name, _root in DEBIAN_PROJECTS]},
         "driver": {"staged_root": STAGED_ROOT, "stage_roots": list(STAGED_ROOTS),
                    "state": STAGED.get("state"), "projects": STAGED.get("projects"),
                    "detail": STAGED.get("detail")},
@@ -772,7 +811,9 @@ def report(projects: tuple[str, ...] = ROSTER) -> dict:
         # The window links these through the shell's own route, not a port of this program's.
         "rows": rows,
         "projects": len(rows),
-        "passed": sum(1 for row in rows if not row["refusal"]),
+        "passed": sum(1 for row in rows if not row["refusal"] and not row["hits"]),
+        "copy_held": held,
+        "state": "refused" if refused else ("copy_held" if held else "passed"),
         "refused": refused,
         "index": "/api/toast/prose/doc/../index.html",
     }
