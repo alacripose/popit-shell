@@ -2658,6 +2658,10 @@ function wire() {
       setSurface("desk");
       return;
     }
+    // A request for the home shows the home. Returning without the surface change left the
+    // window on whatever it was showing, which is the bar-with-no-frame the fallback exists
+    // to prevent.
+    if (data.app === "springboard") setSurface("springboard");
     if (data.app === "springboard") {
       return;
     }

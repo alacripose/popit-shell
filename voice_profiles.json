@@ -14,7 +14,7 @@
     "engine": "spectrogram",
     "source": "piper-corpus",
     "corpus_path": "voice_baseline.json",
-    "corpus_digest": "blake3:61a198172cf0e2135e732c611d74b48c9cce506f0f7fbc67f0d56740b525ab5f",
+    "corpus_digest": "blake3:1472d96d800b63bd4f83f37851597aa323166bb0f8b230a5f8b7f0608b010d25",
     "models": 9,
     "references": 20,
     "hum_hz": 46,
@@ -97,7 +97,7 @@
       "min_gap_ms": 180,
       "sentence_pause_ms": 300,
       "corpus_voice": "libritts_r-s150",
-      "piper_model": "cori",
+      "piper_model": "libritts",
       "star_score": 0.7353
     },
     "alacrity": {
@@ -141,7 +141,7 @@
       "min_gap_ms": 180,
       "sentence_pause_ms": 180,
       "corpus_voice": "libritts_r-s0",
-      "piper_model": "cori",
+      "piper_model": "libritts",
       "star_score": 0.7353
     },
     "whisper": {
@@ -155,7 +155,7 @@
       "min_gap_ms": 180,
       "sentence_pause_ms": 200,
       "corpus_voice": "libritts_r-s525",
-      "piper_model": "cori",
+      "piper_model": "libritts",
       "star_score": 0.7353
     },
     "ash": {
@@ -193,7 +193,7 @@
       "voice": "david",
       "rate": -4,
       "pitch": -6,
-      "min_gap_ms": 180,
+      "min_gap_ms": 2200,
       "sentence_pause_ms": 450,
       "corpus_voice": "libritts_r-s375",
       "piper_model": "libritts",

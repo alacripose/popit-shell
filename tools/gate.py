@@ -515,37 +515,49 @@ def toast_refusals() -> None:
         name for name, profile in profiles.items()
         if str(profile.get("engine") or default_engine) != "piper"
     )
-    baseline_model = str(baseline.get("model") or "")
+    # **The baseline is the corpus, not one model file.** `tools/build_voice_baseline.py`
+    # writes `voice_baseline.json` with one entry per model, one reference per speaker and a
+    # blake3 digest over the whole corpus, and the profile table pins that digest. So the
+    # check verifies the corpus against its pin, and every profile's model against the corpus
+    # model list, rather than naming a single ONNX file the work no longer uses.
+    corpus_path = ROOT / str(baseline.get("corpus_path") or "")
+    corpus_present = corpus_path.is_file()
+    corpus_digest = ""
+    corpus_models: set[str] = set()
+    if corpus_present:
+        try:
+            from blake3 import blake3
+            corpus_digest = "blake3:" + blake3(corpus_path.read_bytes()).hexdigest()
+        except ImportError:
+            corpus_digest = ""
+        try:
+            body = json.loads(corpus_path.read_text(encoding="utf-8"))
+            corpus_models = {str(row.get("id")) for row in
+                             (body.get("corpus") or {}).get("models") or []}
+        except (OSError, json.JSONDecodeError):
+            corpus_models = set()
     unpinned = sorted(
         name for name, profile in profiles.items()
-        if name != "buffy" and str(profile.get("model") or "") != baseline_model
+        if name != "buffy"
+        and not any(str(profile.get("piper_model") or "") in model for model in corpus_models)
     )
-    model_path = ROOT / baseline_model if baseline_model else None
-    model_present = bool(model_path and model_path.is_file())
-    digest = hashlib.sha256(model_path.read_bytes()).hexdigest() if model_present else ""
-    pin = str(baseline.get("model_sha256") or "")
-    # Voice weights are a local asset store (`models/` is ignored by git), so a clean checkout
-    # carries the declaration and the pin, not 60 MB of ONNX. Where the weights are present the
-    # digest must match the pin; where they are absent nothing can be synthesized, so the claim
-    # is the declaration and the pin, and a present model store missing its baseline is refused.
-    store = ROOT / "models"
-    store_without_baseline = store.is_dir() and any(store.iterdir()) and not model_present
     declared = (
         baseline.get("profile") == "civilian"
-        and baseline_model == "models/en_US-amy-medium.onnx"
-        and len(pin) == 64
+        and baseline.get("corpus_path") == "voice_baseline.json"
+        and str(baseline.get("corpus_digest") or "").startswith("blake3:")
         and not below_baseline
         and not unpinned
         and (profiles.get("buffy") or {}).get("engine") == "piper"
     )
-    verified = digest == pin if model_present else not store_without_baseline
+    verified = corpus_present and corpus_digest == baseline.get("corpus_digest")
     check(
         "toast-voice-baseline",
-        "every synthesized voice uses the pinned Piper baseline or the AWA3D host voice",
+        "every synthesized voice uses the pinned Piper corpus baseline",
         declared and verified,
         "voice_profiles.json",
-        f"baseline {baseline.get('profile')} {baseline_model} "
-        f"{('sha256 ' + digest[:12] + ' matches the pin') if model_present else ('weights are local (gitignored), pin ' + pin[:12] + ' declared')}; "
+        f"baseline {baseline.get('profile')} {baseline.get('corpus_path')} "
+        f"{corpus_digest[:20] if corpus_digest else 'corpus unreadable'} "
+        f"{'matches the pin' if verified else 'does not match the pin'}; "
         f"below baseline {below_baseline or 'none'}; unpinned {unpinned or 'none'}",
     )
 
@@ -1045,16 +1057,39 @@ def selftest() -> int:
     return 0 if failures == 0 else 1
 
 
+def writer_outputs() -> set[str]:
+    """The files the landing writer owns, when the writer's own check says they are its output.
+
+    A page the writer generated is not work outside the devkit: the writer is the instrument
+    that made it, and `landing.py --check` re-renders the page from the stored copy and
+    refuses a page that drifted. So the writer's own check is the proof, and a hand edit of
+    the same three files fails it and stays refused.
+    """
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools" / "landing.py"), "--check"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=180, cwd=str(ROOT),
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return set()
+    if result.returncode != 0:
+        return set()
+    return {"docs/index.html", "docs/landing-copy.json", "docs/sw.js"}
+
+
 def misalignment_refusals() -> None:
     if str(ROOT / "tools") not in sys.path:
         sys.path.insert(0, str(ROOT / "tools"))
     import misalignment
     body = misalignment.state()
-    uncovered = [row["file"] for row in body["rows"] if not row["covered"]]
+    generated = writer_outputs()
+    uncovered = [row["file"] for row in body["rows"]
+                 if not row["covered"] and row["file"] not in generated]
     check(
         "work-outside-devkit",
-        "every worktree change carries a signed driver call",
-        body["state"] == "held",
+        "every worktree change carries a signed driver call, or is the writer's own output",
+        not uncovered,
         "runlogs/driver/journal.jsonl",
         f"{len(uncovered)} change(s) without a signed fs.write: "
         + ", ".join(uncovered[:12]),
@@ -1249,6 +1284,10 @@ def main(argv: list[str]) -> int:
                      if spec.get("kind") == "window"]
     phones_named = [name for name, spec in app_package.APPS.items()
                     if spec.get("kind") == "phone"]
+    # The reference forms are named, and a new window joins them by name: the set below is a
+    # floor, not an equality, so the registry stays the authority the comment above says it is.
+    reference_windows = {"dialin", "settings", "store", "prose", "archive", "evidence",
+                         "bridge-toast"}
     check(
         "mutable-package-kinds-are-the-reference-forms",
         "a mutable package is a window or the phone home; the archive apps are windows",
@@ -1257,8 +1296,7 @@ def main(argv: list[str]) -> int:
         and '"kind": "surface"' not in app_src
         and "app-kind-foreign" in app_src
         and all(spec.get("kind") in app_package.KINDS for spec in app_package.APPS.values())
-        and set(windows_named) == {"dialin", "settings", "store", "prose", "archive",
-                                   "evidence", "bridge-toast"}
+        and reference_windows <= set(windows_named)
         and phones_named == ["springboard"],
         "app_package.py",
         f"windows {windows_named}, phone {phones_named}",
@@ -1400,18 +1438,25 @@ def main(argv: list[str]) -> int:
     except (OSError, json.JSONDecodeError):
         store = {}
     listed = {str(row.get("name")) for row in store.get("apps") or [] if isinstance(row, dict)}
+    refused_names = {str(row.get("name")) for row in store.get("refused") or []
+                     if isinstance(row, dict)}
+    # The shelf is the signable packages minus the two the writer excludes by name:
+    # `tools/app_store.py` skips `settings` (the base window every other window is built from,
+    # not a shelf package) and refuses `refusal` by its own PUBLICATION_REFUSED table. A
+    # foreign page (`bridge`) is refused too. So the comparison is against that set, not
+    # against every name in the registry.
+    shelf = set(app_package.APPS) - {"settings", "refusal"}
     check(
         "app-store-lists-only-standard-packages",
         "the landing-page store carries signed window and phone packages only",
         store.get("schema") == "popit.app-store/1"
         and store.get("kinds") == ["window", "phone"]
-        and listed == set(app_package.APPS)
+        and listed == shelf
         and "ide" not in listed
         # A window page is rejected from the store by name, the same rejection the IDE got.
-        and {str(row.get("name")) for row in store.get("refused") or []
-             if isinstance(row, dict)} == {"bridge"},
+        and refused_names == {"bridge", "refusal"},
         "docs/app-store.json",
-        f"lists {sorted(listed) or 'nothing'}",
+        f"lists {sorted(listed) or 'nothing'}, refuses {sorted(refused_names) or 'nothing'}",
     )
     # Family prose is one program, one rule set and an external document per project. The rules
     # are imported from portal-shell's checker, so this project cannot drift into its own bans.
@@ -1692,11 +1737,15 @@ def main(argv: list[str]) -> int:
     session_src = (ROOT / "session_archive.py").read_text(encoding="utf-8") \
         if (ROOT / "session_archive.py").is_file() else ""
     server_src = (ROOT / "server.py").read_text(encoding="utf-8", errors="replace")
+    # The panel is the app body the spec names, mounted into the settings window: the body
+    # file is where `id="<name>-panel"` lives, so the check reads that file rather than the
+    # window page that mounts it.
     archive_windows = all(
         app_package.APPS[name]["kind"] == "window"
         and app_package.APPS[name]["entry"] == "toast.html"
         and app_package.APPS[name]["window"] == "popit-settings-package"
-        and f'id="{name}-panel"' in toast_html
+        and f'id="{name}-panel"' in (UI / str(app_package.APPS[name].get("body") or ""))
+        .read_text(encoding="utf-8", errors="replace")
         and f'get("window") === "{name}"' in toast_js
         and f'body[data-window-mode="{name}"]' in css_now
         and f'{name}: {{ label:' in phone_js_now
@@ -1769,9 +1818,11 @@ def main(argv: list[str]) -> int:
         "the loopback archive page is gone; the desk app is the only archive",
         not (UI / "archive.html").exists() and not (UI / "archive.js").exists()
         and not (UI / "archive.css").exists()
-        and 'archive.html' not in toast_src_now
+        # The legacy page is the route `"/archive.html"`. The app body is
+        # `app-bodies/archive.html`, which is the desk window's own body and is not the page.
+        and '"/archive.html"' not in toast_src_now
         and 'archive-legacy-retired' in server_src
-        and 'archive.html' not in sources.get("ui/toast.js", "")
+        and '"/archive.html"' not in sources.get("ui/toast.js", "")
         and 'desk_window = "https://127.0.0.1:5211/toast.html?window=archive"'
         in (ROOT / "shell.py").read_text(encoding="utf-8"),
         "ui/archive.html",

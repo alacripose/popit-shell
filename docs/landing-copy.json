@@ -1,7 +1,7 @@
 {
   "schema": "popit-shell.landing-copy/1",
-  "machine": "56c8e0c7d19ebd5fa613d7b7a6a647a199e7c59729cb999305e601c4ecc0fcc9",
-  "prose": "c0ee60967897a6e9d7b9bc3d28808443f7dceb1014ed45b6fab7f069dd0c0cc6",
+  "machine": "3767058e0224f3c2bad8800011cb59d8f3d7730ae84096a62a1e115a9b9a6542",
+  "prose": "5f81abe6f90573a50a6b95d17a4194439009cf4f2334a7a4911c0e59a529edea",
   "reading": {
     "host": "Debian 13",
     "version": "CUA v2.7.3",
@@ -26,9 +26,9 @@
     "card2_title": "The stars",
     "card2_body": "6 stars run from presence to continuity",
     "card3_title": "The gate",
-    "card3_body": "The gate runs 86 checks, first is family-look-pinned",
+    "card3_body": "The gate runs 88 checks, first is family-look-pinned",
     "numbers_title": "Pinned numbers",
-    "numbers_note": "The reading is 56c8e0c7d19e over three routes",
+    "numbers_note": "The reading is 3767058e0224 over three routes",
     "run_title": "Run it",
     "run_note": "Windows 10 or 11 with Python 3.13",
     "footer": "Debian 13 wrote this page from its own readings"

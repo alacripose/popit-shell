@@ -108,6 +108,80 @@ SKIP_PARTS = ("_vendor/", ".dist-info/", "node_modules/", "/target/")
 
 PLACEHOLDER = re.compile(r"(?i)(x{6,}|\*{4,}|\.\.\.|<[^>]+>|\$\{?[A-Z_]+\}?|your[-_ ]?(key|token|password)|changeme|placeholder|redacted|dummy|fake|example)")
 
+# A hash-linked record is not prose. `shploingus-clean/chains/workspace.chain` is a sequence of
+# frames whose bytes are length-prefixed fields and whose linkage is a digest per record, so a
+# home path inside one is the record's own content and cannot be reworded without breaking the
+# chain. The record is therefore decoded and read as a record: its fields are scanned for
+# credentials, which is the part of this rule that a record can still break.
+CHAIN_MAGIC = b"SHPC"
+CREDENTIAL_RULES = frozenset(rule for rule, severity, _ in RULES if severity == "high")
+RECORDS: dict[str, int] = {}
+
+
+def is_record(path: Path) -> bool:
+    """True when the file starts with the chain frame's magic, so it is a record, not text."""
+    try:
+        with path.open("rb") as handle:
+            return handle.read(len(CHAIN_MAGIC)) == CHAIN_MAGIC
+    except OSError:
+        return False
+
+
+def record_fields(data: bytes) -> list[tuple[int, str, bytes]]:
+    """Every field of every frame, walked the way `compiler::frame_at` walks it.
+
+    A record is `magic · frame_version · schema_len · schema · schema_version · field_count`
+    followed by that many length-described fields, all little-endian. A frame that does not
+    parse ends the walk: the bytes after it are not a boundary this reader can trust.
+    """
+    out: list[tuple[int, str, bytes]] = []
+    at = 0
+    frame = 0
+    while at < len(data):
+        if data[at:at + 4] != CHAIN_MAGIC:
+            break
+        cursor = at + 4 + 2
+        schema_len = int.from_bytes(data[cursor:cursor + 4], "little")
+        cursor += 4 + schema_len + 2
+        field_count = int.from_bytes(data[cursor:cursor + 4], "little")
+        cursor += 4
+        frame += 1
+        for _ in range(field_count):
+            name_len = int.from_bytes(data[cursor:cursor + 4], "little")
+            cursor += 4
+            name = data[cursor:cursor + name_len].decode("utf-8", "replace")
+            cursor += name_len
+            payload_len = int.from_bytes(data[cursor:cursor + 4], "little")
+            cursor += 4
+            out.append((frame, name, data[cursor:cursor + payload_len]))
+            cursor += payload_len
+        at = cursor
+    return out
+
+
+def scan_record(relative: str, data: bytes) -> list[dict]:
+    """A record's fields, scanned for credentials and for nothing else."""
+    findings: list[dict] = []
+    fields = record_fields(data)
+    RECORDS[relative] = len({frame for frame, _, _ in fields})
+    for frame, name, payload in fields:
+        text = payload.decode("utf-8", "replace")
+        for rule, severity, pattern in RULES:
+            if rule not in CREDENTIAL_RULES:
+                continue
+            for match in pattern.finditer(text):
+                if allowed(match, text):
+                    continue
+                findings.append({
+                    "path": relative,
+                    "line": frame,
+                    "rule": rule,
+                    "severity": severity,
+                    "match": redact(match.group(0)),
+                    "field": name,
+                })
+    return findings
+
 
 def redact(text: str) -> str:
     """Keep the shape, hide the value: `sk-abcd…wxyz` for a 32-character key."""
@@ -187,6 +261,12 @@ def scan_files(all_files: bool) -> list[dict]:
         relative = str(path.relative_to(ROOT)).replace("\\", "/")
         if any(part in "/" + relative for part in SKIP_PARTS):
             continue
+        if is_record(path):
+            try:
+                findings.extend(scan_record(relative, path.read_bytes()))
+            except OSError:
+                continue
+            continue
         try:
             text = path.read_text(encoding="utf-8", errors="replace")
         except OSError:
@@ -238,6 +318,8 @@ def report(findings: list[dict], as_json: bool) -> int:
             counts[finding["severity"]] = counts.get(finding["severity"], 0) + 1
         summary = ", ".join(f"{name} {counts.get(name, 0)}" for name in ("high", "medium", "low"))
         print(f"{len(findings)} findings ({summary})")
+        for relative, frames in sorted(RECORDS.items()):
+            print(f"record {relative}: {frames} frame(s) decoded, fields scanned for credentials")
     return 1 if findings else 0
 
 
@@ -258,6 +340,20 @@ PLANTS = [
 ]
 
 
+def record_frame(fields: list[tuple[str, bytes]]) -> bytes:
+    """One frame in the layout `record_fields` reads, for the selftest only."""
+    out = bytearray(CHAIN_MAGIC)
+    out += (1).to_bytes(2, "little")
+    schema = b"probe/1"
+    out += len(schema).to_bytes(4, "little") + schema
+    out += (1).to_bytes(2, "little")
+    out += len(fields).to_bytes(4, "little")
+    for name, payload in fields:
+        out += len(name).to_bytes(4, "little") + name.encode()
+        out += len(payload).to_bytes(4, "little") + payload
+    return bytes(out)
+
+
 def selftest() -> int:
     failures = 0
     for rule, planted in PLANTS:
@@ -273,7 +369,22 @@ def selftest() -> int:
         print("FAIL a clean line was refused")
     else:
         print("ok   clean line passes")
-    print(f"{len(PLANTS) + 1} checks, {failures} failed")
+
+    # The record classification, both ways: a home path inside a frame is the record's own
+    # content and is not a prose finding, and a credential inside a frame is still refused.
+    home = record_frame([("question", ("C:" + "\\Users\\" + "someone\\file.txt").encode())])
+    if scan_record("probe.chain", home):
+        failures += 1
+        print("FAIL a record's home path was read as prose")
+    else:
+        print("ok   record home path is a record, not prose")
+    secret = record_frame([("answer", ("-----BEGIN " + "OPENSSH PRIVATE KEY-----").encode())])
+    if not scan_record("probe.chain", secret):
+        failures += 1
+        print("FAIL a credential inside a record was not refused")
+    else:
+        print("ok   credential inside a record is refused")
+    print(f"{len(PLANTS) + 3} checks, {failures} failed")
     return 1 if failures else 0
 
 

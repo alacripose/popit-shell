@@ -18,10 +18,10 @@
       "entry": "toast.html",
       "pages": 4,
       "regions": 4,
-      "identity": "app-dialin@205+blake3:5becdab168bd45b7ce66e2641b6cc72fce6e3c51f0885f6c6bf7bd32ab03cdb4",
-      "revision": 205,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-dialin@219+blake3:30e3dca73b9fef471c8ca5ba8a139bbae77996986bcbf80874d8b72579f6aacd",
+      "revision": 219,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {},
       "launch_proof": {
@@ -46,24 +46,24 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
           "app": "dialin",
-          "at": "2026-12-01T08:53:57+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015357-534.png",
-          "digest": "blake3:12e6edf1b84d1e461e41864d2ae76c28da5bde881e322cdb63353651e835ecac",
-          "height": 934,
+          "at": "2026-12-01T16:31:27+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093127-233.png",
+          "digest": "blake3:aabd8deec451f9378af20230a8deaed6b4819c641215475f8ab12c192600d5a7",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            966,
+            0,
+            1580,
+            1025
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "65d7a95b3985e9bf",
+          "sha256_16": "b790fe39b5178213",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
@@ -89,95 +89,15 @@
       ]
     },
     {
-      "name": "settings",
-      "kind": "window",
-      "entry": "toast.html",
-      "pages": 7,
-      "regions": 4,
-      "identity": "app-settings@194+blake3:8d1125e96e915bfc22cb7e76816521d31fb688c0cd6a9ab5843b96224acdd812",
-      "revision": 194,
-      "ui_audit": "passed",
-      "verified": true,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=settings",
-        "mode": "settings",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "passed",
-        "observed": {
-          "app": "settings",
-          "at": "2026-12-01T08:53:23+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015322-862.png",
-          "digest": "blake3:1e5a2a8567f17f503e3c64ca43419f71388ba750adb28b45a6c5030d1ebca74d",
-          "height": 934,
-          "observer": "cua-kit",
-          "rect": [
-            1007,
-            998,
-            1720,
-            1932
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "2a64551b630c22d3",
-          "title": "Popit toast · measurement",
-          "width": 713
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.html",
-        "settings.js",
-        "settings.css",
-        "package.js",
-        "popit-sw.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js"
-      ],
-      "added_to_the_family": [
-        "appearance",
-        "motion",
-        "layout",
-        "apps",
-        "functions",
-        "device",
-        "package"
-      ]
-    },
-    {
       "name": "prose",
       "kind": "window",
       "entry": "toast.html",
       "pages": 1,
       "regions": 4,
-      "identity": "app-prose@116+blake3:8ffd889af0dd07d588154d4db4b5fdbdad76e12d3826044984e3b9167a6323d9",
-      "revision": 116,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-prose@130+blake3:22c9402d3c7afca9640c87affa520fa28780e58414e6d84252a61714174b5fbc",
+      "revision": 130,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {},
       "launch_proof": {
@@ -202,24 +122,24 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
           "app": "prose",
-          "at": "2026-12-01T08:53:33+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015333-465.png",
-          "digest": "blake3:297958e7319d5124cf43ff4d3405bc07d5f525df9f0757d3ab9fce6740960898",
-          "height": 934,
+          "at": "2026-12-01T16:30:46+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093046-188.png",
+          "digest": "blake3:347b0acb344f93d436338833a59fe73caf6de93c247c80ea92df04ccfd1eca71",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            970,
+            19,
+            1584,
+            1044
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "118af527c5240826",
+          "sha256_16": "ab52a1486e38f14b",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
@@ -234,7 +154,8 @@
         "popit-sw.js",
         "ui-audit.js",
         "chrome.js",
-        "family-audio.js"
+        "family-audio.js",
+        "app-bodies/prose.html"
       ],
       "added_to_the_family": [
         "prose inventory",
@@ -243,25 +164,32 @@
       ]
     },
     {
-      "name": "springboard",
-      "kind": "phone",
-      "entry": "phone.html",
-      "pages": 3,
+      "name": "store",
+      "kind": "window",
+      "entry": "toast.html",
+      "pages": 1,
       "regions": 4,
-      "identity": "app-springboard@130+blake3:6132f0994517fae10fef7c4f10621a193a713a7f2575e357dfa1d737ec02f2fe",
-      "revision": 130,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-store@8+blake3:82c10052698c881792ee998dcfdcda915ede16c5e150ec0a252abb177e41d24d",
+      "revision": 8,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {},
       "launch_proof": {
         "ok": true,
-        "url": "",
-        "kind": "phone",
-        "home": true,
-        "mode": "",
-        "entry": "phone.html",
-        "refused": ""
+        "url": "/toast.html?window=store",
+        "mode": "store",
+        "entry": "toast.html",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "panel": true,
+        "mode_implemented": true,
+        "refused": "",
+        "detail": ""
       },
       "admission": {
         "ticket": "",
@@ -269,44 +197,45 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
-          "app": "springboard",
-          "at": "2026-12-01T08:53:27+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015327-593.png",
-          "digest": "blake3:29d3685e3f9dd5ddd1fc58ca27d6e38984dbd5f09049d9773d48fb2595c4fb1a",
-          "height": 934,
+          "app": "store",
+          "at": "2026-12-01T16:30:52+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093052-717.png",
+          "digest": "blake3:d30f062be68512958cb17e18818f7d4d515f948eb63081fdd44b831bf2f55e89",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            970,
+            19,
+            1584,
+            1044
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "3363f9ceb4e1b935",
+          "sha256_16": "ba01e62355808e5a",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
-        "phone.html",
-        "phone.js",
-        "phone-calls.js",
-        "phone.css",
-        "phone-sw.js",
+        "toast.html",
+        "toast.js",
+        "toast.css",
+        "settings.css",
         "package.js",
         "contour-theme.css",
         "controls.css",
         "contour.js",
+        "popit-sw.js",
         "ui-audit.js",
         "chrome.js",
-        "family-audio.js"
+        "family-audio.js",
+        "app-bodies/store.html"
       ],
       "added_to_the_family": [
-        "signed tiles",
-        "app launch",
-        "offline shell"
+        "generated landing page",
+        "devkit publication",
+        "public store subscription"
       ]
     },
     {
@@ -315,10 +244,10 @@
       "entry": "toast.html",
       "pages": 3,
       "regions": 4,
-      "identity": "app-archive@47+blake3:5fbc4ac6d10d9fc7cb4a3452e7583e26d0aee5a36e9e0124b19791c6b907ff79",
-      "revision": 47,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-archive@61+blake3:668d567b025c1709dd7812762a1fd762ec268583e06d5c6a3f1d9b019dffde01",
+      "revision": 61,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {},
       "launch_proof": {
@@ -343,24 +272,24 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
           "app": "archive",
-          "at": "2026-12-01T08:53:39+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015339-389.png",
-          "digest": "blake3:368f63715a1eb2cb1e4ec2dc025b95b5cea0f1c093b01c58bfe183c6899dce8f",
-          "height": 934,
+          "at": "2026-12-01T16:31:05+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093105-713.png",
+          "digest": "blake3:695f9370026ea97e850f223286d457ee942d6d3ee2789f5a594358b420feea07",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            970,
+            19,
+            1584,
+            1044
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "a74e15a4d5479377",
+          "sha256_16": "97b67a40d474d8e2",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
@@ -375,7 +304,8 @@
         "popit-sw.js",
         "ui-audit.js",
         "chrome.js",
-        "family-audio.js"
+        "family-audio.js",
+        "app-bodies/archive.html"
       ],
       "added_to_the_family": [
         "project index",
@@ -390,10 +320,10 @@
       "entry": "toast.html",
       "pages": 3,
       "regions": 4,
-      "identity": "app-evidence@46+blake3:0b088dbed228f44e978dc90360353757777301d55f879320e7e25ae00323ec71",
-      "revision": 46,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-evidence@60+blake3:238146a497510d392aac0d5b8dad67c9c5ca384f6dcc9048b2363ed07b0da927",
+      "revision": 60,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {},
       "launch_proof": {
@@ -418,24 +348,24 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
           "app": "evidence",
-          "at": "2026-12-01T08:53:45+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015345-728.png",
-          "digest": "blake3:2ec3b7424d7bff826809e31ed491af1253a20a1a86688877345c921c5e6b6e8c",
-          "height": 934,
+          "at": "2026-12-01T16:31:12+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093112-488.png",
+          "digest": "blake3:36926adcc9ce3866c6f5720b45b62e9d21af56f6f6f8306ed88a6a9454af850b",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            970,
+            19,
+            1584,
+            1044
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "3341c9e5972c0b5d",
+          "sha256_16": "ab76ff4031ae6aec",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
@@ -450,7 +380,8 @@
         "popit-sw.js",
         "ui-audit.js",
         "chrome.js",
-        "family-audio.js"
+        "family-audio.js",
+        "app-bodies/evidence.html"
       ],
       "added_to_the_family": [
         "evidence root state",
@@ -465,10 +396,10 @@
       "entry": "toast.html",
       "pages": 1,
       "regions": 4,
-      "identity": "app-bridge-toast@30+blake3:f0f7351dc6deb8727cc72b5626dcc7078e860e0783471d4b8f22ce77bb92cc5f",
-      "revision": 30,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-bridge-toast@44+blake3:1db36439672213a8bcf4ecbd31478d21d0028dc4c0d9c9c815a0c1b133d6043d",
+      "revision": 44,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {},
       "launch_proof": {
@@ -493,24 +424,24 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
           "app": "bridge-toast",
-          "at": "2026-12-01T08:53:51+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015351-642.png",
-          "digest": "blake3:4ebfb32f3aba14e92c95c8c4bdd0f785280c30f68739feaccb872aae4b062d67",
-          "height": 934,
+          "at": "2026-12-01T16:31:20+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093120-247.png",
+          "digest": "blake3:049cd04b6b0895d0a87ba5965d2cf90242559a702f6e52a4c668e6186b4d4d7f",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            966,
+            0,
+            1580,
+            1025
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "736213e7aa628d2c",
+          "sha256_16": "f7dce3b31286d3b4",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
@@ -540,10 +471,10 @@
       "entry": "toast.html",
       "pages": 4,
       "regions": 4,
-      "identity": "app-misalignment@5+blake3:b3eb3e8370e413547f0fa3060564e03b51ab83c7b0fde08d3be9c8028c4db888",
-      "revision": 5,
-      "ui_audit": "passed",
-      "verified": true,
+      "identity": "app-misalignment@18+blake3:892886b1a07c102491400c062c0bd4808383af186929a360e49b5521fa984956",
+      "revision": 18,
+      "ui_audit": "pending",
+      "verified": false,
       "driver": "cua-chat",
       "icon_frame": {
         "file": "misalignment.svg",
@@ -571,24 +502,24 @@
       },
       "witness": {
         "kind": "ui-audit",
-        "state": "passed",
+        "state": "pending",
         "observed": {
           "app": "misalignment",
-          "at": "2026-12-01T08:54:04+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-015403-731.png",
-          "digest": "blake3:eb3c6f0f1cd3926a8094d0d03cf868b59d9e98270823b398b77ede4fdebf4337",
-          "height": 934,
+          "at": "2026-12-01T16:31:35+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093135-353.png",
+          "digest": "blake3:933f84e506fc64f5bd4315aa9f7bdb8fb33171b92214f8660e923b10359ea4f0",
+          "height": 1025,
           "observer": "cua-kit",
           "rect": [
-            1007,
-            998,
-            1720,
-            1932
+            966,
+            0,
+            1580,
+            1025
           ],
           "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "39fd9420567093cb",
+          "sha256_16": "7d6e20024866d002",
           "title": "Popit toast · measurement",
-          "width": 713
+          "width": 614
         }
       },
       "depends": [
@@ -604,7 +535,8 @@
         "ui-audit.js",
         "chrome.js",
         "family-audio.js",
-        "misalignment.svg"
+        "misalignment.svg",
+        "app-bodies/misalignment.html"
       ],
       "added_to_the_family": [
         "bridge receipt",
@@ -614,9 +546,84 @@
         "feeling-wheel self-state",
         "family audio"
       ]
+    },
+    {
+      "name": "springboard",
+      "kind": "phone",
+      "entry": "phone.html",
+      "pages": 3,
+      "regions": 4,
+      "identity": "app-springboard@138+blake3:948df2fcc4715ffe98f694d1b34a428dd1991168606879dd0d212af2374cdb39",
+      "revision": 138,
+      "ui_audit": "pending",
+      "verified": false,
+      "driver": "cua-chat",
+      "icon_frame": {},
+      "launch_proof": {
+        "ok": true,
+        "url": "",
+        "kind": "phone",
+        "home": true,
+        "mode": "",
+        "entry": "phone.html",
+        "refused": ""
+      },
+      "admission": {
+        "ticket": "",
+        "driver": "cua-chat"
+      },
+      "witness": {
+        "kind": "ui-audit",
+        "state": "pending",
+        "observed": {
+          "app": "springboard",
+          "at": "2026-12-01T16:30:39+00:00",
+          "capture": "runlogs/toast/popit-toast---measurement-20261201-093039-790.png",
+          "digest": "blake3:e45de40fa4a488402f481bf44e72581b20d50fedc5ba5a2e7d329fc84b17b536",
+          "height": 1025,
+          "observer": "cua-kit",
+          "rect": [
+            970,
+            19,
+            1584,
+            1044
+          ],
+          "schema": "popit.ui-audit-observation/1",
+          "sha256_16": "e0766d755b96a6f4",
+          "title": "Popit toast · measurement",
+          "width": 614
+        }
+      },
+      "depends": [
+        "phone.html",
+        "phone.js",
+        "phone-calls.js",
+        "phone.css",
+        "phone-sw.js",
+        "package.js",
+        "contour-theme.css",
+        "controls.css",
+        "contour.js",
+        "ui-audit.js",
+        "chrome.js",
+        "family-audio.js"
+      ],
+      "added_to_the_family": [
+        "signed tiles",
+        "app launch",
+        "offline home app"
+      ]
     }
   ],
   "refused": [
+    {
+      "name": "refusal",
+      "kind": "window",
+      "refused": {
+        "code": "app-store-refusal-surface",
+        "detail": "the surface declares it cannot be published"
+      }
+    },
     {
       "name": "bridge",
       "kind": "window page",
