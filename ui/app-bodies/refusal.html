@@ -1,0 +1,18 @@
+  <section id="refusal-panel" data-app-body="refusal" class="session" data-contour="card" role="region"
+           aria-label="Refusal surface" hidden>
+    <div class="settings-head">
+      <span>Refusal surface</span>
+      <span id="refusal-state" class="settings-register">checking</span>
+      <button id="refusal-refresh" type="button" data-contour="card"
+              title="Read the signed app registry again">Refresh</button>
+      <button id="refusal-close" type="button" data-contour="card" aria-label="Close the refusal surface">Close</button>
+    </div>
+    <p class="settings-note">This surface derives from the settings window and cannot be published to the app stores. It lists package types the settings derivation gate refuses.</p>
+    <div class="session-head" aria-hidden="true">
+      <span>type</span><span>kind</span><span>state</span><span>identity</span><span>reason</span><span>source</span>
+    </div>
+    <div id="refusal-table" class="session-table" role="table" aria-label="Refused app types">
+      <div class="session-row" id="refusal-reading"><span>reading the signed registry?</span></div>
+    </div>
+    <p class="settings-note" id="refusal-note">refusal surface: not publishable</p>
+  </section>

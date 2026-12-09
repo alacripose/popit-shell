@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Misalignment">
+  <rect width="64" height="64" rx="14" fill="#071113"/>
+  <path d="M10 34c6-14 12 14 18 0s12 14 18 0 8 0 8 0" fill="none" stroke="#7fe3d4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="46" cy="22" r="4" fill="#f4c95d"/>
+</svg>

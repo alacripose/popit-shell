@@ -7,6 +7,8 @@ the command runner uses the same key, as root, with a bounded timeout and a rece
 """
 from __future__ import annotations
 
+from posix_port import POSIX, WINDOWLESS, unavailable  # noqa: E402  (the desk's Win32 surface)
+
 import datetime
 import hashlib
 import pathlib
@@ -42,6 +44,8 @@ class Refused(Exception):
 
 
 def _ssh(remote: str, *, timeout: float = 25.0, binary: bool = False) -> subprocess.CompletedProcess:
+    if POSIX:  # the host reads its own screen; the WSL hop belongs to the Windows client
+        return unavailable("debian_view", binary=binary)
     script = (
         "cd /root; PATH=/usr/bin:/bin /usr/bin/ssh -o BatchMode=yes "
         f"-o ConnectTimeout=5 -i {KEY} root@{HOST} {shlex.quote(remote)}"
@@ -50,7 +54,7 @@ def _ssh(remote: str, *, timeout: float = 25.0, binary: bool = False) -> subproc
         ["wsl.exe", "-d", DISTRO, "-u", "root", "--", "sh", "-c", script],
         capture_output=True, text=not binary, encoding=None if binary else "utf-8",
         errors=None if binary else "replace", timeout=timeout,
-        creationflags=0x08000000,
+        **WINDOWLESS,
     )
 
 

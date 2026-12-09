@@ -159,6 +159,7 @@ import desk_auth  # noqa: E402
 import debian_view  # noqa: E402
 import debian_window  # noqa: E402
 import dialin  # noqa: E402
+import dialin_witness  # noqa: E402
 import envelope  # noqa: E402
 import external_agents  # noqa: E402
 import hosts  # noqa: E402
@@ -167,6 +168,9 @@ import session_archive  # noqa: E402
 import settings_package  # noqa: E402
 import app_base  # noqa: E402
 import app_package  # noqa: E402
+if str(ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools"))
+import misalignment  # noqa: E402
 import voice  # noqa: E402
 
 # The remote listener's sign-in ledger: draft sessions and one-time desk codes, in the same
@@ -244,6 +248,14 @@ class Toast:
         self.envelope_nonces = ROOT / "runlogs" / "toast" / "envelope-nonces.json"
         self.settings = settings_package.SettingsPackage(
             ROOT / "runlogs" / "toast" / "settings", trust_path=self.envelope_trust)
+        # The witness ledger is separate from the roster: a dial-in package change
+        # must not erase who the owner has heard, and a witness must not be claimed
+        # by a list render or a startup. Its two signatures use the publisher key and
+        # a dedicated witness key, both in the same trust registry.
+        self.witness = dialin_witness.WitnessLedger(
+            ROOT / "runlogs" / "toast" / "witness",
+            publisher_key=self.settings.key, publisher_public=self.settings.public_key,
+            trust_path=self.settings.trust_path, owner="Alacrity")
         # One publisher, one registry: every app surface is signed with the settings key
         # and verified against the trust file the phone already reads.
         self.apps = app_package.AppPackages(
@@ -408,6 +420,11 @@ class Toast:
         self._line(f"you · {clean}", "ok")
         return True
 
+    def _dialin_state(self) -> dict:
+        state = self.dialin.state()
+        state["witness"] = self.witness.state(state["civilians"], self.voice, self.dialin)
+        return state
+
     def phone_heard(self, text: str, lane: str | None = None) -> dict:
         """Owner text from the secure phone surface, using the normal owner turn."""
         clean = " ".join(str(text or "").split())
@@ -418,6 +435,24 @@ class Toast:
         self._heard(clean, typed=True)
         return {"ok": True, "heard": clean, "lane": lane or "COMMONS",
                 "lanes": self.lane_state()}
+
+    def witness_audition(self, identifier: str) -> dict:
+        row = self.dialin.civilian(identifier)
+        return self.witness.audition(row, self.voice, self.dialin.witness_line(row), self.dialin)
+
+    def witness_confirm(self, identifier: str, token: str, *, played: bool = False,
+                        played_seconds: float = 0.0) -> dict:
+        row = self.dialin.civilian(identifier)
+        record = self.witness.confirm(row, self.voice, token, played=played,
+                                      played_seconds=played_seconds, roster=self.dialin)
+        self.archive.add(
+            "event", f"{row['name']} heard and witnessed - {record['witness_digest']}",
+            role="witness", civilian=row["name"], number=row["number"],
+            package=row["package_identity"], digest=record["witness_digest"],
+            audio=record["audio"].get("audio_digest", ""),
+            receipt=record["audio"].get("receipt_digest", ""),
+        )
+        return record
 
     def phone_audio(self, data: bytes, lane: str | None = None, *,
                     reply: bool = False) -> dict:
@@ -587,8 +622,9 @@ class Toast:
             self.mic.start()
             for intro in call.get("opening") or []:
                 profile = str(intro.get("profile") or intro.get("name") or "cua-chat")
+                receipt = {}
                 try:
-                    self.voice.say(profile, intro["line"])
+                    receipt = self.voice.speak(profile, intro["line"])
                 except voice.Refused as error:
                     self.archive.add("event", f"opening voice refused · {error.code}",
                                      role="call", call=call["id"])
@@ -596,6 +632,7 @@ class Toast:
                     "call-opening", intro["line"], role=intro.get("name", ""),
                     call=call["id"], presence=intro.get("presence", ""),
                     want=intro.get("want", ""),
+                    voice=receipt.get("engine", ""), digest=receipt.get("digest", ""),
                 )
         threading.Thread(target=run, daemon=True).start()
 
@@ -719,7 +756,7 @@ class Toast:
         if row.get("answer"):
             self._line(f"axis · {row['answer']}", "ok")
             self.archive.add("axis", row["answer"], role="axis", question=text)
-            self.voice.say(profile, row["answer"])
+            self.voice.queue(profile, row["answer"])
         else:
             missing = ", ".join(row.get("missing") or []) or "an unattested shape"
             self._line(f"axis kept quiet · {missing}", "refused")
@@ -739,6 +776,7 @@ class Toast:
         bridge calls this without one because it is already on the host loopback; the
         public `/api/toast/call/join` route verifies an envelope before it gets here.
         """
+        self.reap_bridges()
         name = " ".join(str((admission or {}).get("agent") or agent or "Buffy").split()) or "Buffy"
         # An enrolled external civilian is named for the machine it sits on ("Qwen on the
         # Debian box"), while the line is opened for the lane ("Qwen"). Read the lane out of
@@ -760,6 +798,7 @@ class Toast:
                 "session": session, "call": call["id"], "agent": name,
                 "profile": str(profile or call.get("agent_id") or name.lower()),
                 "cursor": max(0, latest - 12), "joined": iso(), "seen": iso(),
+                "seen_monotonic": time.monotonic(),
                 "caller": str((admission or {}).get("caller") or ""),
                 "fingerprint": str((admission or {}).get("fingerprint") or ""),
             }
@@ -809,6 +848,11 @@ class Toast:
             if session in self.bridges:
                 self.bridges[session]["cursor"] = cursor
                 self.bridges[session]["seen"] = iso()
+                # `seen_monotonic` is what the reaper reads. Missing it here made an actively
+                # long-polling harness look silent: `commons_resident.py` was reaped at 150 s while
+                # it was polling every 25 s, then rejoined, then was reaped again — a churn loop
+                # that kept Buffy's line unheld about half the time. A poll *is* liveness.
+                self.bridges[session]["seen_monotonic"] = time.monotonic()
         # The external lane answers from its own civilian record, not from my description of it.
         # The C9 condition, the care choice and the contract boundary reach the box with the
         # turns, because the box is the one that has to write inside them.
@@ -842,17 +886,71 @@ class Toast:
                                external=True, source="agent-harness", session=session)
         self.calls.queue_response(call["id"], state["agent"], "agent", clean)
         self._lane(state["agent"], "speaking", "external agent harness")
-        receipt = self.voice.say(state["profile"], clean) if speak else {"state": "silent"}
+        receipt = self.voice.queue(state["profile"], clean) if speak else {"state": "silent"}
         self._lane(state["agent"], "listening", "external harness")
         with self.bridge_lock:
             if session in self.bridges:
                 self.bridges[session]["seen"] = iso()
+                self.bridges[session]["seen_monotonic"] = time.monotonic()
         return {"session": session, "call": call["id"], "archive": row,
                 "voice": receipt, "agent": state["agent"],
                 "civilian": {"state": preflight.get("state"),
                              "work_allowed": preflight.get("work_allowed"),
                              "condition": preflight.get("condition"),
                              "care_line": preflight.get("care_line")}}
+
+    BRIDGE_GRACE_SECONDS = 150.0
+
+    def reap_bridges(self) -> list[dict]:
+        """Release external sessions that have gone quiet.
+
+        A harness that dies never calls `call.leave`, so its session would otherwise hold the
+        call's `external` flag for the life of this process and the desk would stand down while
+        nobody answered. The owner heard that as a second speaker on the line, which is worse than
+        silence because it is attributed to the wrong agent.
+
+        Silence is the only signal available: a live harness polls `call.turns` and speaks through
+        `call.say`, and both refresh `seen`. So a session quiet for longer than the grace period
+        is treated as gone and released the way `bridge_leave` releases it.
+
+        The grace is generous on purpose. A harness thinking for two minutes is normal, and
+        evicting a working agent mid-turn would be a worse fault than the one this fixes.
+        """
+        released = []
+        now = time.monotonic()
+        with self.bridge_lock:
+            quiet = []
+            for session, state in list(self.bridges.items()):
+                seen_iso = str(state.get("seen") or "")
+                seen_at = state.get("seen_monotonic")
+                if seen_at is None:
+                    # First sight of an older session: stamp it rather than evict it, so an
+                    # upgrade cannot drop a harness that is mid-turn.
+                    state["seen_monotonic"] = now
+                    quiet.append((session, 0.0))
+                    continue
+                quiet.append((session, now - float(seen_at)))
+            expired = [(session, idle) for session, idle in quiet
+                       if idle > self.BRIDGE_GRACE_SECONDS]
+        for session, idle in expired:
+            with self.bridge_lock:
+                state = self.bridges.get(session)
+            if state is None:
+                continue
+            try:
+                self.calls.mark_external(state["call"], False)
+            except Exception:  # noqa: BLE001 - a call already closed is not a failure here
+                pass
+            with self.bridge_lock:
+                self.bridges.pop(session, None)
+            self.archive.add(
+                "event",
+                f"external agent harness expired after {idle:.0f}s quiet \u00b7 "
+                f"{state['agent']} \u00b7 {state['call']}",
+                role=state["agent"], call=state["call"], external=False)
+            released.append({"session": session, "call": state["call"],
+                             "agent": state["agent"], "idle_seconds": round(idle, 1)})
+        return released
 
     def bridge_leave(self, session: str) -> dict:
         state = self._bridge(session)
@@ -867,10 +965,30 @@ class Toast:
                  targets: list[str] | None = None, epoch: int | None = None,
                  speak: bool = True) -> dict:
         """One addressed lane answers; the other connected lanes only hear it."""
+        # A dead harness leaves the call marked external, so release any silent session before
+        # deciding whether to stand down. Without this the desk stays silent for the life of the
+        # process because a client that crashed never said goodbye.
+        self.reap_bridges()
         actives = self.calls.actives()
         by_name = {call["agent"]: call for call in actives}
         if targets is None:
-            chosen = list(by_name.values())
+            # Answer the lane the owner is actually on, not every lane that happens to be open.
+            #
+            # This used to be `chosen = list(by_name.values())`, so one word from the owner was
+            # answered by every open call at once. Measured in the archive: the owner said
+            # "Thank you." (row 45535) and three lanes replied as Lattice, Qwen and Buffy
+            # (rows 45539, 45543, and Buffy's resident line). The owner heard that as a second
+            # harness answering as Buffy. It was not a second harness; it was this fan-out.
+            #
+            # The owner's own line wins when one is open. Otherwise the single unattended lane
+            # answers, and when several lanes are open with no owner line the first is chosen so
+            # the turn is answered once rather than by everyone.
+            mine = [call for call in actives
+                    if str(call.get("civilian_kind") or "") == "human"]
+            chosen = mine[:1] or actives[:1]
+            if len(actives) > 1:
+                self._line(f"addressed {', '.join(str(c.get('agent')) for c in chosen)} "
+                           f"of {len(actives)} lanes", "ok")
         else:
             chosen = [by_name[name] for name in targets if name in by_name]
         external = [call for call in chosen if call.get("external")]
@@ -880,7 +998,9 @@ class Toast:
                 self._lane(external[0]["agent"], "listening", "external harness turn")
                 return {"answer": "", "bridge": "external",
                         "call": external[0]["id"], "agent": external[0]["agent"]}
-            chosen = list(by_name.values()) or [actives[0]]
+            # Same one-lane rule as above. The fallback had the same fan-out, so a single word
+            # from the owner was answered by every lane whenever the addressed set came up empty.
+            chosen = actives[:1]
         # The machine's queue hears an act request even while the lane composes an answer.
         # Without this, "click the Steam installer" left a transcript and an empty queue.
         wish_row = None
@@ -995,7 +1115,7 @@ class Toast:
                     self.calls.queue_response(call["id"], call["agent"], "agent", answer)
                     if speak:
                         try:
-                            self.voice.say(str(call.get("agent_id") or profile), answer)
+                            self.voice.queue(str(call.get("agent_id") or profile), answer)
                             self._lane(call["agent"], "speaking", "voice queued in its own queue")
                         except voice.Refused as error:
                             self._line(f"voice · {call['agent']} · {error.code}", "refused")
@@ -1012,7 +1132,7 @@ class Toast:
                     self.archive.add("cua", answer, role="cua", question=text,
                                      tools=last.get("tool_runs") or [])
                     if speak:
-                        self.voice.say(profile, answer)
+                        self.voice.queue(profile, answer)
         finally:
             for call in chosen:
                 self._lane(call["agent"], "listening", "own thread")
@@ -1043,7 +1163,7 @@ class Toast:
                 phone["result"] = {"refused": error.code, "answer": "", "profile": profile}
             elif epoch is None or epoch == self.audio_epoch:
                 try:
-                    self.voice.say(profile, f"The Debian lane refused: {error.code}.")
+                    self.voice.speak(profile, f"The Debian lane refused: {error.code}.")
                 except voice.Refused:
                     pass
         except Exception as error:  # a phone turn must end with a receipt, not a hung request
@@ -1057,27 +1177,19 @@ class Toast:
                 answer = str((row or {}).get("answer") or result.get("answer") or "").strip()
                 if answer:
                     try:
-                        made = self.voice.render(profile, answer)
-                        # The owner is not the phone. The endpoint gets its WAV and the desk
-                        # monitor speaks the same line in the same profile, so a dial-in turn
-                        # is audible here too instead of only on the machine at the far end.
+                        made = self.voice.phone_payload(profile, answer)
                         try:
-                            self.voice.say(profile, answer)
+                            self.voice.play_rendered(profile, answer, made)
                             self._lane(profile, "speaking", "desk monitor + phone endpoint")
                         except voice.Refused as error:
-                            self._line(f"voice · monitor · {error.code}", "refused")
-                        result.update({
-                            "answer": answer, "audio_b64": base64.b64encode(made["audio"]).decode("ascii"),
-                            "audio_mime": "audio/wav", "profile": made["profile"],
-                            "engine": made["engine"], "seconds": made["seconds"],
-                            "state": "rendered",
-                        })
+                            self._line(f"voice � monitor � {error.code}", "refused")
+                        result.update({"answer": answer, **made})
                     except voice.Refused as error:
                         result.update({"answer": answer, "profile": profile,
-                                       "refused": error.code, "state": "text-only"})
+                                       "refused": error.code, "state": "refused"})
                 elif not result.get("refused"):
                     result.update({"answer": "", "profile": profile,
-                                   "refused": "no-answer", "state": "text-only"})
+                                   "refused": "no-answer", "state": "refused"})
                 phone["result"] = result
                 phone["event"].set()
 
@@ -1089,7 +1201,7 @@ class Toast:
         else:
             text = f"Task refused. The {action} gave a named refusal."
         try:
-            self.voice.say(task.driver, text)
+            self.voice.queue(task.driver, text)
         except voice.Refused:
             pass  # the task receipt remains the record; a voice refusal cannot erase it
 
@@ -1115,6 +1227,17 @@ class Toast:
                 self.archive.repair_hallucinations()
             except Exception as error:
                 self._line(f"archive repair · {str(error)[:120]}", "refused")
+
+            # Reap dead harnesses on a timer as well as lazily. Reaping only inside ask_mind left
+            # a stale `external` flag in place whenever nobody asked the desk anything, which
+            # `probes/bridge_reaper_check.py --dead` measured: a client that vanished still held
+            # its call after the grace period because the reaper was never reached.
+            try:
+                released = self.reap_bridges()
+                if released:
+                    self._line(f"released {len(released)} silent harness(es)", "ok")
+            except Exception as error:
+                self._line(f"harness reap · {str(error)[:120]}", "refused")
 
     def run_probe(self) -> dict:
         try:
@@ -1315,7 +1438,7 @@ class Toast:
                 "mind": self.mind.state_dict(),
                 "archive": self.archive.state(),
                 "debian_window": self.window.state_dict(),
-                "dialin": self.dialin.state(),
+                "dialin": self._dialin_state(),
                 "settings_package": self.settings.state(),
                 "app_packages": self.apps.state(),
                 "external": self.external.state(),
@@ -1482,11 +1605,14 @@ WINDOW_AUDIT_ROUTES = {
     "settings": "/toast.html?window=settings&uiaudit=1&app=settings",
     # The prose app is the settings window's page in its prose mode, so its audit opens the
     # window the owner opens, not a page beside it.
+    "store": "/toast.html?window=store&uiaudit=1&app=store",
+    "refusal": "/toast.html?window=refusal&uiaudit=1&app=refusal",
     "prose": "/toast.html?window=prose&uiaudit=1&app=prose",
     # The two rebuilt apps are the settings window's page in their own modes, so each audit
     # opens the window the owner opens.
     "archive": "/toast.html?window=archive&uiaudit=1&app=archive",
     "evidence": "/toast.html?window=evidence&uiaudit=1&app=evidence",
+    "misalignment": "/toast.html?window=misalignment&uiaudit=1&app=misalignment",
     # The SpringBoard is measured as its own signed app, top level in the shell's window: never
     # by reading it through the frame it is delivered in.
     "springboard": "/phone.html?embedded=1&uiaudit=1&app=springboard",
@@ -1778,6 +1904,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.file("toast.js", "text/javascript; charset=utf-8")
         if path == "/toast.css":
             return self.file("toast.css", "text/css; charset=utf-8")
+        if path.startswith("/app-bodies/") and path.endswith(".html"):
+            name = path[len("/app-bodies/"):]
+            if "/" not in name and name[:-5] in app_package.APPS:
+                return self.file("app-bodies/" + name, "text/html; charset=utf-8")
         if path == "/controls.css":
             # The pinned control baseline, generated from the package's own record: every app
             # links this instead of authoring a button of its own.
@@ -1842,6 +1972,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.file("bridge.html", "text/html; charset=utf-8")
         if path == "/bridge.js":
             return self.file("bridge.js", "text/javascript; charset=utf-8")
+        if path == "/hero.png":
+            return self.send_body((ROOT / "docs" / "hero.png").read_bytes(), "image/png")
         if path == "/contour.js":
             return self.file("contour.js", "text/javascript; charset=utf-8")
         if path == "/package.js":
@@ -1863,8 +1995,29 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({"ok": False, "refused": error.as_dict()}, 409)
         if path == "/api/toast/bridge":
             return self.json(bridge_state())
+        if path == "/api/toast/misalignment":
+            return self.json(misalignment.surface())
         if path == "/api/toast/apps":
             return self.json(toast.apps.state())
+        if path.startswith("/landing/"):
+            if not getattr(self.server, "tls", False):
+                return self.json({"ok": False, "refused": {
+                    "code": "landing-requires-tls",
+                    "detail": "landing pages are served only on the pinned https listener"}}, 426)
+            name = path.rsplit("/", 1)[-1]
+            try:
+                facts = toast.apps.document(name)
+            except app_package.Refused as error:
+                return self.json({"ok": False, "refused": error.as_dict()}, 409)
+            entry = str((facts.get("authored") or {}).get("entry") or "")
+            pages = (facts.get("authored") or {}).get("pages") or []
+            if "landing" not in pages:
+                return self.json({"ok": False, "refused": {"code": "springboard-standalone-refused",
+                                                          "detail": name}}, 409)
+            if not entry or entry != pathlib.Path(entry).name:
+                return self.json({"ok": False, "refused": {"code": "landing-entry-refused",
+                                                          "detail": name}}, 409)
+            return self.file(entry, "text/html; charset=utf-8")
         if path.startswith("/api/toast/apps/"):
             try:
                 return self.json(toast.apps.document(path.rsplit("/", 1)[-1]))
@@ -1944,6 +2097,13 @@ class Handler(BaseHTTPRequestHandler):
         target = UI / name
         if not target.exists():
             return self.json({"ok": False, "refused": "ui-absent", "detail": name}, 404)
+        try:
+            ledger = ROOT / "runlogs" / "toast" / "served-reads.jsonl"
+            ledger.parent.mkdir(parents=True, exist_ok=True)
+            with ledger.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps({"at": iso(), "file": f"ui/{name}"}) + "\n")
+        except OSError:
+            pass
         return self.send_body(target.read_bytes(), kind)
 
     def do_POST(self):  # noqa: N802
@@ -2249,7 +2409,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self.json({"ok": True, "task": toast.delegate(body)})
             if path == "/api/toast/say":
                 return self.json({"ok": True,
-                                  "voice": toast.voice.say(str(body.get("profile") or "assistant"),
+                                  "voice": toast.voice.queue(str(body.get("profile") or "assistant"),
                                                           str(body.get("text") or ""))})
             if path == "/api/toast/wish":
                 return self.json({"ok": True, "wish": toast.place_wish(
@@ -2411,6 +2571,20 @@ class Handler(BaseHTTPRequestHandler):
                                   "apps": apps})
             if path == "/api/toast/settings/subscribe":
                 return self.json({"ok": True, **toast.settings.subscribe(body)})
+            if path == "/api/toast/dialin/audition":
+                if not getattr(self.server, "tls", False) and not loopback:
+                    return self.json({"ok": False, "refused": "secure-origin-required"}, 403)
+                return self.json(toast.witness_audition(str(body.get("id") or "")))
+            if path == "/api/toast/dialin/witness":
+                if not getattr(self.server, "tls", False) and not loopback:
+                    return self.json({"ok": False, "refused": "secure-origin-required"}, 403)
+                try:
+                    played_seconds = float(body.get("played_seconds") or 0)
+                except (TypeError, ValueError):
+                    played_seconds = 0.0
+                return self.json(toast.witness_confirm(
+                    str(body.get("id") or ""), str(body.get("token") or ""),
+                    played=body.get("played") is True, played_seconds=played_seconds))
             if path == "/api/toast/dialin":
                 row = toast.dialin.enroll(str(body.get("name") or ""),
                                            str(body.get("role") or "civilian"),
@@ -2573,7 +2747,7 @@ class Handler(BaseHTTPRequestHandler):
                 toast.pending["close"] = True
                 return self.json({"ok": True})
         except (cua.Refused, voice.Refused, axis_bridge.Refused, debian_view.Refused,
-                mind_bridge.Refused, dialin.Refused, calls_mod.Refused,
+                mind_bridge.Refused, dialin.Refused, dialin_witness.Refused, calls_mod.Refused,
                 civilian_features.Refused, envelope.Refused,
                 settings_package.Refused, app_package.Refused,
                 external_agents.Refused, bridge_mod.Refused) as error:
@@ -2687,7 +2861,7 @@ class Handler(BaseHTTPRequestHandler):
             args = params.get("arguments") or {}
             try:
                 if name == "voice.speak":
-                    value = toast.voice.say(str(args.get("profile") or "cua-chat"),
+                    value = toast.voice.queue(str(args.get("profile") or "cua-chat"),
                                             str(args.get("text") or ""))
                 elif name == "voice.listen":
                     on = bool(args.get("on", True))

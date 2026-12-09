@@ -20,6 +20,8 @@ driver receipts remain that authority; this module only makes the transport trus
 """
 from __future__ import annotations
 
+from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)
+
 import datetime
 import json
 import pathlib
@@ -103,7 +105,7 @@ def _wsl(remote: str, timeout: float = 20.0) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["wsl.exe", "-d", DISTRO, "-u", "root", "--", "sh", "-c", script],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
-        timeout=timeout, creationflags=0x08000000,
+        timeout=timeout, **WINDOWLESS,
     )
 
 
@@ -141,7 +143,7 @@ class Tunnel:
                 ["wsl.exe", "-d", self.distro, "-u", "root", "--", "sh", "-c", script],
                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
                 encoding="utf-8", errors="replace", bufsize=1,
-                creationflags=0x08000000,
+                **WINDOWLESS,
             )
         except OSError as error:
             raise Refused("bridge-tunnel-spawn", str(error)[:240]) from error

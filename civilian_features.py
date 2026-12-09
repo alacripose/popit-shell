@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import copy
 import datetime
+import hashlib
 import importlib.util
 import json
 import math
@@ -28,6 +29,23 @@ import re
 import threading
 
 import civilian_scope
+
+SURFACE_TERMS = ("screen", "desktop", "display", "capture", "headless",
+                 "terminal", "gui", "monitor")
+
+
+def surface_claim(text: str) -> bool:
+    lowered = str(text or "").lower()
+    return any(term in lowered for term in SURFACE_TERMS)
+
+
+def surface_held(probe: dict | None) -> bool:
+    probe = probe or {}
+    return (str(probe.get("state") or "") == "held"
+            and str(probe.get("display") or "") == ":0"
+            and "1024x768" in str(probe.get("resolution") or "")
+            and str(probe.get("surface") or "").lower() == "lxqt")
+
 
 SCHEMA = "popit.civilians/1"
 DECISION_SCHEMA = "popit.civilian-decision/1"
@@ -38,6 +56,7 @@ MAX_ROWS = 500
 FAMILY_LIFE_PATHS = (
     pathlib.Path("C:/home/<user>/Documents/openlock_modern/tools/cua_civilian.py"),
     pathlib.Path("F:/Documents/openlock_modern/tools/cua_civilian.py"),
+    pathlib.Path.home() / "Documents" / "openlock_modern" / "tools" / "cua_civilian.py",
 )
 WHEEL = {
     "Mad": [
@@ -839,8 +858,25 @@ class CivilianDesk:
             self.operations = (self.operations + [row])[-MAX_ROWS:]
             self._save()
 
+    def _surface_probe(self) -> dict:
+        try:
+            root = pathlib.Path(__file__).resolve().parent
+            if str(root) not in sys.path:
+                sys.path.insert(0, str(root))
+            from tools.cua_devkit.debian import Debian
+            payload = Debian().probe()
+            compact = {key: payload.get(key) for key in
+                       ("state", "display", "resolution", "surface", "task_id", "tls")}
+            compact["digest"] = "sha256:" + hashlib.sha256(
+                json.dumps(compact, sort_keys=True).encode()).hexdigest()[:16]
+            return compact
+        except Exception as error:
+            return {"state": "refused", "code": "probe-unreachable",
+                    "detail": f"{type(error).__name__}: {error}"[:200]}
+
     def record_operation(self, operation_id: str, answer: str,
-                         *, confidence: float | None = None) -> dict:
+                         *, confidence: float | None = None,
+                         probe: dict | None = None) -> dict:
         """Attach the lane's actual answer to its preflight; never invent confidence."""
         with self.lock:
             row = next((item for item in reversed(self.operations)
@@ -848,6 +884,15 @@ class CivilianDesk:
             if row is None:
                 raise Refused("operation-unknown", str(operation_id))
             row["answer"] = " ".join(str(answer or "").split())[:1200]
+            if surface_claim(row["answer"]):
+                evidence = probe or self._surface_probe()
+                row["surface_probe"] = evidence
+                if not surface_held(evidence):
+                    row["gate"] = "refused"
+                    row["state"] = "refused"
+                    row["refusal"] = "surface-claim-unprobed"
+                    self._save()
+                    return dict(row)
             if confidence is None:
                 row["gate"] = "unverified"
                 row["state"] = "answered-unverified"

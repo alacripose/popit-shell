@@ -11,6 +11,8 @@ only carries the words.
 
 from __future__ import annotations
 
+from posix_port import POSIX, WINDOWLESS, unavailable  # noqa: E402  (the desk's Win32 surface)
+
 import datetime
 import json
 import pathlib
@@ -75,6 +77,8 @@ def _wsl_pipe(remote: str, payload: str, timeout: float = 90.0) -> subprocess.Co
     desk stopped answering entirely behind one such call. Temp files have no reader to wait for,
     so the timeout is a real ceiling and a refusal instead of a frozen turn.
     """
+    if POSIX:  # the host that carries the desk has no WSL hop; the client owns it
+        return unavailable("axis_bridge")
     script = (
         "cd /root; PATH=/usr/bin:/bin /usr/bin/ssh -o BatchMode=yes "
         f"-o ConnectTimeout=5 -i {KEY} root@{HOST} {shlex.quote(remote)}"
@@ -87,7 +91,7 @@ def _wsl_pipe(remote: str, payload: str, timeout: float = 90.0) -> subprocess.Co
         try:
             finished = subprocess.run(
                 command, stdin=stdin_file, stdout=out_file, stderr=err_file,
-                timeout=timeout, creationflags=0x08000000,
+                timeout=timeout, **WINDOWLESS,
             )
         except subprocess.TimeoutExpired as error:
             raise Refused("remote-timeout",
@@ -210,7 +214,7 @@ class AxisBridge:
         self.process = subprocess.Popen(
             ["wsl.exe", "-d", DISTRO, "-u", "root", "--", "sh", "-c", script],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            creationflags=0x08000000,
+            **WINDOWLESS,
         )
 
     def _read_token(self) -> str:
@@ -282,7 +286,7 @@ class AxisBridge:
         self.wish_process = subprocess.Popen(
             ["wsl.exe", "-d", DISTRO, "-u", "root", "--", "sh", "-c", script],
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            creationflags=0x08000000,
+            **WINDOWLESS,
         )
 
     def ensure_wish(self) -> dict:

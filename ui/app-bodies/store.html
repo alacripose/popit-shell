@@ -1,0 +1,19 @@
+  <section id="store-panel" data-app-body="store" class="session" data-contour="card" role="region"
+           aria-label="App store" hidden>
+    <div class="settings-head">
+      <span>App store</span>
+      <span id="store-state" class="settings-register">reading</span>
+      <button id="store-refresh" type="button" data-contour="card"
+              title="Read the signed package registry again">Refresh</button>
+      <button id="store-close" type="button" data-contour="card" aria-label="Close the app store">×</button>
+    </div>
+    <p class="settings-note">Signed packages only. A package that cannot prove its launch is refused here.</p>
+    <div class="session-head" aria-hidden="true">
+      <span>package</span><span>kind</span><span>identity</span><span>audit</span>
+      <span>driver</span><span>open</span>
+    </div>
+    <div id="store-table" class="session-table" role="table" aria-label="Signed app packages">
+      <div class="session-row" id="store-reading"><span>reading the signed registry…</span></div>
+    </div>
+    <p class="settings-note" id="store-note">registry —</p>
+  </section>

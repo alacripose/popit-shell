@@ -19,6 +19,8 @@ CLI:
 """
 from __future__ import annotations
 
+from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)
+
 import argparse
 import base64
 import binascii

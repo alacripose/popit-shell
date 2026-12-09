@@ -29,9 +29,14 @@ ROOT = pathlib.Path(__file__).resolve().parent
 CAPTURES = ROOT / "runlogs" / "toast"
 CAPTURES.mkdir(parents=True, exist_ok=True)
 
-user32 = ctypes.windll.user32
-gdi32 = ctypes.windll.gdi32
-kernel32 = ctypes.windll.kernel32
+try:  # Win32 is the Windows client's surface; a POSIX desk imports this module without one.
+    user32 = ctypes.windll.user32
+    gdi32 = ctypes.windll.gdi32
+    kernel32 = ctypes.windll.kernel32
+    WINDOWS = True
+except AttributeError:  # Debian: serve the fleet's state, leave the desktop acts to the client
+    user32 = gdi32 = kernel32 = None
+    WINDOWS = False
 
 SW_RESTORE = 9
 PW_RENDERFULLCONTENT = 2
@@ -68,6 +73,8 @@ class Refused(Exception):
 
 
 def windows() -> list[dict]:
+    if not WINDOWS:
+        raise Refused("cua-windows-only", "window enumeration needs Win32; this host has none")
     rows: list[dict] = []
 
     @ctypes.WINFUNCTYPE(wt.BOOL, wt.HWND, wt.LPARAM)

@@ -783,6 +783,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .contact-name { display: block; color: var(--paper); font: 8px/1.3 Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .contact-meta { display: block; color: #71817d; font: 6.5px/1.3 Consolas, ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .contact-row[data-active="true"] .contact-name { color: var(--brass-lit); }
+.contact-row[data-witness="witnessed"] .contact-meta:last-of-type { color: var(--lime); }
+.contact-row[data-witness="stale"] .contact-meta:last-of-type { color: var(--alert); }
 .contact-actions { display: flex; gap: 2px; }
 .contact-actions button { padding: 1px 4px 0; background: none; border: 1px solid var(--line); color: var(--brass-lit); font: 8px/1.4 "Segoe UI", system-ui, sans-serif; cursor: pointer; }
 .contact-actions button:hover { border-color: var(--brass); color: var(--paper); }
@@ -1205,6 +1207,10 @@ body[data-window-mode="settings"] .settings {
 }
 /* The window is the frame"s bar and the settings panel, nothing else: the desk"s surfaces are
    not part of this window, including the springboard drawer it embeds. */
+body[data-window-mode="settings"] .bar .home-key {
+  display: none;
+}
+
 body[data-window-mode="settings"] .toast > *:not(.bar):not(#settings-panel) {
   display: none;
 }
@@ -1212,14 +1218,74 @@ body[data-window-mode="settings"] .toast > *:not(.bar):not(#settings-panel) {
 /* The prose app is this page in its prose-window mode: the same bar and frame, and the prose
    panel as the body. Nothing here re-authors the window; it hides the desk surfaces and lays
    out the rows the shell's receipts provide. */
+body[data-window-mode="store"] .tabs,
+body[data-window-mode="store"] .body,
+body[data-window-mode="store"] .live,
+body[data-window-mode="store"] .springboard,
+body[data-window-mode="store"] .prose,
+body[data-window-mode="store"] .session:not(#store-panel) {
+  display: none;
+}
+
+body[data-window-mode="store"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
+  display: none;
+}
+
+#app-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+#app-body[hidden] {
+  display: none;
+}
+
+body[data-window-mode="store"] #store-panel,
+body[data-window-mode="refusal"] #refusal-panel,
+body[data-window-mode="prose"] #prose-panel,
+body[data-window-mode="archive"] #archive-panel,
+body[data-window-mode="evidence"] #evidence-panel,
+body[data-window-mode="misalignment"] #misalignment-panel {
+  display: flex;
+}
+
+/* The store owns its panel only in its own floating window. Another app's mode cannot
+   paint it, even if a script unhides the node. */
+body:not([data-window-mode="store"]) #store-panel {
+  display: none !important;
+}
+
+body[data-window-mode="refusal"] .tabs,
+body[data-window-mode="refusal"] .body,
+body[data-window-mode="refusal"] .live,
+body[data-window-mode="refusal"] .springboard,
+body[data-window-mode="refusal"] .prose,
+body[data-window-mode="refusal"] .session:not(#refusal-panel) {
+  display: none;
+}
+
+body[data-window-mode="refusal"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
+  display: none;
+}
+
+body[data-window-mode="refusal"] #refusal-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 14px 16px 16px;
+  overflow: auto;
+}
+
 body[data-window-mode="prose"] .tabs,
 body[data-window-mode="prose"] .body,
 body[data-window-mode="prose"] .live,
-body[data-window-mode="prose"] .settings,
 body[data-window-mode="prose"] .springboard {
   display: none;
 }
-body[data-window-mode="prose"] .toast > *:not(.bar):not(#prose-panel) {
+body[data-window-mode="prose"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
   display: none;
 }
 body[data-window-mode="prose"] #prose-panel {
@@ -1261,19 +1327,17 @@ body[data-window-mode="prose"] #prose-panel {
 body[data-window-mode="archive"] .tabs,
 body[data-window-mode="archive"] .body,
 body[data-window-mode="archive"] .live,
-body[data-window-mode="archive"] .settings,
 body[data-window-mode="archive"] .springboard,
 body[data-window-mode="archive"] .prose,
 body[data-window-mode="evidence"] .tabs,
 body[data-window-mode="evidence"] .body,
 body[data-window-mode="evidence"] .live,
-body[data-window-mode="evidence"] .settings,
 body[data-window-mode="evidence"] .springboard,
 body[data-window-mode="evidence"] .prose {
   display: none;
 }
-body[data-window-mode="archive"] .toast > *:not(.bar):not(#archive-panel),
-body[data-window-mode="evidence"] .toast > *:not(.bar):not(#evidence-panel) {
+body[data-window-mode="archive"] .toast > *:not(.bar):not(#app-body):not(#settings-panel),
+body[data-window-mode="evidence"] .toast > *:not(.bar):not(#app-body):not(#settings-panel) {
   display: none;
 }
 body[data-window-mode="archive"] #archive-panel,

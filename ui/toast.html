@@ -39,6 +39,8 @@ window.addEventListener("error", (event) => {
     <button id="close" class="icon" type="button" data-contour="card" data-control-size="tight" title="Close" aria-label="Close">Close</button>
   </header>
 
+  <div id="app-body" class="app-body" data-contour="card" aria-label="App body" hidden></div>
+
   <section id="settings-panel" class="settings" data-contour="card" role="dialog" aria-label="Popit settings" hidden>
     <div class="settings-head">
       <span>Settings</span>
@@ -140,76 +142,14 @@ window.addEventListener("error", (event) => {
   <!-- Prose is an app window built from this page: the family's written surface, one row per
        project. The panel is the app's one mutation; the bar, the frame, the palette and the
        motion are the settings window's. -->
-  <section id="prose-panel" class="prose" data-contour="card" role="region"
-           aria-label="Family prose" hidden>
-    <div class="settings-head">
-      <span>Prose</span>
-      <span id="prose-state" class="settings-register">reading</span>
-      <button id="prose-run" type="button" data-contour="card"
-              title="Read every family project again">Read family</button>
-      <button id="prose-close" type="button" data-contour="card" aria-label="Close prose">×</button>
-    </div>
-    <p class="settings-note">One rule set, from the family checker. A project is documented when
-       its page is written and the box has staged it.</p>
-    <div class="prose-head" aria-hidden="true">
-      <span>project</span><span>progress</span><span>phase</span><span>extractors</span>
-      <span>drawn</span><span>hits</span><span>driver</span><span>document</span>
-    </div>
-    <div id="prose-table" class="prose-table" role="table" aria-label="Family prose per project">
-      <div class="prose-row" id="prose-reading"><span class="prose-spinner"></span>
-        <span>reading the family…</span></div>
-    </div>
-    <p class="settings-note" id="prose-driver">driver —</p>
-  </section>
+
 
   <!-- The session archive and the evidence backup are desk windows built from this page: the
        settings window's bar, frame and motion, and one panel as the app's body. Their rows come
        from the shell's own reading; the page holds no walk of its own. -->
-  <section id="archive-panel" class="session" data-contour="card" role="region"
-           aria-label="Session archive" hidden>
-    <div class="settings-head">
-      <span>Session archive</span>
-      <span id="archive-state" class="settings-register">reading</span>
-      <button id="archive-rescan" type="button" data-contour="card"
-              title="Walk every local drive again">Rescan</button>
-      <button id="archive-backup" type="button" data-contour="card"
-              title="Copy source and record files of every project">Back up all</button>
-      <button id="archive-clean" type="button" data-contour="card"
-              title="Remove the four cache trees of the selected project">Clean</button>
-      <button id="archive-close" type="button" data-contour="card" aria-label="Close the archive">×</button>
-    </div>
-    <p class="settings-note">Every local drive, the projects on it, and the evidence copy beside them.</p>
-    <div class="session-head" aria-hidden="true">
-      <span>project</span><span>files</span><span>size</span><span>cache</span>
-      <span>evidence</span><span>root</span>
-    </div>
-    <div id="session-table" class="session-table" role="table" aria-label="Projects on this machine">
-      <div class="session-row" id="session-reading"><span>reading the drives…</span></div>
-    </div>
-    <p class="settings-note" id="session-note">index —</p>
-  </section>
 
-  <section id="evidence-panel" class="session" data-contour="card" role="region"
-           aria-label="Evidence backup" hidden>
-    <div class="settings-head">
-      <span>Evidence backup</span>
-      <span id="evidence-state" class="settings-register">reading</span>
-      <button id="evidence-run" type="button" data-contour="card"
-              title="Copy every project into the evidence root">Back up all</button>
-      <button id="evidence-open" type="button" data-contour="card"
-              title="Open the evidence root">Open root</button>
-      <button id="evidence-close" type="button" data-contour="card" aria-label="Close the backup">×</button>
-    </div>
-    <p class="settings-note">Source and record files are copied; a large asset is recorded by size and time.</p>
-    <div class="session-head" aria-hidden="true">
-      <span>project</span><span>copied</span><span>recorded</span><span>size</span>
-      <span>at</span><span>state</span>
-    </div>
-    <div id="evidence-table" class="session-table" role="table" aria-label="Evidence copies">
-      <div class="session-row" id="evidence-reading"><span>reading the evidence root…</span></div>
-    </div>
-    <p class="settings-note" id="evidence-note">root —</p>
-  </section>
+
+
 
   <nav class="tabs" data-contour data-region="status" aria-label="Toast surfaces">
     <button id="tab-local" type="button" data-tab="local" data-contour="card" class="active">Local</button>
@@ -236,8 +176,6 @@ window.addEventListener("error", (event) => {
   </section>
 
   <section id="springboard" class="springboard" aria-label="Home" hidden>
-    <!-- The home is the phone's own SpringBoard, loaded from the same origin. It is not a
-         second launcher: the phone page is the surface, and its tiles are its apps. -->
     <iframe id="springboard-frame" class="springboard-frame" data-src="/phone.html?embedded=1" title="Home"></iframe>
   </section>
 
@@ -351,6 +289,7 @@ window.addEventListener("error", (event) => {
 </section>
 <svg class="clips" aria-hidden="true" width="0" height="0"><defs id="clips"></defs></svg>
 <script type="module" src="/ui-audit.js"></script>
+<script type="module" src="/family-audio.js"></script>
 <script type="module" src="/toast.js"></script>
 <script src="/chrome.js" defer></script>
 </body>

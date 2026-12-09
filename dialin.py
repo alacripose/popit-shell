@@ -93,6 +93,11 @@ def _slug(name: str) -> str:
     return "-".join(part for part in value.split("-") if part)[:40] or "civilian"
 
 
+def witness_line(row: dict) -> str:
+    return (f"Hello. I am {row.get('name', '')}. {row.get('role', 'civilian')}. "
+            f"My number is {row.get('number', '')}. This is my own voice.")
+
+
 def _canonical(value: object) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
@@ -140,7 +145,9 @@ class CivilianDialin:
     def __init__(self, root: pathlib.Path, *, play: bool = True) -> None:
         self.root = root
         self.root.mkdir(parents=True, exist_ok=True)
-        self.state_path = root / "civilians.json"
+        # The dial-in roster and the civilian-features desk have separate state. They
+        # shared `civilians.json` before, so every startup rewrote the other roster.
+        self.state_path = root / "dialin.json"
         self.key_path = root / "civilian.key"
         self.packages = root / "packages"
         self.tones = root / "tones"
@@ -166,25 +173,40 @@ class CivilianDialin:
         return data
 
     def _load(self) -> None:
-        if not self.state_path.exists():
-            return
-        try:
-            value = json.loads(self.state_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            return
-        rows = value.get("civilians") if isinstance(value, dict) else None
-        if isinstance(rows, list):
-            kept = [row for row in rows if isinstance(row, dict) and row.get("id")]
-            if kept != rows or any(row.get("id") in STACK_IDS for row in kept):
-                self.rows = [row for row in kept if row.get("id") not in STACK_IDS]
+        # Read the new roster first. The legacy path is accepted only when it is
+        # roster-shaped: `civilians.json` is also the civilian-features identities
+        # document, and adopting that document here would erase its features.
+        for path in (self.state_path, self.root / "civilians.json"):
+            if not path.exists():
+                continue
+            try:
+                value = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            rows = value.get("civilians") if isinstance(value, dict) else None
+            if not isinstance(rows, list):
+                continue
+            kept = [row for row in rows if isinstance(row, dict) and row.get("id")
+                    and row.get("id") not in STACK_IDS]
+            self.rows = kept
+            if path != self.state_path or kept != rows:
                 self._save()
-            else:
-                self.rows = kept
+            return
 
     def _save(self) -> None:
         payload = {"schema": SCHEMA, "civilians": self.rows}
         self.state_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
                                    encoding="utf-8")
+
+    def civilian(self, identifier: str) -> dict:
+        with self.lock:
+            row = next((item for item in self.rows if item.get("id") == identifier), None)
+            if row is None:
+                raise Refused("civilian-unknown", str(identifier or ""))
+            return dict(row)
+
+    def witness_line(self, row: dict) -> str:
+        return witness_line(row)
 
     def _number(self, identity: str) -> tuple[str, str]:
         for attempt in range(100):
@@ -497,6 +519,7 @@ class CivilianDialin:
         with self.lock:
             return {
                 "schema": SCHEMA,
+                "roster_path": str(self.state_path),
                 "civilians": [dict(row) for row in self.rows],
                 "verified": sum(1 for row in self.rows if row.get("verified")),
                 "required": True,

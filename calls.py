@@ -10,8 +10,11 @@ account; a missing engine is a named refusal.
 """
 from __future__ import annotations
 
+from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)
+
 import datetime
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -20,7 +23,12 @@ import threading
 import time
 import unicodedata
 
-INCOME_ROOT = pathlib.Path("F:/Documents/income-engine")
+# The ledger is the owning project's own tree, which sits on a different path on each machine
+# that runs this desk. One name, resolved per host and overridable, so the desk on the Debian
+# machine does not look for the ledger on the desktop's F: drive.
+DEFAULT_INCOME_ROOT = (pathlib.Path("F:/Documents/income-engine") if os.name == "nt"
+                       else pathlib.Path.home() / "Documents" / "income-engine")
+INCOME_ROOT = pathlib.Path(os.environ.get("POPIT_INCOME_ROOT") or DEFAULT_INCOME_ROOT)
 INCOME_CORE = INCOME_ROOT / "income_core.py"
 INCOME_DB = INCOME_ROOT / "income.db"
 SCHEMA = "popit.calls/1"
@@ -108,7 +116,7 @@ class CallLedger:
         try:
             result = subprocess.run(command, cwd=str(INCOME_ROOT), capture_output=True,
                                     text=True, encoding="utf-8", errors="replace",
-                                    timeout=timeout, creationflags=0x08000000)
+                                    timeout=timeout, **WINDOWLESS)
         except (OSError, subprocess.TimeoutExpired) as error:
             raise Refused("income-unavailable", str(error)[:240])
         if result.returncode != 0:

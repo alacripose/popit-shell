@@ -7,6 +7,8 @@ the same `/api/toast` state and reads the same archive rows.
 """
 from __future__ import annotations
 
+from posix_port import POSIX, WINDOWLESS, unavailable  # noqa: E402  (the desk's Win32 surface)
+
 import pathlib
 import re
 import subprocess
@@ -31,6 +33,8 @@ def _log(line: str) -> None:
 
 
 def _wsl(remote: str, timeout: float = 20.0) -> subprocess.CompletedProcess:
+    if POSIX:  # a desk running on the host itself has no proxied window to keep
+        return unavailable("debian_window")
     import shlex
     script = (
         "cd /root; PATH=/usr/bin:/bin /usr/bin/ssh -o BatchMode=yes "
@@ -39,7 +43,7 @@ def _wsl(remote: str, timeout: float = 20.0) -> subprocess.CompletedProcess:
     return subprocess.run(
         ["wsl.exe", "-d", DISTRO, "-u", "root", "--", "sh", "-c", script],
         capture_output=True, text=True, encoding="utf-8", errors="replace",
-        timeout=timeout, creationflags=0x08000000,
+        timeout=timeout, **WINDOWLESS,
     )
 
 
@@ -67,7 +71,7 @@ class DebianWindow:
                 ["wsl.exe", "-d", DISTRO, "-u", "root", "--", "sh", "-c", script],
                 stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True,
                 encoding="utf-8", errors="replace", bufsize=1,
-                creationflags=0x08000000,
+                **WINDOWLESS,
             )
             ready = threading.Event()
 

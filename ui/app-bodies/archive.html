@@ -1,0 +1,23 @@
+  <section id="archive-panel" data-app-body="archive" class="session" data-contour="card" role="region"
+           aria-label="Session archive" hidden>
+    <div class="settings-head">
+      <span>Session archive</span>
+      <span id="archive-state" class="settings-register">reading</span>
+      <button id="archive-rescan" type="button" data-contour="card"
+              title="Walk every local drive again">Rescan</button>
+      <button id="archive-backup" type="button" data-contour="card"
+              title="Copy source and record files of every project">Back up all</button>
+      <button id="archive-clean" type="button" data-contour="card"
+              title="Remove the four cache trees of the selected project">Clean</button>
+      <button id="archive-close" type="button" data-contour="card" aria-label="Close the archive">×</button>
+    </div>
+    <p class="settings-note">Every local drive, the projects on it, and the evidence copy beside them.</p>
+    <div class="session-head" aria-hidden="true">
+      <span>project</span><span>files</span><span>size</span><span>cache</span>
+      <span>evidence</span><span>root</span>
+    </div>
+    <div id="session-table" class="session-table" role="table" aria-label="Projects on this machine">
+      <div class="session-row" id="session-reading"><span>reading the drives…</span></div>
+    </div>
+    <p class="settings-note" id="session-note">index —</p>
+  </section>

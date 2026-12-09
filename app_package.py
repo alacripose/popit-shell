@@ -86,7 +86,7 @@ APPS = {
         "links": [],
         "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js"),
+                  "ui-audit.js", "chrome.js", "family-audio.js"),
     },
     "settings": {
         "kind": "window",
@@ -102,7 +102,7 @@ APPS = {
         "files": ("toast.html", "toast.js", "toast.css", "settings.html",
                   "settings.js", "settings.css", "package.js", "popit-sw.js",
                   "contour-theme.css", "controls.css", "contour.js", "ui-audit.js",
-                  "chrome.js"),
+                  "chrome.js", "family-audio.js"),
     },
     # Prose is the family's written surface: every project's copy, where it lives and the rule
     # it breaks, as a window built from the settings window's own page. Its body is the one
@@ -117,9 +117,43 @@ APPS = {
         "pages": ["family"],
         "adds": ["prose inventory", "per-project progress", "external document links"],
         "regions": REGIONS,
+        "body": "app-bodies/prose.html",
         "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js"),
+                  "ui-audit.js", "chrome.js", "family-audio.js",
+                  "app-bodies/prose.html"),
+    },
+    "store": {
+        "kind": "window",
+        "entry": "toast.html",
+        "window": "popit-settings-package",
+        "launch": "/toast.html?window=store",
+        "title": "App store",
+        "summary": "the signed packages, their identities and the launch each one proves",
+        "pages": ["store"],
+        "adds": ["signed package catalog", "verified launch", "package refusals"],
+        "regions": REGIONS,
+        "body": "app-bodies/store.html",
+        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
+                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
+                  "ui-audit.js", "chrome.js", "family-audio.js",
+                  "app-bodies/store.html"),
+    },
+    "refusal": {
+        "kind": "window",
+        "entry": "toast.html",
+        "window": "popit-settings-package",
+        "launch": "/toast.html?window=refusal",
+        "title": "Refusal surface",
+        "summary": "the app-store refusal surface; it declares that it cannot be published",
+        "pages": ["refusal"],
+        "adds": ["named publication refusal", "app-store refusal declaration"],
+        "regions": REGIONS,
+        "body": "app-bodies/refusal.html",
+        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
+                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
+                  "ui-audit.js", "chrome.js", "family-audio.js",
+                  "app-bodies/refusal.html"),
     },
     # The session archive and the evidence backup are the two legacy apps rebuilt as desk
     # windows. They are the settings window's own page with their body mutated, they hold the
@@ -135,6 +169,7 @@ APPS = {
         "pages": ["projects", "files", "evidence"],
         "adds": ["project index", "per-project files", "evidence state", "cache clean"],
         "regions": REGIONS,
+        "body": "app-bodies/archive.html",
         "project": {
             "ticket": "TICKET-0008-session-archive-and-evidence-are-desk-apps",
             "ledger": "runlogs/session-archive/ledger.jsonl",
@@ -143,7 +178,8 @@ APPS = {
         },
         "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js"),
+                  "ui-audit.js", "chrome.js", "family-audio.js",
+                  "app-bodies/archive.html"),
     },
     "evidence": {
         "kind": "window",
@@ -155,6 +191,7 @@ APPS = {
         "pages": ["evidence", "copies", "receipts"],
         "adds": ["evidence root state", "copy receipts", "recorded assets", "backup act"],
         "regions": REGIONS,
+        "body": "app-bodies/evidence.html",
         "project": {
             "ticket": "TICKET-0008-session-archive-and-evidence-are-desk-apps",
             "ledger": "runlogs/session-archive/ledger.jsonl",
@@ -163,7 +200,8 @@ APPS = {
         },
         "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js"),
+                  "ui-audit.js", "chrome.js", "family-audio.js",
+                  "app-bodies/evidence.html"),
     },
     "bridge-toast": {
         "kind": "window",
@@ -177,7 +215,30 @@ APPS = {
         "regions": REGIONS,
         "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "bridge-toast.html"),
+                  "ui-audit.js", "chrome.js", "family-audio.js", "bridge-toast.html"),
+    },
+    "misalignment": {
+        "kind": "window",
+        "entry": "toast.html",
+        "window": "popit-settings-package",
+        "launch": "/toast.html?window=misalignment",
+        "title": "Misalignment",
+        "summary": "the dial-in bridge, the project surface, the live diff and the civilian monitor",
+        "icon": "misalignment.svg",
+        "pages": ["bridge", "project", "diff", "civilian"],
+        "adds": ["bridge receipt", "project surface", "live diff blocks", "driver coverage"],
+        "regions": REGIONS,
+        "body": "app-bodies/misalignment.html",
+        "project": {
+            "ticket": "#128",
+            "ledger": "runlogs/driver/journal.jsonl",
+            "ci": ".github/workflows/ci.yml",
+            "landing": "docs/index.html",
+        },
+        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
+                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
+                  "ui-audit.js", "chrome.js", "family-audio.js", "misalignment.svg",
+                  "app-bodies/misalignment.html"),
     },
     "springboard": {
         "kind": "phone",
@@ -189,11 +250,53 @@ APPS = {
         "regions": REGIONS,
         "files": ("phone.html", "phone.js", "phone-calls.js", "phone.css", "phone-sw.js",
                   "package.js", "contour-theme.css", "controls.css", "contour.js",
-                  "ui-audit.js", "chrome.js"),
+                  "ui-audit.js", "chrome.js", "family-audio.js"),
     },
 }
 
 FILES = {name: spec["files"] for name, spec in APPS.items()}
+SPEC_SCHEMA = "popit.app-spec/1"
+DYNAMIC: set[str] = set()
+
+
+def load_specs(root: pathlib.Path) -> list[str]:
+    names: list[str] = []
+    folder = pathlib.Path(root) / "specs"
+    if not folder.is_dir():
+        return names
+    for path in sorted(folder.glob("*.json")):
+        try:
+            spec = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if not isinstance(spec, dict) or spec.get("schema") != SPEC_SCHEMA:
+            continue
+        name = str(spec.get("app") or path.stem)
+        files = spec.get("files")
+        if not isinstance(files, list) or not files:
+            continue
+        spec["files"] = tuple(str(item) for item in files)
+        spec["app"] = name
+        if name in APPS and name not in DYNAMIC:
+            continue
+        APPS[name] = spec
+        DYNAMIC.add(name)
+        FILES[name] = spec["files"]
+        names.append(name)
+    return names
+
+
+GLOBAL_UNSIGN_REFUSAL = "app-global-unsign-refused"
+
+
+def unsign(names=None) -> None:
+    """Refuse a global unsign; a package identity is not cleared as a batch."""
+    requested = [str(name) for name in (names or [])]
+    if not requested or len(requested) != 1 or requested[0].lower() in ("*", "all"):
+        raise Refused(GLOBAL_UNSIGN_REFUSAL,
+                      "global unsigning is not allowed; name one package")
+    raise Refused("app-unsign-unsupported",
+                  "unsigned state is not a package operation; re-sign the named package")
 
 
 class Refused(Exception):
@@ -255,6 +358,7 @@ class AppPackages:
         self.packages.mkdir(exist_ok=True)
         self.state_path = self.root / "apps.json"
         self.ui_audit_path = self.root / "ui-audit.json"
+        self.specs = load_specs(self.root)
         self.settings = settings
         # The fleet that develops packages. A mutation names the driver that carried it, so
         # the store can say who developed a package instead of attributing it to nobody.
@@ -399,6 +503,7 @@ class AppPackages:
             raise Refused("app-deprecated", f"{name}: {retired}")
         authored = {key: spec[key] for key in
                     ("kind", "entry", "title", "summary", "pages", "adds", "regions")}
+        authored["body"] = str(spec.get("body") or "")
         authored["hosts"] = list(spec.get("hosts") or [])
         # A family project's duties travel in the signed payload: the ticket that stated the
         # requirement, its ledger, the CI job and the landing page rendered from its pins.
@@ -623,9 +728,12 @@ class AppPackages:
         script = read("toast.js")
         regions = [region for region in REGION_CONTRACT
                    if f'data-region="{region}"' not in html]
-        panel = (not mode) or f'id="{mode}"' in html or f'id="{mode}-panel"' in html
+        body_file = str(spec.get("body") or "")
+        body_html = read(body_file) if body_file else ""
+        panel = (not mode) or f'id="{mode}-panel"' in (body_html or html)
         implemented = (not mode) or f'get("window") === "{mode}"' in script
-        ok = bool(launch) and bool(html) and not regions and panel and implemented
+        body_ok = (not body_file) or (bool(body_html) and f'id="{mode}-panel"' in body_html)
+        ok = bool(launch) and bool(html) and not regions and panel and implemented and body_ok
         return {"ok": ok, "url": launch, "mode": mode, "entry": entry,
                 "regions": REGION_CONTRACT, "panel": panel,
                 "mode_implemented": implemented,
@@ -769,6 +877,26 @@ class AppPackages:
         if missing_regions:
             raise Refused("app-window-incomplete",
                           f"{name}: entry lacks {', '.join(missing_regions)}")
+        body_file = str(authored.get("body") or "")
+        if body_file:
+            try:
+                body_page = (self.ui_root / body_file).read_text(encoding="utf-8")
+            except OSError:
+                raise Refused("app-body-absent", f"{name}: {body_file}")
+            if f'id="{name}-panel"' not in body_page:
+                raise Refused("app-body-incomplete", f"{name}: {body_file} has no {name} body")
+            if f'data-app-body="{name}"' not in body_page:
+                raise Refused("app-body-unowned", f"{name}: {body_file} does not declare its owner")
+            foreign = [other for other in APPS if APPS[other].get("body") and other != name
+                       and f'id="{other}-panel"' in body_page]
+            if foreign:
+                raise Refused("app-body-injected",
+                              f"{name}: body carries {", ".join(sorted(foreign))}")
+        foreign_entry = [other for other in APPS if APPS[other].get("body") and other != name
+                         and f'id="{other}-panel"' in page]
+        if foreign_entry:
+            raise Refused("app-sibling-panel",
+                          f"{name}: entry carries {", ".join(sorted(foreign_entry))}")
         if published != self.payload(name):
             raise Refused("app-tampered", f"{name}: served files differ from {held['identity']}")
         if "blake3:" + blake3(published).hexdigest() != record.get("payload_digest"):
@@ -844,6 +972,7 @@ class AppPackages:
 
     def document(self, name: str) -> dict:
         """What a window reads: the signed identity plus the theme the family published."""
+        load_specs(self.root)
         spec = _spec(name)
         retired = str(spec.get("deprecated") or "")
         if retired:
@@ -883,6 +1012,7 @@ class AppPackages:
         }
 
     def state(self) -> dict:
+        load_specs(self.root)
         rows = {}
         for name in APPS:
             held = self._held(name)
@@ -899,6 +1029,16 @@ class AppPackages:
                             "ui_audit": facts.get("ui_audit", ""),
                             "launch": facts.get("launch", ""),
                             "launch_proof": facts.get("launch_proof") or {},
+                            "icon_frame": ({"file": spec["icon"],
+                                            "digest": "blake3:" + blake3(
+                                                (self.ui_root / spec["icon"]).read_bytes()).hexdigest()}
+                                           if spec.get("icon") and (self.ui_root / spec["icon"]).is_file()
+                                           else {}),
+                            "depends": list(spec.get("files") or ()),
+                            "admission": {"ticket": str((spec.get("project") or {}).get("ticket") or ""),
+                                          "driver": facts.get("driver", "")},
+                            "witness": {"kind": "ui-audit", "state": facts.get("ui_audit", ""),
+                                        "observed": (facts.get("ui_audit_report") or {}).get("observed", "")},
                             "driver": facts.get("driver", "")})
             except Refused as error:
                 row["refused"] = error.as_dict()
