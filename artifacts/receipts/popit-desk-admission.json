@@ -1,0 +1,98 @@
+{
+  "admission": {
+    "admitted": true,
+    "admitted_at": "2026-11-30T06:16:31Z",
+    "agent": "buffy-harness",
+    "caller": "Buffy harness",
+    "capabilities": [
+      "call.join",
+      "desk.access"
+    ],
+    "endpoint": "https://127.0.0.1:8790",
+    "fingerprint": "blake3:2500e33bf87d84ccc6bf38df7fa428657751d32f8e1bb616afa7819c197416d7",
+    "issued_at": "2026-11-30T06:16:31.105369Z",
+    "mcp": "",
+    "nonce": "0783b724b22e13d0caf43ac4feb1dbd9"
+  },
+  "at": "2026-11-30T06:16:31+00:00",
+  "client_witness": {
+    "at": "2026-11-30T06:12:35+00:00",
+    "audit_digest": "",
+    "source": "artifacts/receipts/ui-audit-kit.json",
+    "surfaces": [
+      {
+        "app": "settings",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231156-699.png",
+        "capture_digest": "blake3:7d8d5bd85028e7d70ae2d2e981bf8b2c39ecb51361cef7a1cc97937e0f74b5ef",
+        "findings": 0,
+        "identity": "app-settings@185+blake3:f66e67df9c9cdc106ba0b731c3d3a3120af06551f1e0d0f1201d09053280675b"
+      },
+      {
+        "app": "springboard",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231200-862.png",
+        "capture_digest": "blake3:b205027f9d0e7b149ed55f73f288a57853fa09e25e9f0afc2797f2151ef5f925",
+        "findings": 0,
+        "identity": "app-springboard@123+blake3:9ff3e3ff06a48bd6c6cd117fbc89007538f91ba3b0e17b46a000a0e164dc72f8"
+      },
+      {
+        "app": "prose",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231205-801.png",
+        "capture_digest": "blake3:8d6f3eddb0c411c481c5b76d1e5bfe57ba94252712ee41d7e31f78dd28fb1446",
+        "findings": 0,
+        "identity": "app-prose@107+blake3:e9b0773aef80f7c4d7ab7aae19b616c5d055c3e791cdd70a50988131df2e16c2"
+      },
+      {
+        "app": "archive",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231210-685.png",
+        "capture_digest": "blake3:ee3910e47ce3fc235fc04fec42a57a403224f784e9d22bb856f05c03c78e7f17",
+        "findings": 0,
+        "identity": "app-archive@38+blake3:3b407b1c4935b58062db2aa82403ae61bb18bdfb7e83fb059aceb58e44f514d9"
+      },
+      {
+        "app": "evidence",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231217-199.png",
+        "capture_digest": "blake3:bcce24e945dd9411028a0891c79a637a3796e0c4e88e8c75c7fddeaba1b1741e",
+        "findings": 0,
+        "identity": "app-evidence@37+blake3:eabea907c29b33a2d7a1e87dea2d61c540e82ee2204c443de6de8d507b3cd5c4"
+      },
+      {
+        "app": "bridge-toast",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231223-583.png",
+        "capture_digest": "blake3:89d6b35c4fbeaf8dbe0fddd958a273d2df49ab06eea00a865dce35845262122b",
+        "findings": 0,
+        "identity": "app-bridge-toast@21+blake3:8d7b8a66e387c6aaa07f0045f745c69fce3540f5f2d1df8bf97e7a28a1ba29a0"
+      },
+      {
+        "app": "dialin",
+        "capture": "runlogs/toast/popit-toast---measurement-20261129-231231-856.png",
+        "capture_digest": "blake3:79ab5554c0d522a3f4e27e6ecf2b28c91f95e7cd9155fd270d02d0e1eadcfb7a",
+        "findings": 0,
+        "identity": "app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1"
+      }
+    ]
+  },
+  "digest": "blake3:0d742b509c658cf3a414dd414ae7620df48a11dbce18e756c1c2f4ed89cbb620",
+  "envelope": {
+    "agent": "buffy-harness",
+    "capabilities": [
+      "call.join",
+      "desk.access"
+    ],
+    "endpoint": "https://127.0.0.1:8790",
+    "expires_at": "2026-11-30T06:21:31.105369Z",
+    "issued_at": "2026-11-30T06:16:31.105369Z",
+    "mcp": "",
+    "name": "Buffy harness",
+    "nonce": "0783b724b22e13d0caf43ac4feb1dbd9",
+    "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAAKxgQddW+i3j5tO8hriBsq4C3q+5YQMxWoBUkkBTopU=\n-----END PUBLIC KEY-----",
+    "schema": "popit.call-envelope/1",
+    "signature_algorithm": "ed25519"
+  },
+  "nonce_book_digest": "blake3:d5b6cb194fa02387c3fc86f1b6a01c51cdc95a572800d14ecaf4e3491d1d125f",
+  "refusals": [],
+  "replay_attempt": "envelope-replay",
+  "schema": "popit.desk-admission/1",
+  "signature_digest": "blake3:a203f06726121e11bba4b6eadf67aa6571c9bcf67276f38bb9c3255213e77244",
+  "state": "held",
+  "trust_root_digest": "blake3:b9aa912a194bb0fd90f610f483069915b3f26df01fb5436f5d572f7a81b3e154"
+}

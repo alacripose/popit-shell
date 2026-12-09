@@ -1,31 +1,31 @@
 {
   "schema": "popit.ui-audit-kit/1",
-  "at": "2026-12-01T07:01:08+00:00",
+  "at": "2026-12-01T16:31:38+00:00",
   "shell": "http://127.0.0.1:5307",
   "window": "popit toast · measurement",
   "rows": [
     {
       "app": "settings",
       "state": "passed",
-      "at": "2026-12-01T07:00:23Z",
-      "revision": 187,
-      "identity": "app-settings@187+blake3:28a1d831d859eadc2fff1029837b79720cbea09f5bb848d997713d17f9fa2e35",
+      "at": "2026-12-01T16:30:33Z",
+      "revision": 207,
+      "identity": "app-settings@207+blake3:342b1afe114916b100a0ca34eb4001bf61e42768f52a8fa31f0d711db20a0b03",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          374,
-          31,
-          1428,
-          965
+          970,
+          19,
+          1584,
+          1044
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000023-708.png",
-        "sha256_16": "1885210e21527dee",
-        "digest": "blake3:c177d3bc928dcf86ab072b53b39fce5852c812d2999a83f4473251418ec994d5",
-        "at": "2026-12-01T07:00:25+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093033-816.png",
+        "sha256_16": "56a675fb279b8c12",
+        "digest": "blake3:780ca018176861dde63a16be07f8f0247850004b4b2d0774230a87545e0094ea",
+        "at": "2026-12-01T16:30:34+00:00",
         "app": "settings"
       },
       "findings": [],
@@ -34,25 +34,25 @@
     {
       "app": "springboard",
       "state": "passed",
-      "at": "2026-12-01T07:00:30Z",
-      "revision": 125,
-      "identity": "app-springboard@125+blake3:e1f9791ceb1d726c54344349baa96083e55a59b1124af4fc6f7ce98c8461f5d6",
+      "at": "2026-12-01T16:30:38Z",
+      "revision": 137,
+      "identity": "app-springboard@137+blake3:9557d043eab37de5c85b573f9b6f71a82adb2f3f71c3f86c7e3a2d6ec85c745f",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          374,
-          31,
-          1428,
-          965
+          970,
+          19,
+          1584,
+          1044
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000030-759.png",
-        "sha256_16": "40cd78c84e975137",
-        "digest": "blake3:be5e0f8882e4570cbd01695fe9a993cba1657565249afb51716347160d441b30",
-        "at": "2026-12-01T07:00:31+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093039-790.png",
+        "sha256_16": "e0766d755b96a6f4",
+        "digest": "blake3:e45de40fa4a488402f481bf44e72581b20d50fedc5ba5a2e7d329fc84b17b536",
+        "at": "2026-12-01T16:30:39+00:00",
         "app": "springboard"
       },
       "findings": [],
@@ -61,52 +61,111 @@
     {
       "app": "prose",
       "state": "passed",
-      "at": "2026-12-01T07:00:37Z",
-      "revision": 109,
-      "identity": "app-prose@109+blake3:6b7243c77ffdf27d12f3c2416fd6f410b1250e1d8648a1e90ff088fcc6b33bab",
+      "at": "2026-12-01T16:30:45Z",
+      "revision": 129,
+      "identity": "app-prose@129+blake3:942395348106c8b23d362c45bb7a61ec8b78b168f733d2626c8b52e6c8bc3977",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          374,
-          31,
-          1428,
-          965
+          970,
+          19,
+          1584,
+          1044
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000037-823.png",
-        "sha256_16": "a5d7f7404bff408f",
-        "digest": "blake3:3b423969d5ebf1d44ea7bd1a575b684ebf8ab9ad2b9d248fda1d7faddc6de3c9",
-        "at": "2026-12-01T07:00:40+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093046-188.png",
+        "sha256_16": "ab52a1486e38f14b",
+        "digest": "blake3:347b0acb344f93d436338833a59fe73caf6de93c247c80ea92df04ccfd1eca71",
+        "at": "2026-12-01T16:30:46+00:00",
         "app": "prose"
       },
       "findings": [],
       "route": "/toast.html?window=prose&uiaudit=1&app=prose"
     },
     {
-      "app": "archive",
-      "state": "passed",
-      "at": "2026-12-01T07:00:46Z",
-      "revision": 40,
-      "identity": "app-archive@40+blake3:f07f129c04a5325ba1944b2023dc24b5294e6dd953fcc984a09f5e0a33ba9682",
+      "app": "store",
+      "state": "pending",
+      "at": "2026-12-01T16:30:52Z",
+      "revision": 7,
+      "identity": "app-store@7+blake3:992ab561b28b61b850f444039437ef50106bef28ba57a519f54a16bd4fd516ef",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          700,
-          34,
-          1754,
-          968
+          970,
+          19,
+          1584,
+          1044
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000047-156.png",
-        "sha256_16": "4d5fb45e2365b05e",
-        "digest": "blake3:a05fd695eac028bab4b17260dcd2d7c94a5cc6dce116b59744eaffbc79b9da92",
-        "at": "2026-12-01T07:00:47+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093052-717.png",
+        "sha256_16": "ba01e62355808e5a",
+        "digest": "blake3:d30f062be68512958cb17e18818f7d4d515f948eb63081fdd44b831bf2f55e89",
+        "at": "2026-12-01T16:30:52+00:00",
+        "app": "store"
+      },
+      "findings": [
+        {
+          "code": "ui-clipped",
+          "detail": "BODY hides 237px of \"◆\n    App store\n    wait\""
+        }
+      ],
+      "route": "/toast.html?window=store&uiaudit=1&app=store"
+    },
+    {
+      "app": "refusal",
+      "state": "passed",
+      "at": "2026-12-01T16:30:58Z",
+      "revision": 4,
+      "identity": "app-refusal@4+blake3:af2c7ef8db4d9ea3bdaa912e7b8c57824c97b79bdd0f448e4cf8e811a1176671",
+      "observed": {
+        "schema": "popit.ui-audit-observation/1",
+        "observer": "cua-kit",
+        "title": "Popit toast · measurement",
+        "rect": [
+          970,
+          19,
+          1584,
+          1044
+        ],
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093058-977.png",
+        "sha256_16": "51f34dfd6c3ae8f4",
+        "digest": "blake3:7a1a72224e3f1612d0c0c9cc0bf19842000d8f0029568383e4de0abb74c00375",
+        "at": "2026-12-01T16:30:59+00:00",
+        "app": "refusal"
+      },
+      "findings": [],
+      "route": "/toast.html?window=refusal&uiaudit=1&app=refusal"
+    },
+    {
+      "app": "archive",
+      "state": "passed",
+      "at": "2026-12-01T16:31:05Z",
+      "revision": 60,
+      "identity": "app-archive@60+blake3:f2a9626d4d4484a857d0de5dd6dde95a6bfc1fc7074864c058913d3e6fbe92a8",
+      "observed": {
+        "schema": "popit.ui-audit-observation/1",
+        "observer": "cua-kit",
+        "title": "Popit toast · measurement",
+        "rect": [
+          970,
+          19,
+          1584,
+          1044
+        ],
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093105-713.png",
+        "sha256_16": "97b67a40d474d8e2",
+        "digest": "blake3:695f9370026ea97e850f223286d457ee942d6d3ee2789f5a594358b420feea07",
+        "at": "2026-12-01T16:31:05+00:00",
         "app": "archive"
       },
       "findings": [],
@@ -115,25 +174,25 @@
     {
       "app": "evidence",
       "state": "passed",
-      "at": "2026-12-01T07:00:52Z",
-      "revision": 39,
-      "identity": "app-evidence@39+blake3:3a7700cbadd559f8586d1a63e795e1340dc96d8ae9b92940037fc2d64c5e950e",
+      "at": "2026-12-01T16:31:12Z",
+      "revision": 59,
+      "identity": "app-evidence@59+blake3:202855720422c3d2b50c0676b980815084b0aec42ed159750630ed61f392471a",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          888,
-          34,
-          1942,
-          968
+          970,
+          19,
+          1584,
+          1044
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000052-888.png",
-        "sha256_16": "b2797f219a1b54df",
-        "digest": "blake3:1a99eefb92c98006d8a8d3f75770de85286ca4699dda19d91e8e4b903429b0b2",
-        "at": "2026-12-01T07:00:53+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093112-488.png",
+        "sha256_16": "ab76ff4031ae6aec",
+        "digest": "blake3:36926adcc9ce3866c6f5720b45b62e9d21af56f6f6f8306ed88a6a9454af850b",
+        "at": "2026-12-01T16:31:12+00:00",
         "app": "evidence"
       },
       "findings": [],
@@ -142,25 +201,25 @@
     {
       "app": "bridge-toast",
       "state": "passed",
-      "at": "2026-12-01T07:00:58Z",
-      "revision": 23,
-      "identity": "app-bridge-toast@23+blake3:02e1f174d79f33d91646ff0f81fb10d172659f17018f6739f54f99b511e23010",
+      "at": "2026-12-01T16:31:19Z",
+      "revision": 43,
+      "identity": "app-bridge-toast@43+blake3:55d6195f5a72c03976e65104dfe21d3c4c46e9b459156696dcbd243bca26070a",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          888,
-          34,
-          1942,
-          968
+          966,
+          0,
+          1580,
+          1025
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000059-315.png",
-        "sha256_16": "9c830cc14deb6027",
-        "digest": "blake3:2e5e7937d373b644be44f9527959180bbc5d05b8d83b59d394f7efc0d69a0d13",
-        "at": "2026-12-01T07:00:59+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093120-247.png",
+        "sha256_16": "f7dce3b31286d3b4",
+        "digest": "blake3:049cd04b6b0895d0a87ba5965d2cf90242559a702f6e52a4c668e6186b4d4d7f",
+        "at": "2026-12-01T16:31:20+00:00",
         "app": "bridge-toast"
       },
       "findings": [],
@@ -169,29 +228,61 @@
     {
       "app": "dialin",
       "state": "passed",
-      "at": "2026-12-01T07:01:04Z",
-      "revision": 198,
-      "identity": "app-dialin@198+blake3:f9d80364fdb1876c53c3335557019b72def371589da9c155dacd426d87c00a42",
+      "at": "2026-12-01T16:31:27Z",
+      "revision": 218,
+      "identity": "app-dialin@218+blake3:8951b0c1b1b538efe2ec654e47ac017ed6e2191f790c9c3c99ef4320389e326f",
       "observed": {
         "schema": "popit.ui-audit-observation/1",
         "observer": "cua-kit",
         "title": "Popit toast · measurement",
         "rect": [
-          888,
-          34,
-          1942,
-          968
+          966,
+          0,
+          1580,
+          1025
         ],
-        "width": 1054,
-        "height": 934,
-        "capture": "runlogs/toast/popit-toast---measurement-20261201-000105-369.png",
-        "sha256_16": "8d13578a6c2309d9",
-        "digest": "blake3:c6544b31cb115bce2a87e9b8974fe6ea27019ec3ab1e4d1e33292c6a934904d8",
-        "at": "2026-12-01T07:01:05+00:00",
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093127-233.png",
+        "sha256_16": "b790fe39b5178213",
+        "digest": "blake3:aabd8deec451f9378af20230a8deaed6b4819c641215475f8ab12c192600d5a7",
+        "at": "2026-12-01T16:31:27+00:00",
         "app": "dialin"
       },
       "findings": [],
       "route": "/toast.html?uiaudit=1&app=dialin"
+    },
+    {
+      "app": "misalignment",
+      "state": "pending",
+      "at": "2026-12-01T16:31:34Z",
+      "revision": 17,
+      "identity": "app-misalignment@17+blake3:f44705f8d1d84086a1b2162094f329ff306a7032b80175e5dc96eb5578061c8a",
+      "observed": {
+        "schema": "popit.ui-audit-observation/1",
+        "observer": "cua-kit",
+        "title": "Popit toast · measurement",
+        "rect": [
+          966,
+          0,
+          1580,
+          1025
+        ],
+        "width": 614,
+        "height": 1025,
+        "capture": "runlogs/toast/popit-toast---measurement-20261201-093135-353.png",
+        "sha256_16": "7d6e20024866d002",
+        "digest": "blake3:933f84e506fc64f5bd4315aa9f7bdb8fb33171b92214f8660e923b10359ea4f0",
+        "at": "2026-12-01T16:31:35+00:00",
+        "app": "misalignment"
+      },
+      "findings": [
+        {
+          "code": "ui-clipped",
+          "detail": "BODY hides 253px of \"◆\n    Misalignment\n    w\""
+        }
+      ],
+      "route": "/toast.html?window=misalignment&uiaudit=1&app=misalignment"
     }
   ],
   "passed": [
@@ -200,8 +291,12 @@
     "dialin",
     "evidence",
     "prose",
+    "refusal",
     "settings",
     "springboard"
   ],
-  "refused": []
+  "refused": [
+    "misalignment",
+    "store"
+  ]
 }

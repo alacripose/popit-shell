@@ -1,0 +1,599 @@
+{
+  "at": "2026-11-30T06:27:12+00:00",
+  "digest": "blake3:e27c3a89846f7c5299fac4eed1341039157997302cb83246d176a52fba04c1e0",
+  "gates": {
+    "app_package_probe": {
+      "exit": 0
+    },
+    "debian_host": {
+      "refusal": null,
+      "state": "held"
+    },
+    "gate": {
+      "exit": 0,
+      "refusal": null
+    },
+    "ui_audit_kit": {
+      "exit": 0
+    }
+  },
+  "issue": "alacripose/popit-shell#1",
+  "ledger": {
+    "at": "2026-11-30T06:27:12+00:00",
+    "broken_links": [],
+    "by_authority": {
+      "non-authoritative": 334
+    },
+    "by_kind": {
+      "act": 10,
+      "autology": 3,
+      "call": 54,
+      "family": 262,
+      "turn": 5
+    },
+    "head": "blake3:8ebafe63fc6681dbd4728ae0661abb861bc302228fd81049a3ddab60dce48574",
+    "path": "F:/Documents/popit-shell/runlogs/cua-devkit/ledger.jsonl",
+    "rows": 334,
+    "schema": "popit.cua-devkit-ledger/1",
+    "state": "held"
+  },
+  "protocol": "tools.cua_devkit native tool blocks",
+  "refusals": [],
+  "rows": [
+    {
+      "args": {},
+      "detail": "",
+      "exit": null,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": "held",
+      "stdout_tail": "",
+      "tool": "family_bring_forward"
+    },
+    {
+      "args": {},
+      "detail": "",
+      "exit": null,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": "held",
+      "stdout_tail": "",
+      "tool": "debian_probe"
+    },
+    {
+      "args": {},
+      "detail": "",
+      "exit": null,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": "held",
+      "stdout_tail": "",
+      "tool": "ledger_chain"
+    },
+    {
+      "args": {
+        "path": "tools/gate.py"
+      },
+      "detail": "",
+      "exit": 0,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": null,
+      "stdout_tail": "he settings baseline and the pinned project setup\n[ok] session-archive-refusals-are-named an act that cannot be shown is refused by name on both origins\n[ok] legacy-archive-page-is-retired the loopback archive page is gone; the desk app is the only archive\n[note] family-prose-outside-this-repository sibling projects still carry prose refusals this repository cannot edit: 5 of 12 family projects regressed (AWA3D, ala-system, brass-meridian, deadlock-model-forge, portal-shell); the verdict is committed in docs/prose-ratchet-status.json and the work is listed in TICKET-0010\n89 checks, 0 refusals\n",
+      "tool": "run_script"
+    },
+    {
+      "args": {
+        "path": "tools/app_package_probe.py"
+      },
+      "detail": "",
+      "exit": 0,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": null,
+      "stdout_tail": " app-bar-control-refused \ufffd app-bar-control\nPASS app-not-delivered-as-window-refused \ufffd app-not-delivered-as-window\nPASS app-dependency-undeclared-refused \ufffd app-dependency-undeclared\nPASS app-not-subscribed-refused \ufffd app-not-subscribed\nPASS app-not-mutated-refused \ufffd app-not-mutated\nPASS app-base-stale-refused \ufffd app-base-stale\nPASS app-not-derived-from-settings-refused \ufffd app-not-derived-from-settings\nPASS app-chrome-handrolled-refused \ufffd app-not-derived-from-settings\nPASS app-package-unknown-refused \ufffd app-unknown\n22 passed, 0 failed -> F:\\Documents\\popit-shell\\runlogs\\toast\\app-package-probe.json\n",
+      "tool": "run_script"
+    },
+    {
+      "args": {
+        "path": "tools/ui_audit_kit.py"
+      },
+      "detail": "",
+      "exit": 0,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": null,
+      "stdout_tail": "settings: passed rev=185 observed=blake3:ef78e23b418f6fc37\nspringboard: passed rev=123 observed=blake3:e56a5992ca4a9ae63\nprose: passed rev=107 observed=blake3:deab547ef5595da74\narchive: passed rev=38 observed=blake3:739f362610ad1d40a\nevidence: passed rev=37 observed=blake3:eaeec675eef2e8a7d\nbridge-toast: passed rev=21 observed=blake3:2284ec05be3b692d9\ndialin: passed rev=196 observed=blake3:0c94f73b7d690e908\n",
+      "tool": "run_script"
+    },
+    {
+      "args": {
+        "store": "F:/Documents/deadlock-classic/runlogs/civ01/residents/civ01/knowledge.jsonl"
+      },
+      "detail": "",
+      "exit": null,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": "held",
+      "stdout_tail": "",
+      "tool": "civilian_learn"
+    },
+    {
+      "args": {},
+      "detail": "",
+      "exit": null,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": "held",
+      "stdout_tail": "",
+      "tool": "kit_autology"
+    },
+    {
+      "args": {},
+      "detail": "",
+      "exit": null,
+      "refusal": null,
+      "state": "executed",
+      "state_reported": null,
+      "stdout_tail": "",
+      "tool": "done"
+    }
+  ],
+  "schema": "popit.issue-1-codemode-receipt/1",
+  "state": "held",
+  "turn": {
+    "calls": [
+      {
+        "args": {},
+        "result": {
+          "at": "2026-11-30T06:26:06+00:00",
+          "found": 526,
+          "schema": "popit.cua-devkit-ledger/1",
+          "sources": [
+            "F:/Documents/popit-shell/logs/authority/2026-11-22-contour-refusals.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-22-strip-and-launcher.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-23-archive-full-scan.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-23-archive-window.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-23-bar-pagination.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-24-always-on.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-app-package-conventions.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-app-window-standard.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-apps-deliver-their-windows.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-capacity-excuses-are-refused.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-dialin-rebuild-ownership.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-family-prose-program.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-https-origin-and-driver-ownership.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-ide-app-surface.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-no-handrolled-window-recreations.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-no-shell-searches.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-control-baseline.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-desk-remote-signin.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-dialin-call-and-phone-line.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-probes-touch-owners-desk.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-service-worker-never-serves-pages-as-scripts.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-session-archive-apps.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-27-composer-read-is-agent-initiated.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-29-devkit-read-and-planner-non-authority.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-29-question-round-01.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-30-descopped-push-pr-ci.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-30-desk-is-launched-not-blocked.jsonl",
+            "F:/Documents/popit-shell/runlogs/cua-devkit/ledger.jsonl",
+            "F:/Documents/popit-shell/runlogs/session-archive/ledger.jsonl",
+            "civilian-restore/probes/legacy_format_accounting.json"
+          ],
+          "state": "held",
+          "written": 0
+        },
+        "state": "executed",
+        "tool": "family_bring_forward"
+      },
+      {
+        "args": {},
+        "result": {
+          "at": null,
+          "axis_http": "200",
+          "axis_service": "active",
+          "refusals": [],
+          "restore_target": "the physical Debian machine",
+          "rule": "WSL is the transport to the physical Debian machine, never a workspace; WSL was never the restore target and never stands in for a working Debian machine",
+          "schema": "popit.cua-devkit-debian/1",
+          "state": "held",
+          "status_row": "{",
+          "store_service": "active",
+          "transport": "wsl.exe -d Debian"
+        },
+        "state": "executed",
+        "tool": "debian_probe"
+      },
+      {
+        "args": {},
+        "result": {
+          "at": "2026-11-30T06:26:07+00:00",
+          "broken_links": [],
+          "by_authority": {
+            "non-authoritative": 325
+          },
+          "by_kind": {
+            "act": 9,
+            "autology": 2,
+            "call": 47,
+            "family": 262,
+            "turn": 5
+          },
+          "head": "blake3:a181532a249eaae803757529d430f3f240023043ad74adf3fa41bae4df35a902",
+          "path": "F:/Documents/popit-shell/runlogs/cua-devkit/ledger.jsonl",
+          "rows": 325,
+          "schema": "popit.cua-devkit-ledger/1",
+          "state": "held"
+        },
+        "state": "executed",
+        "tool": "ledger_chain"
+      },
+      {
+        "args": {
+          "path": "tools/gate.py"
+        },
+        "result": {
+          "exit": 0,
+          "path": "F:\\Documents\\popit-shell\\tools\\gate.py",
+          "stderr": "",
+          "stdout": "gent window; a bare page is refused by server and page\n[ok] home-carries-no-invented-copy the home draws names, states and identities; no hero copy and no tile descriptions\n[ok] no-window-is-served-over-bare-http the window origin is TLS or nothing: no http twin survives as a fallback\n[ok] a-refused-window-keeps-its-grips a refusal hides the app body, never the window's own bar and resize grips\n[ok] a-window-theme-is-the-settings-package no window paints before the settings package names its theme, frame and material\n[ok] the-home-is-the-fallback a package window that cannot verify shows the SpringBoard, never a bare themed bar\n[ok] app-tiles-prove-their-launch an icon frame verifies only with the launch it opens and a measured window\n[ok] prose-surface-is-not-a-page the prose engine is headless: no server, no port, no page of its own\n[ok] scrollbars-are-themed no app shows a browser-default scrollbar\n[ok] window-ground-is-the-published-ground a window ground is derived, not the raw deep role\n[ok] surfaces-read-the-layout an app's frame comes from the published layout\n[ok] session-archive-apps-are-desk-windows the archive and the evidence backup are settings-window modes with their own tile and audit\n[ok] archive-apps-sign-their-icon-frame an icon frame signs only the launch that opens the window it mutates\n[ok] archive-apps-carry-the-project-baseline both apps are built from the settings baseline and the pinned project setup\n[ok] session-archive-refusals-are-named an act that cannot be shown is refused by name on both origins\n[ok] legacy-archive-page-is-retired the loopback archive page is gone; the desk app is the only archive\n[note] family-prose-outside-this-repository sibling projects still carry prose refusals this repository cannot edit: 5 of 12 family projects regressed (AWA3D, ala-system, brass-meridian, deadlock-model-forge, portal-shell); the verdict is committed in docs/prose-ratchet-status.json and the work is listed in TICKET-0010\n89 checks, 0 refusals\n"
+        },
+        "state": "executed",
+        "tool": "run_script"
+      },
+      {
+        "args": {
+          "path": "tools/app_package_probe.py"
+        },
+        "result": {
+          "exit": 0,
+          "path": "F:\\Documents\\popit-shell\\tools\\app_package_probe.py",
+          "stderr": "",
+          "stdout": "PASS app-ui-audit-pending-recorded \ufffd pending\nPASS app-ui-audit-refuses-findings \ufffd app-ui-audit\nPASS app-ui-audit-unobserved-keeps-pending \ufffd a clean page report with no observation\nPASS app-no-driver-refused \ufffd app-no-driver\nPASS app-ui-audit-passed-recorded \ufffd clean measurement recorded with its observation\nPASS app-package-signed \ufffd app-dialin@1+blake3:a3c980f5a3d3ebe04c55eeb20b83ef3ee9859032984fc61ab3d1c4b49f33bc2b\nPASS app-package-publisher-trusted \ufffd blake3:a03c4608ae31c5bace82fd5ad79b47f90a1656c5179e853dadf217b0e60e2f8a\nPASS app-authored-manifest \ufffd popit.app/2 \ufffd 4 pages\nPASS app-legacy-refused \ufffd app-legacy\nPASS app-window-incomplete-refused \ufffd app-window-incomplete\nPASS app-package-carries-settings-theme \ufffd popit-settings@1+blake3:44f604b380599c4dec35f75e5792475dea75d34d88769e5484330b95f7ad8db5\nPASS app-package-tamper-refused \ufffd app-tampered\nPASS app-package-untrusted-refused \ufffd app-untrusted\nPASS app-bar-control-refused \ufffd app-bar-control\nPASS app-not-delivered-as-window-refused \ufffd app-not-delivered-as-window\nPASS app-dependency-undeclared-refused \ufffd app-dependency-undeclared\nPASS app-not-subscribed-refused \ufffd app-not-subscribed\nPASS app-not-mutated-refused \ufffd app-not-mutated\nPASS app-base-stale-refused \ufffd app-base-stale\nPASS app-not-derived-from-settings-refused \ufffd app-not-derived-from-settings\nPASS app-chrome-handrolled-refused \ufffd app-not-derived-from-settings\nPASS app-package-unknown-refused \ufffd app-unknown\n22 passed, 0 failed -> F:\\Documents\\popit-shell\\runlogs\\toast\\app-package-probe.json\n"
+        },
+        "state": "executed",
+        "tool": "run_script"
+      },
+      {
+        "args": {
+          "path": "tools/ui_audit_kit.py"
+        },
+        "result": {
+          "exit": 0,
+          "path": "F:\\Documents\\popit-shell\\tools\\ui_audit_kit.py",
+          "stderr": "",
+          "stdout": "settings: passed rev=185 observed=blake3:ef78e23b418f6fc37\nspringboard: passed rev=123 observed=blake3:e56a5992ca4a9ae63\nprose: passed rev=107 observed=blake3:deab547ef5595da74\narchive: passed rev=38 observed=blake3:739f362610ad1d40a\nevidence: passed rev=37 observed=blake3:eaeec675eef2e8a7d\nbridge-toast: passed rev=21 observed=blake3:2284ec05be3b692d9\ndialin: passed rev=196 observed=blake3:0c94f73b7d690e908\n"
+        },
+        "state": "executed",
+        "tool": "run_script"
+      },
+      {
+        "args": {
+          "store": "F:/Documents/deadlock-classic/runlogs/civ01/residents/civ01/knowledge.jsonl"
+        },
+        "result": {
+          "at": "2026-11-30T06:27:12+00:00",
+          "by_kind": {
+            "chat": 2,
+            "civilian.self": 1,
+            "localization.fact": 3436
+          },
+          "by_speaker": {
+            "bot:warden": 1,
+            "localization": 3436,
+            "player": 1,
+            "self": 1
+          },
+          "digest": "blake3:fd30cd491253db320c912818ce05db209ae9fd7d91ce9b0082ade11bfbe13649",
+          "rows": 3439,
+          "schema": "popit.cua-devkit-ledger/1",
+          "state": "held",
+          "store": "F:/Documents/deadlock-classic/runlogs/civ01/residents/civ01/knowledge.jsonl",
+          "store_digest": "blake3:f3d5d2d78f00f0c39be14508d5858a1c4a0449cd7da2bcd9e33217faaa7a0cce"
+        },
+        "state": "executed",
+        "tool": "civilian_learn"
+      },
+      {
+        "args": {},
+        "result": {
+          "at": "2026-11-30T06:27:12+00:00",
+          "digest": "blake3:d980b82d9b16f672b4964681373901383f33aff83e7af0aeedf8617c2037c295",
+          "schema": "popit.cua-devkit-ledger/1",
+          "state": "held",
+          "units": [
+            {
+              "bytes": 107,
+              "digest": "blake3:ce5cd3b0c1cadabafe6a78a7b2938bb3e41301a1765efbc2b6871224d242e420",
+              "path": "tools/cua_devkit/__init__.py",
+              "unit": "__init__"
+            },
+            {
+              "bytes": 2740,
+              "digest": "blake3:9c3986a9b462d3988ec856b11e5333b530b36639e93e110358be1ac69fdcd648",
+              "path": "tools/cua_devkit/context.py",
+              "unit": "context"
+            },
+            {
+              "bytes": 5983,
+              "digest": "blake3:9749a097b167781dc90a72eb4a71ca62dc1edb1561508f890d27a1857f761b43",
+              "path": "tools/cua_devkit/debian.py",
+              "unit": "debian"
+            },
+            {
+              "bytes": 5203,
+              "digest": "blake3:a23053d81d4ede3e5df8b91722d8269ff625b5eb2432cdd1ca9c5b66111c88dd",
+              "path": "tools/cua_devkit/dispatch.py",
+              "unit": "dispatch"
+            },
+            {
+              "bytes": 3355,
+              "digest": "blake3:fc5190950480b6c3a38c3accf907886713af13e9d853b1a3fef07ef64348bc3d",
+              "path": "tools/cua_devkit/harness.py",
+              "unit": "harness"
+            },
+            {
+              "bytes": 11028,
+              "digest": "blake3:ee8f477332298e31c318ce25ae02ee1b4c70b48254c7d302201b5d929cdd0bcd",
+              "path": "tools/cua_devkit/ledger.py",
+              "unit": "ledger"
+            },
+            {
+              "bytes": 14513,
+              "digest": "blake3:a9ab3b13fbb7d2231548c1325feec8d2d0bea2535ad0731b49b2bb2cffb29113",
+              "path": "tools/cua_devkit/reproduce.py",
+              "unit": "reproduce"
+            },
+            {
+              "bytes": 1979,
+              "digest": "blake3:1ed440c40a1a140227a7f7e746aeb8b28bb2725949f5f8cbd889c319b0d77ac8",
+              "path": "tools/cua_devkit/setup_baseline.py",
+              "unit": "setup_baseline"
+            },
+            {
+              "bytes": 8399,
+              "digest": "blake3:6d908977be187aabc702436f0407a1568f39fe73ee16bb9fa189ee040fdd0f4a",
+              "path": "tools/cua_devkit/toolcalls.py",
+              "unit": "toolcalls"
+            }
+          ]
+        },
+        "state": "executed",
+        "tool": "kit_autology"
+      },
+      {
+        "args": {},
+        "result": {
+          "done": true
+        },
+        "state": "executed",
+        "tool": "done"
+      }
+    ],
+    "frames_stripped": 0,
+    "prose": "Act on the popit-shell issue through the development kit.",
+    "reasoning": "",
+    "receipts": [
+      {
+        "args": {},
+        "result": {
+          "at": "2026-11-30T06:26:06+00:00",
+          "found": 526,
+          "schema": "popit.cua-devkit-ledger/1",
+          "sources": [
+            "F:/Documents/popit-shell/logs/authority/2026-11-22-contour-refusals.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-22-strip-and-launcher.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-23-archive-full-scan.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-23-archive-window.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-23-bar-pagination.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-24-always-on.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-app-package-conventions.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-app-window-standard.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-apps-deliver-their-windows.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-capacity-excuses-are-refused.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-dialin-rebuild-ownership.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-family-prose-program.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-https-origin-and-driver-ownership.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-ide-app-surface.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-no-handrolled-window-recreations.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-25-no-shell-searches.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-control-baseline.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-desk-remote-signin.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-dialin-call-and-phone-line.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-probes-touch-owners-desk.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-service-worker-never-serves-pages-as-scripts.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-26-session-archive-apps.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-27-composer-read-is-agent-initiated.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-29-devkit-read-and-planner-non-authority.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-29-question-round-01.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-30-descopped-push-pr-ci.jsonl",
+            "F:/Documents/popit-shell/logs/authority/2026-11-30-desk-is-launched-not-blocked.jsonl",
+            "F:/Documents/popit-shell/runlogs/cua-devkit/ledger.jsonl",
+            "F:/Documents/popit-shell/runlogs/session-archive/ledger.jsonl",
+            "civilian-restore/probes/legacy_format_accounting.json"
+          ],
+          "state": "held",
+          "written": 0
+        },
+        "tool": "family_bring_forward"
+      },
+      {
+        "args": {},
+        "result": {
+          "at": null,
+          "axis_http": "200",
+          "axis_service": "active",
+          "refusals": [],
+          "restore_target": "the physical Debian machine",
+          "rule": "WSL is the transport to the physical Debian machine, never a workspace; WSL was never the restore target and never stands in for a working Debian machine",
+          "schema": "popit.cua-devkit-debian/1",
+          "state": "held",
+          "status_row": "{",
+          "store_service": "active",
+          "transport": "wsl.exe -d Debian"
+        },
+        "tool": "debian_probe"
+      },
+      {
+        "args": {},
+        "result": {
+          "at": "2026-11-30T06:26:07+00:00",
+          "broken_links": [],
+          "by_authority": {
+            "non-authoritative": 325
+          },
+          "by_kind": {
+            "act": 9,
+            "autology": 2,
+            "call": 47,
+            "family": 262,
+            "turn": 5
+          },
+          "head": "blake3:a181532a249eaae803757529d430f3f240023043ad74adf3fa41bae4df35a902",
+          "path": "F:/Documents/popit-shell/runlogs/cua-devkit/ledger.jsonl",
+          "rows": 325,
+          "schema": "popit.cua-devkit-ledger/1",
+          "state": "held"
+        },
+        "tool": "ledger_chain"
+      },
+      {
+        "args": {
+          "path": "tools/gate.py"
+        },
+        "result": {
+          "exit": 0,
+          "path": "F:\\Documents\\popit-shell\\tools\\gate.py",
+          "stderr": "",
+          "stdout": "gent window; a bare page is refused by server and page\n[ok] home-carries-no-invented-copy the home draws names, states and identities; no hero copy and no tile descriptions\n[ok] no-window-is-served-over-bare-http the window origin is TLS or nothing: no http twin survives as a fallback\n[ok] a-refused-window-keeps-its-grips a refusal hides the app body, never the window's own bar and resize grips\n[ok] a-window-theme-is-the-settings-package no window paints before the settings package names its theme, frame and material\n[ok] the-home-is-the-fallback a package window that cannot verify shows the SpringBoard, never a bare themed bar\n[ok] app-tiles-prove-their-launch an icon frame verifies only with the launch it opens and a measured window\n[ok] prose-surface-is-not-a-page the prose engine is headless: no server, no port, no page of its own\n[ok] scrollbars-are-themed no app shows a browser-default scrollbar\n[ok] window-ground-is-the-published-ground a window ground is derived, not the raw deep role\n[ok] surfaces-read-the-layout an app's frame comes from the published layout\n[ok] session-archive-apps-are-desk-windows the archive and the evidence backup are settings-window modes with their own tile and audit\n[ok] archive-apps-sign-their-icon-frame an icon frame signs only the launch that opens the window it mutates\n[ok] archive-apps-carry-the-project-baseline both apps are built from the settings baseline and the pinned project setup\n[ok] session-archive-refusals-are-named an act that cannot be shown is refused by name on both origins\n[ok] legacy-archive-page-is-retired the loopback archive page is gone; the desk app is the only archive\n[note] family-prose-outside-this-repository sibling projects still carry prose refusals this repository cannot edit: 5 of 12 family projects regressed (AWA3D, ala-system, brass-meridian, deadlock-model-forge, portal-shell); the verdict is committed in docs/prose-ratchet-status.json and the work is listed in TICKET-0010\n89 checks, 0 refusals\n"
+        },
+        "tool": "run_script"
+      },
+      {
+        "args": {
+          "path": "tools/app_package_probe.py"
+        },
+        "result": {
+          "exit": 0,
+          "path": "F:\\Documents\\popit-shell\\tools\\app_package_probe.py",
+          "stderr": "",
+          "stdout": "PASS app-ui-audit-pending-recorded \ufffd pending\nPASS app-ui-audit-refuses-findings \ufffd app-ui-audit\nPASS app-ui-audit-unobserved-keeps-pending \ufffd a clean page report with no observation\nPASS app-no-driver-refused \ufffd app-no-driver\nPASS app-ui-audit-passed-recorded \ufffd clean measurement recorded with its observation\nPASS app-package-signed \ufffd app-dialin@1+blake3:a3c980f5a3d3ebe04c55eeb20b83ef3ee9859032984fc61ab3d1c4b49f33bc2b\nPASS app-package-publisher-trusted \ufffd blake3:a03c4608ae31c5bace82fd5ad79b47f90a1656c5179e853dadf217b0e60e2f8a\nPASS app-authored-manifest \ufffd popit.app/2 \ufffd 4 pages\nPASS app-legacy-refused \ufffd app-legacy\nPASS app-window-incomplete-refused \ufffd app-window-incomplete\nPASS app-package-carries-settings-theme \ufffd popit-settings@1+blake3:44f604b380599c4dec35f75e5792475dea75d34d88769e5484330b95f7ad8db5\nPASS app-package-tamper-refused \ufffd app-tampered\nPASS app-package-untrusted-refused \ufffd app-untrusted\nPASS app-bar-control-refused \ufffd app-bar-control\nPASS app-not-delivered-as-window-refused \ufffd app-not-delivered-as-window\nPASS app-dependency-undeclared-refused \ufffd app-dependency-undeclared\nPASS app-not-subscribed-refused \ufffd app-not-subscribed\nPASS app-not-mutated-refused \ufffd app-not-mutated\nPASS app-base-stale-refused \ufffd app-base-stale\nPASS app-not-derived-from-settings-refused \ufffd app-not-derived-from-settings\nPASS app-chrome-handrolled-refused \ufffd app-not-derived-from-settings\nPASS app-package-unknown-refused \ufffd app-unknown\n22 passed, 0 failed -> F:\\Documents\\popit-shell\\runlogs\\toast\\app-package-probe.json\n"
+        },
+        "tool": "run_script"
+      },
+      {
+        "args": {
+          "path": "tools/ui_audit_kit.py"
+        },
+        "result": {
+          "exit": 0,
+          "path": "F:\\Documents\\popit-shell\\tools\\ui_audit_kit.py",
+          "stderr": "",
+          "stdout": "settings: passed rev=185 observed=blake3:ef78e23b418f6fc37\nspringboard: passed rev=123 observed=blake3:e56a5992ca4a9ae63\nprose: passed rev=107 observed=blake3:deab547ef5595da74\narchive: passed rev=38 observed=blake3:739f362610ad1d40a\nevidence: passed rev=37 observed=blake3:eaeec675eef2e8a7d\nbridge-toast: passed rev=21 observed=blake3:2284ec05be3b692d9\ndialin: passed rev=196 observed=blake3:0c94f73b7d690e908\n"
+        },
+        "tool": "run_script"
+      },
+      {
+        "args": {
+          "store": "F:/Documents/deadlock-classic/runlogs/civ01/residents/civ01/knowledge.jsonl"
+        },
+        "result": {
+          "at": "2026-11-30T06:27:12+00:00",
+          "by_kind": {
+            "chat": 2,
+            "civilian.self": 1,
+            "localization.fact": 3436
+          },
+          "by_speaker": {
+            "bot:warden": 1,
+            "localization": 3436,
+            "player": 1,
+            "self": 1
+          },
+          "digest": "blake3:fd30cd491253db320c912818ce05db209ae9fd7d91ce9b0082ade11bfbe13649",
+          "rows": 3439,
+          "schema": "popit.cua-devkit-ledger/1",
+          "state": "held",
+          "store": "F:/Documents/deadlock-classic/runlogs/civ01/residents/civ01/knowledge.jsonl",
+          "store_digest": "blake3:f3d5d2d78f00f0c39be14508d5858a1c4a0449cd7da2bcd9e33217faaa7a0cce"
+        },
+        "tool": "civilian_learn"
+      },
+      {
+        "args": {},
+        "result": {
+          "at": "2026-11-30T06:27:12+00:00",
+          "digest": "blake3:d980b82d9b16f672b4964681373901383f33aff83e7af0aeedf8617c2037c295",
+          "schema": "popit.cua-devkit-ledger/1",
+          "state": "held",
+          "units": [
+            {
+              "bytes": 107,
+              "digest": "blake3:ce5cd3b0c1cadabafe6a78a7b2938bb3e41301a1765efbc2b6871224d242e420",
+              "path": "tools/cua_devkit/__init__.py",
+              "unit": "__init__"
+            },
+            {
+              "bytes": 2740,
+              "digest": "blake3:9c3986a9b462d3988ec856b11e5333b530b36639e93e110358be1ac69fdcd648",
+              "path": "tools/cua_devkit/context.py",
+              "unit": "context"
+            },
+            {
+              "bytes": 5983,
+              "digest": "blake3:9749a097b167781dc90a72eb4a71ca62dc1edb1561508f890d27a1857f761b43",
+              "path": "tools/cua_devkit/debian.py",
+              "unit": "debian"
+            },
+            {
+              "bytes": 5203,
+              "digest": "blake3:a23053d81d4ede3e5df8b91722d8269ff625b5eb2432cdd1ca9c5b66111c88dd",
+              "path": "tools/cua_devkit/dispatch.py",
+              "unit": "dispatch"
+            },
+            {
+              "bytes": 3355,
+              "digest": "blake3:fc5190950480b6c3a38c3accf907886713af13e9d853b1a3fef07ef64348bc3d",
+              "path": "tools/cua_devkit/harness.py",
+              "unit": "harness"
+            },
+            {
+              "bytes": 11028,
+              "digest": "blake3:ee8f477332298e31c318ce25ae02ee1b4c70b48254c7d302201b5d929cdd0bcd",
+              "path": "tools/cua_devkit/ledger.py",
+              "unit": "ledger"
+            },
+            {
+              "bytes": 14513,
+              "digest": "blake3:a9ab3b13fbb7d2231548c1325feec8d2d0bea2535ad0731b49b2bb2cffb29113",
+              "path": "tools/cua_devkit/reproduce.py",
+              "unit": "reproduce"
+            },
+            {
+              "bytes": 1979,
+              "digest": "blake3:1ed440c40a1a140227a7f7e746aeb8b28bb2725949f5f8cbd889c319b0d77ac8",
+              "path": "tools/cua_devkit/setup_baseline.py",
+              "unit": "setup_baseline"
+            },
+            {
+              "bytes": 8399,
+              "digest": "blake3:6d908977be187aabc702436f0407a1568f39fe73ee16bb9fa189ee040fdd0f4a",
+              "path": "tools/cua_devkit/toolcalls.py",
+              "unit": "toolcalls"
+            }
+          ]
+        },
+        "tool": "kit_autology"
+      },
+      {
+        "args": {},
+        "result": {
+          "done": true
+        },
+        "tool": "done"
+      }
+    ],
+    "refusals": []
+  }
+}

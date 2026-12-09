@@ -1,0 +1,341 @@
+{
+  "at": "2026-11-30T08:29:18+00:00",
+  "captures": {
+    "handoff-01.png": {
+      "bytes": 311688,
+      "digest": "blake3:cdcc9b56c3a6694dff9126a571fa90724bd95d88dc94c61f7e654d7b92201d17"
+    },
+    "handoff-02.png": {
+      "bytes": 308778,
+      "digest": "blake3:eab7be2820d67739f65425fe6689dcdba3315e122e6fe947569fdeec85c41aae"
+    },
+    "handoff-03.png": {
+      "bytes": 336985,
+      "digest": "blake3:f8672325ad3b2cf9f21c9fc9021f69d5123ba6eaac466026794a6e3b0d4a1ebe"
+    },
+    "handoff-viewer.png": {
+      "bytes": 324312,
+      "digest": "blake3:04931bb216e2b1d666c4864232efe4d2798aafcdeee1178996bf769711c14671"
+    }
+  },
+  "digest": "blake3:2ee36a9292c871240bc9e7ce6c7ca6f145aa96ece381a972afd0d3fe36721436",
+  "receipts": [
+    {
+      "args": {
+        "filter": "Freebuff"
+      },
+      "args_digest": "sha256:f3731ce1b108c412e5a4f2ffa484cef5f115e3040a1c1c264d2854afe0f00fa6",
+      "call_id": "handoff-window-list",
+      "cancelled_at": null,
+      "code": "ok",
+      "conversation": null,
+      "deadline_ms": 5000,
+      "detail": "",
+      "entity": null,
+      "evidence_ref": "call:handoff-window-list",
+      "executions": 1,
+      "expected": {
+        "filter": "Freebuff"
+      },
+      "expected_revision": 1,
+      "finished_at": "2026-11-30T07:50:28+00:00",
+      "idempotency_key": "sha256:1f2ce273e9256c76ea20a85e6b22b14f72ae4f43341921dfbfe6dfc6bc7cb183",
+      "observed": {
+        "count": 4,
+        "filter": "Freebuff",
+        "windows": [
+          {
+            "geometry": {
+              "height": 10,
+              "width": 10,
+              "x": 10,
+              "y": 10
+            },
+            "id": "41943041",
+            "name": "freebuff"
+          },
+          {
+            "geometry": {
+              "height": 200,
+              "width": 200,
+              "x": 0,
+              "y": 0
+            },
+            "id": "41943043",
+            "name": "freebuff"
+          },
+          {
+            "geometry": {
+              "height": 736,
+              "width": 1024,
+              "x": 0,
+              "y": 0
+            },
+            "id": "39845891",
+            "name": "Freebuff Desktop"
+          },
+          {
+            "geometry": {
+              "height": 736,
+              "width": 1024,
+              "x": 0,
+              "y": 0
+            },
+            "id": "39845938",
+            "name": "Freebuff: The free coding agent"
+          }
+        ]
+      },
+      "peer": "driver",
+      "result": {
+        "count": 4,
+        "filter": "Freebuff",
+        "windows": [
+          {
+            "geometry": {
+              "height": 10,
+              "width": 10,
+              "x": 10,
+              "y": 10
+            },
+            "id": "41943041",
+            "name": "freebuff"
+          },
+          {
+            "geometry": {
+              "height": 200,
+              "width": 200,
+              "x": 0,
+              "y": 0
+            },
+            "id": "41943043",
+            "name": "freebuff"
+          },
+          {
+            "geometry": {
+              "height": 736,
+              "width": 1024,
+              "x": 0,
+              "y": 0
+            },
+            "id": "39845891",
+            "name": "Freebuff Desktop"
+          },
+          {
+            "geometry": {
+              "height": 736,
+              "width": 1024,
+              "x": 0,
+              "y": 0
+            },
+            "id": "39845938",
+            "name": "Freebuff: The free coding agent"
+          }
+        ]
+      },
+      "result_digest": "sha256:4e7f2114801a1fcad32eb16647dabe5463a52ac90eb96dd196e60f712be7ea7f",
+      "schema_revision": "tool.window.list/1",
+      "source": "driver",
+      "started_at": "2026-11-30T07:50:28+00:00",
+      "status": "ok",
+      "task_id": "task-0072",
+      "tool": "window.list"
+    },
+    {
+      "args": {
+        "output": "handoff-02.png"
+      },
+      "args_digest": "sha256:f01a0c2dd0793cf55155bac1c45cd9b160915f95984347bcbfb903bf32e2afe4",
+      "call_id": "handoff-capture-2",
+      "cancelled_at": null,
+      "code": "ok",
+      "conversation": null,
+      "deadline_ms": 5000,
+      "detail": "",
+      "entity": null,
+      "evidence_ref": "call:handoff-capture-2",
+      "executions": 1,
+      "expected": {
+        "output": "handoff-02.png"
+      },
+      "expected_revision": 1,
+      "finished_at": "2026-11-30T08:25:12+00:00",
+      "idempotency_key": "sha256:e55e78f8639e3aec453e0ce3af8933c1c6bb464c234418d90234109c93dabbab",
+      "observed": {
+        "bytes": 308778,
+        "height": 768,
+        "path": "/var/lib/agent/captures/handoff-02.png",
+        "sha256": "sha256:f922ec9db1e7c514223a2c1f400c7f1fd5d5754be43cd78407f55cbcdd001b49",
+        "width": 1024
+      },
+      "peer": "driver",
+      "result": {
+        "bytes": 308778,
+        "height": 768,
+        "path": "/var/lib/agent/captures/handoff-02.png",
+        "sha256": "sha256:f922ec9db1e7c514223a2c1f400c7f1fd5d5754be43cd78407f55cbcdd001b49",
+        "width": 1024
+      },
+      "result_digest": "sha256:b269622555a5939cb5a734205414c7e5dda76883124f371c409f10fc010a1b75",
+      "schema_revision": "tool.screen.capture/1",
+      "source": "driver",
+      "started_at": "2026-11-30T08:25:11+00:00",
+      "status": "ok",
+      "task_id": "task-0073",
+      "tool": "screen.capture"
+    },
+    {
+      "args": {
+        "x": 228,
+        "y": 23
+      },
+      "args_digest": "sha256:00a2adf8df66c2215f2c60912b7b2b827a5f7e510c5d90ebe4d8f3062250cd7e",
+      "call_id": "handoff-03-codemode",
+      "cancelled_at": null,
+      "code": "ok",
+      "conversation": null,
+      "deadline_ms": 5000,
+      "detail": "",
+      "entity": null,
+      "evidence_ref": "call:handoff-03-codemode",
+      "executions": 1,
+      "expected": {
+        "x": 228,
+        "y": 23
+      },
+      "expected_revision": 1,
+      "finished_at": "2026-11-30T08:28:41+00:00",
+      "idempotency_key": "sha256:2b446f4f430e25f3713fd468a58f876c0b324c2f7367f213f8c40ae80f6a600b",
+      "observed": {
+        "button": 1,
+        "pointer": "x:228 y:23 screen:0 window:17308211",
+        "x": 228,
+        "y": 23
+      },
+      "peer": "driver",
+      "result": {
+        "button": 1,
+        "pointer": "x:228 y:23 screen:0 window:17308211",
+        "x": 228,
+        "y": 23
+      },
+      "result_digest": "sha256:0298f0e3ddc2c829da8e704ad7479e1664e3b4b96d51ef3b45c4447b3bea011e",
+      "schema_revision": "tool.input.pointer/1",
+      "source": "driver",
+      "started_at": "2026-11-30T08:28:40+00:00",
+      "status": "ok",
+      "task_id": "task-0074",
+      "tool": "input.pointer"
+    },
+    {
+      "args": {
+        "output": "handoff-03.png"
+      },
+      "args_digest": "sha256:0090da76b4cc0fe0d6fc10bac9d7ab9fb8198d41cb0588267d5c226aa5fd4118",
+      "call_id": "handoff-03-capture",
+      "cancelled_at": null,
+      "code": "ok",
+      "conversation": null,
+      "deadline_ms": 5000,
+      "detail": "",
+      "entity": null,
+      "evidence_ref": "call:handoff-03-capture",
+      "executions": 1,
+      "expected": {
+        "output": "handoff-03.png"
+      },
+      "expected_revision": 1,
+      "finished_at": "2026-11-30T08:28:42+00:00",
+      "idempotency_key": "sha256:b8c3100a20d20c90258a4b8c634ede2bc85f321ce26fbb545caf570f42003117",
+      "observed": {
+        "bytes": 336985,
+        "height": 768,
+        "path": "/var/lib/agent/captures/handoff-03.png",
+        "sha256": "sha256:dea7f989e82302f49667fd96d17e3c6a7ffc68f9fcd4e75a84628348595fbfbc",
+        "width": 1024
+      },
+      "peer": "driver",
+      "result": {
+        "bytes": 336985,
+        "height": 768,
+        "path": "/var/lib/agent/captures/handoff-03.png",
+        "sha256": "sha256:dea7f989e82302f49667fd96d17e3c6a7ffc68f9fcd4e75a84628348595fbfbc",
+        "width": 1024
+      },
+      "result_digest": "sha256:ff790ab1d255960f1d00d5d991cf2e517b9efc5978becab8b062d40bcd060731",
+      "schema_revision": "tool.screen.capture/1",
+      "source": "driver",
+      "started_at": "2026-11-30T08:28:41+00:00",
+      "status": "ok",
+      "task_id": "task-0075",
+      "tool": "screen.capture"
+    }
+  ],
+  "refusals": [
+    {
+      "code": "session-mode-misread-withdrawn",
+      "detail": "an earlier reading of this receipt said `desktop-session-signed-out` because the capture showed 'Start your first project'. That reading is withdrawn: the app was in Chat mode, not Code mode. The owner named the cause, the Code tab was then clicked through the driver (`handoff-03-codemode`), and the capture `handoff-03.png` shows the Projects sidebar with civilian-restore, Untitled and deadlock-model-forge plus the open thread 'Civilian Restore Popit-Shell Task'. The orchestrator's 401/401 on /api/account and /api/health and the empty auth-file listing are real but do not mean signed-out; they are not evidence of the session state this desktop uses"
+    }
+  ],
+  "route": "POST /v1/tasks on 127.0.0.1:8765 -> call_body -> Policy.authorize -> host_display",
+  "schema": "popit.debian-freebuff-handoff/1",
+  "session": {
+    "api/account": 401,
+    "api/health": 401,
+    "auth_files": "none"
+  },
+  "state": "refused",
+  "viewer": {
+    "connection": "127.0.0.1::5900 (cua-driver:0)",
+    "product": "RealVNC Viewer 7.15.1",
+    "role": "observation only; no act or receipt originates here"
+  },
+  "window_list": {
+    "call_id": "handoff-window-list",
+    "code": "ok",
+    "status": "ok",
+    "task_id": "task-0072"
+  },
+  "windows": [
+    {
+      "geometry": {
+        "height": 10,
+        "width": 10,
+        "x": 10,
+        "y": 10
+      },
+      "id": "41943041",
+      "name": "freebuff"
+    },
+    {
+      "geometry": {
+        "height": 200,
+        "width": 200,
+        "x": 0,
+        "y": 0
+      },
+      "id": "41943043",
+      "name": "freebuff"
+    },
+    {
+      "geometry": {
+        "height": 736,
+        "width": 1024,
+        "x": 0,
+        "y": 0
+      },
+      "id": "39845891",
+      "name": "Freebuff Desktop"
+    },
+    {
+      "geometry": {
+        "height": 736,
+        "width": 1024,
+        "x": 0,
+        "y": 0
+      },
+      "id": "39845938",
+      "name": "Freebuff: The free coding agent"
+    }
+  ]
+}

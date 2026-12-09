@@ -1,0 +1,129 @@
+{
+  "answer": {
+    "args_digest": "blake3:198bb5f3edf74ebf0a4599c115f1288a4e1ad3558223a38c8474aa97c0b8bcfc",
+    "at": "2026-11-30T06:15:34Z",
+    "call_digest": "blake3:19543be499170389341b7dc11235d0b20e2e0b59de654f9bcdc728774e9b8114",
+    "call_id": "drive-991d989945453c12ba0e1065d582e8bf-0001",
+    "caller": "Buffy harness",
+    "caller_fingerprint": "blake3:2500e33bf87d84ccc6bf38df7fa428657751d32f8e1bb616afa7819c197416d7",
+    "code": "failed",
+    "executions": 1,
+    "paths": [],
+    "result": {
+      "command": "python -m classic.cli civilian seed --root runlogs/civ01 --resident civ01 --hero haze --localization payload/resource/localization",
+      "cwd": "F:\\Documents\\deadlock-classic",
+      "exit": 2,
+      "stderr": "",
+      "stdout": "{\n  \"ok\": false,\n  \"refusal\": {\n    \"code\": \"civilian-hero-facts-absent\",\n    \"message\": \"the localization reference names no fact for this hero\",\n    \"detail\": {\n      \"hero\": \"haze\",\n      \"tokens\": 25\n    }\n  }\n}\n"
+    },
+    "result_digest": "blake3:5f913d7c85cd223574ffe3af3498eaf5c9657b4e3ff8175f97ecf94ee4d2e78d",
+    "status": "failed",
+    "task_id": "task-1469",
+    "tls": true,
+    "tool": "test.run"
+  },
+  "args": {
+    "command": "python -m classic.cli civilian seed --root runlogs/civ01 --resident civ01 --hero haze --localization payload/resource/localization",
+    "cwd": "F:/Documents/deadlock-classic",
+    "timeout_ms": 300000
+  },
+  "at": "2026-11-30T06:15:36+00:00",
+  "cert_digest": "blake3:3fd9c7516e4fe8a33302f19ba8f0a219ba49d10206811c8ff3b597e5184883b3",
+  "digest": "blake3:05806af62c3ebc4c2aa97ee67f4c662c02acb6248422dac29beb98d67d5ba0fc",
+  "refusals": [],
+  "schema": "popit.kit-axis-act/1",
+  "state": "held",
+  "steps": {
+    "act": {
+      "receipt": {
+        "action": "test.run",
+        "at": 1796019336462,
+        "cellframe": null,
+        "digest": "",
+        "digestState": "absent",
+        "driver": "desktop-cua-node",
+        "expected": null,
+        "observed": null,
+        "presenter": "",
+        "recomputed": "",
+        "schema": "secure-shell.axis-receipt/1",
+        "scope": "device",
+        "starCount": 6,
+        "stars": [
+          {
+            "evidence": null,
+            "id": "presence",
+            "lens": "civilians.laya",
+            "owner": "body",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "craft",
+            "lens": "material_grade",
+            "owner": "work",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "evidence",
+            "lens": "proof-of-work",
+            "owner": "claim",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "standing",
+            "lens": "grade",
+            "owner": "institution",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "conduct",
+            "lens": "civilians.von",
+            "owner": "record",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "continuity",
+            "lens": "evidence_grade",
+            "owner": "lineage",
+            "presenter": "",
+            "state": "absent"
+          }
+        ],
+        "ticket": "desktop-cua-node:ticket:5955"
+      }
+    },
+    "attest": {
+      "attestation": {
+        "attestedUntil": 1796022933939,
+        "driver": "desktop-cua-node",
+        "verifier": "tools.cua_devkit.debian blake3:9749a097b167781dc90a72eb4a71ca62dc1edb1561508f890d27a1857f761b43"
+      }
+    },
+    "driver": {
+      "refused": "driver-duplicate",
+      "subject": "desktop-cua-node",
+      "why": "already registered"
+    },
+    "ticket": {
+      "ticket": {
+        "action": "test.run",
+        "driver": "desktop-cua-node",
+        "expiresAt": 1796019634147,
+        "id": "desktop-cua-node:ticket:5955",
+        "issuedAt": 1796019334147,
+        "scope": "device"
+      }
+    }
+  },
+  "tool": "test.run"
+}

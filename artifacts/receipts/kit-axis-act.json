@@ -1,0 +1,54 @@
+{
+  "answer": {},
+  "args": {},
+  "at": "2026-12-01T06:22:17+00:00",
+  "cert_digest": "blake3:3fd9c7516e4fe8a33302f19ba8f0a219ba49d10206811c8ff3b597e5184883b3",
+  "digest": "blake3:d8b569a6969aba804b520a940c8706a2878b150d4359403699f15c63af6f3726",
+  "refusals": [
+    {
+      "code": "driver-call-failed",
+      "detail": "<urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+      "step": "driver-call"
+    }
+  ],
+  "schema": "popit.kit-axis-act/1",
+  "state": "refused",
+  "steps": {
+    "attest": {
+      "attestation": {
+        "attestedUntil": 1796109734619,
+        "driver": "desktop-cua-node",
+        "verifier": "tools.cua_devkit.debian blake3:a48a721830299c43ebbdd858999c8553b6ee697992d8ebe8da115d8f3238ddc2"
+      }
+    },
+    "driver": {
+      "driver": {
+        "attestedUntil": 0,
+        "capabilities": [
+          "tools.list",
+          "test.run",
+          "command.run",
+          "file.read",
+          "fs.read",
+          "suite.run"
+        ],
+        "id": "desktop-cua-node",
+        "kind": "cua-node",
+        "registeredAt": 1796106136385,
+        "revision": "2026.11.30",
+        "verifier": ""
+      }
+    },
+    "ticket": {
+      "ticket": {
+        "action": "tools.list",
+        "driver": "desktop-cua-node",
+        "expiresAt": 1796106437208,
+        "id": "desktop-cua-node:ticket:508",
+        "issuedAt": 1796106137208,
+        "scope": "device"
+      }
+    }
+  },
+  "tool": "tools.list"
+}

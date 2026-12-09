@@ -1,0 +1,136 @@
+{
+  "absent": [
+    {
+      "id": "craft",
+      "missing": [
+        "grade A|S|SS|SSS",
+        "certification_tier gold|diamond|platinum"
+      ]
+    },
+    {
+      "id": "standing",
+      "missing": [
+        "org_rank member|senior_member|lead|manager|director",
+        "ticket_evidence A|B"
+      ]
+    }
+  ],
+  "at": "2026-11-30T06:28:25+00:00",
+  "civilian": "civ01",
+  "digest": "blake3:90d88ae161352d8a3b87cfb5ffb777057c793cbaebbca10bcc5e81429b264863",
+  "evidence": {
+    "admission_digest": "blake3:adaa9d7a4185a77e576ed23be60ba3d31bd6130679cd51a0e85468c1a62ee426",
+    "codemode_digest": "blake3:ae202ef6cd15e3ebd3ae97f5c2c63011c191ecd1d16ccc7af2f9e6cfc6587b1c",
+    "facts_digest": "blake3:7d6ee6274a36077a948f1427b671b2e846a87706fb3cd4e305774fc34ad53fa8",
+    "read_digest": "blake3:b9f3e9579534a09d25261b681f5a12a6c070bf0feaec0ae1bbaceacf617943fb",
+    "seed_digest": "blake3:e79f8bbaf95ee550fb5a944e9261276816fc6208d8dfe1351762a57f8639d554",
+    "store_digest": "blake3:f3d5d2d78f00f0c39be14508d5858a1c4a0449cd7da2bcd9e33217faaa7a0cce"
+  },
+  "held": [
+    "presence",
+    "evidence",
+    "conduct",
+    "continuity"
+  ],
+  "readings": [
+    {
+      "evidence": {
+        "identity": null,
+        "resident": "civ01",
+        "seed_task": "task-1470",
+        "store": "F:/Documents/deadlock-classic/runlogs/civ01/residents/civ01/knowledge.jsonl",
+        "store_digest": "blake3:f3d5d2d78f00f0c39be14508d5858a1c4a0449cd7da2bcd9e33217faaa7a0cce"
+      },
+      "token": "establishment active"
+    },
+    {
+      "evidence": {
+        "receipt": "popit-issue-1-codemode.json",
+        "receipt_digest": "blake3:ae202ef6cd15e3ebd3ae97f5c2c63011c191ecd1d16ccc7af2f9e6cfc6587b1c"
+      },
+      "token": "evidence_grade A"
+    },
+    {
+      "evidence": {
+        "digest": "blake3:e27c3a89846f7c5299fac4eed1341039157997302cb83246d176a52fba04c1e0",
+        "receipt": "popit-issue-1-codemode.json",
+        "state": "held"
+      },
+      "token": "support_level direct"
+    },
+    {
+      "evidence": {
+        "exit": 0,
+        "gate": "tools/gate.py",
+        "receipt": "popit-issue-1-codemode.json",
+        "receipt_digest": "blake3:ae202ef6cd15e3ebd3ae97f5c2c63011c191ecd1d16ccc7af2f9e6cfc6587b1c"
+      },
+      "token": "procedural_gate PASS"
+    },
+    {
+      "evidence": {
+        "file": "F:/Documents/civilian-restore/AGENTS.md",
+        "file_digest": "blake3:e440bbcafd3e2a16e679246ef1f9805f4204426589deabdb8df7b4b349bd0dab",
+        "line": "People and model agents may inspect, research, compare, plan, draft proposals and request work through the family Development Kit. Repository mutations, source edits, builds, tests, signing, package g"
+      },
+      "token": "prose_kind obligation"
+    },
+    {
+      "evidence": {
+        "admission": "popit-desk-admission.json",
+        "digest": "blake3:adaa9d7a4185a77e576ed23be60ba3d31bd6130679cd51a0e85468c1a62ee426"
+      },
+      "token": "procedural_gate PASS"
+    }
+  ],
+  "refusals": [],
+  "schema": "popit.axis-stars-presentation/1",
+  "state": "held",
+  "verdict": {
+    "schema": "secure-shell.axis-stars-verdict/1",
+    "stars": [
+      {
+        "id": "presence",
+        "missing": [],
+        "owner": "body",
+        "state": "held"
+      },
+      {
+        "id": "craft",
+        "missing": [
+          "grade A|S|SS|SSS",
+          "certification_tier gold|diamond|platinum"
+        ],
+        "owner": "work",
+        "state": "absent"
+      },
+      {
+        "id": "evidence",
+        "missing": [],
+        "owner": "claim",
+        "state": "held"
+      },
+      {
+        "id": "standing",
+        "missing": [
+          "org_rank member|senior_member|lead|manager|director",
+          "ticket_evidence A|B"
+        ],
+        "owner": "institution",
+        "state": "absent"
+      },
+      {
+        "id": "conduct",
+        "missing": [],
+        "owner": "record",
+        "state": "held"
+      },
+      {
+        "id": "continuity",
+        "missing": [],
+        "owner": "lineage",
+        "state": "held"
+      }
+    ]
+  }
+}

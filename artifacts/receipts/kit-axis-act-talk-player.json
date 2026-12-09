@@ -1,0 +1,129 @@
+{
+  "answer": {
+    "args_digest": "blake3:8ed509e9638c388b7c6a59f4e55db03c06593d03eba45fad79b17855b6ce577a",
+    "at": "2026-11-30T06:15:59Z",
+    "call_digest": "blake3:48f2e3e398dadd7d0b33d38623222825ff72eaca12dc31dbeebd1007a1a7103b",
+    "call_id": "drive-4e20a1f1009012a02d75e19e07a5b3db-0001",
+    "caller": "Buffy harness",
+    "caller_fingerprint": "blake3:2500e33bf87d84ccc6bf38df7fa428657751d32f8e1bb616afa7819c197416d7",
+    "code": "",
+    "executions": 1,
+    "paths": [],
+    "result": {
+      "command": "python -m classic.cli civilian talk --root runlogs/civ01 --resident civ01 --speaker player --text \"What do you remember about the patron?\"",
+      "cwd": "F:\\Documents\\deadlock-classic",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"ok\": true,\n  \"civilian\": {\n    \"ok\": true,\n    \"resident_id\": \"civ01\",\n    \"learned\": {\n      \"schema\": \"deadlock-classic.civilian-knowledge/1\",\n      \"kind\": \"chat\",\n      \"resident_id\": \"civ01\",\n      \"hero\": \"haze\",\n      \"speaker\": \"player\",\n      \"source\": \"player\",\n      \"text\": \"What do you remember about the patron?\",\n      \"claim\": {\n        \"predicate\": \"heard\",\n        \"value\": \"What do you remember about the patron?\"\n      },\n      \"claims\": [\n        {\n          \"predicate\": \"heard\",\n          \"value\": \"What do you remember about the patron?\"\n        }\n      ],\n      \"match_id\": null,\n      \"at\": \"2026-11-30T06:15:59Z\",\n      \"digest\": \"blake3:0320ab12bb069cf70b3e45ca62034287677f569b0092c04b44eaa8faa7a7bb91\"\n    },\n    \"reply\": \"I am Haze. I heard player say What do you remember about the patron?.\",\n    \"duplicate\": false,\n    \"digest\": \"blake3:74713868182389ab04aada6d3b93d07bfaf9d033704f0559138616a41a520f2d\"\n  }\n}\n"
+    },
+    "result_digest": "blake3:1fc5d949a71f8ab05444128bb813354b4bb87d6e1c4670764d42e9681e681d16",
+    "status": "ok",
+    "task_id": "task-1471",
+    "tls": true,
+    "tool": "test.run"
+  },
+  "args": {
+    "command": "python -m classic.cli civilian talk --root runlogs/civ01 --resident civ01 --speaker player --text \"What do you remember about the patron?\"",
+    "cwd": "F:/Documents/deadlock-classic",
+    "timeout_ms": 180000
+  },
+  "at": "2026-11-30T06:16:00+00:00",
+  "cert_digest": "blake3:3fd9c7516e4fe8a33302f19ba8f0a219ba49d10206811c8ff3b597e5184883b3",
+  "digest": "blake3:3e9999fa2ee51dfc490ce7db879d29823b4fbd0eda1e2c1f2786c7c9ced9fd67",
+  "refusals": [],
+  "schema": "popit.kit-axis-act/1",
+  "state": "held",
+  "steps": {
+    "act": {
+      "receipt": {
+        "action": "test.run",
+        "at": 1796019360075,
+        "cellframe": null,
+        "digest": "",
+        "digestState": "absent",
+        "driver": "desktop-cua-node",
+        "expected": null,
+        "observed": null,
+        "presenter": "",
+        "recomputed": "",
+        "schema": "secure-shell.axis-receipt/1",
+        "scope": "device",
+        "starCount": 6,
+        "stars": [
+          {
+            "evidence": null,
+            "id": "presence",
+            "lens": "civilians.laya",
+            "owner": "body",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "craft",
+            "lens": "material_grade",
+            "owner": "work",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "evidence",
+            "lens": "proof-of-work",
+            "owner": "claim",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "standing",
+            "lens": "grade",
+            "owner": "institution",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "conduct",
+            "lens": "civilians.von",
+            "owner": "record",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "continuity",
+            "lens": "evidence_grade",
+            "owner": "lineage",
+            "presenter": "",
+            "state": "absent"
+          }
+        ],
+        "ticket": "desktop-cua-node:ticket:5959"
+      }
+    },
+    "attest": {
+      "attestation": {
+        "attestedUntil": 1796022959045,
+        "driver": "desktop-cua-node",
+        "verifier": "tools.cua_devkit.debian blake3:9749a097b167781dc90a72eb4a71ca62dc1edb1561508f890d27a1857f761b43"
+      }
+    },
+    "driver": {
+      "refused": "driver-duplicate",
+      "subject": "desktop-cua-node",
+      "why": "already registered"
+    },
+    "ticket": {
+      "ticket": {
+        "action": "test.run",
+        "driver": "desktop-cua-node",
+        "expiresAt": 1796019659259,
+        "id": "desktop-cua-node:ticket:5959",
+        "issuedAt": 1796019359259,
+        "scope": "device"
+      }
+    }
+  },
+  "tool": "test.run"
+}

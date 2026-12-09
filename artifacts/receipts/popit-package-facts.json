@@ -1,0 +1,330 @@
+{
+  "apps_state": {
+    "archive": {
+      "app": "archive",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "toast.html",
+      "identity": "app-archive@38+blake3:3b407b1c4935b58062db2aa82403ae61bb18bdfb7e83fb059aceb58e44f514d9",
+      "kind": "window",
+      "launch": "/toast.html?window=archive",
+      "launch_proof": {
+        "detail": "",
+        "entry": "toast.html",
+        "mode": "archive",
+        "mode_implemented": true,
+        "ok": true,
+        "panel": true,
+        "refused": "",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "url": "/toast.html?window=archive"
+      },
+      "pages": 3,
+      "refused": null,
+      "regions": 4,
+      "revision": 38,
+      "ui_audit": "passed",
+      "verified": true
+    },
+    "bridge-toast": {
+      "app": "bridge-toast",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "toast.html",
+      "identity": "app-bridge-toast@21+blake3:8d7b8a66e387c6aaa07f0045f745c69fce3540f5f2d1df8bf97e7a28a1ba29a0",
+      "kind": "window",
+      "launch": "/toast.html?window=bridge-toast",
+      "launch_proof": {
+        "detail": "",
+        "entry": "toast.html",
+        "mode": "bridge-toast",
+        "mode_implemented": true,
+        "ok": true,
+        "panel": true,
+        "refused": "",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "url": "/toast.html?window=bridge-toast"
+      },
+      "pages": 1,
+      "refused": null,
+      "regions": 4,
+      "revision": 21,
+      "ui_audit": "passed",
+      "verified": true
+    },
+    "dialin": {
+      "app": "dialin",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "toast.html",
+      "identity": "app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1",
+      "kind": "window",
+      "launch": "/toast.html",
+      "launch_proof": {
+        "detail": "",
+        "entry": "toast.html",
+        "mode": "",
+        "mode_implemented": true,
+        "ok": true,
+        "panel": true,
+        "refused": "",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "url": "/toast.html"
+      },
+      "pages": 4,
+      "refused": null,
+      "regions": 4,
+      "revision": 196,
+      "ui_audit": "passed",
+      "verified": true
+    },
+    "evidence": {
+      "app": "evidence",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "toast.html",
+      "identity": "app-evidence@37+blake3:eabea907c29b33a2d7a1e87dea2d61c540e82ee2204c443de6de8d507b3cd5c4",
+      "kind": "window",
+      "launch": "/toast.html?window=evidence",
+      "launch_proof": {
+        "detail": "",
+        "entry": "toast.html",
+        "mode": "evidence",
+        "mode_implemented": true,
+        "ok": true,
+        "panel": true,
+        "refused": "",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "url": "/toast.html?window=evidence"
+      },
+      "pages": 3,
+      "refused": null,
+      "regions": 4,
+      "revision": 37,
+      "ui_audit": "passed",
+      "verified": true
+    },
+    "prose": {
+      "app": "prose",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "toast.html",
+      "identity": "app-prose@107+blake3:e9b0773aef80f7c4d7ab7aae19b616c5d055c3e791cdd70a50988131df2e16c2",
+      "kind": "window",
+      "launch": "/toast.html?window=prose",
+      "launch_proof": {
+        "detail": "",
+        "entry": "toast.html",
+        "mode": "prose",
+        "mode_implemented": true,
+        "ok": true,
+        "panel": true,
+        "refused": "",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "url": "/toast.html?window=prose"
+      },
+      "pages": 1,
+      "refused": null,
+      "regions": 4,
+      "revision": 107,
+      "ui_audit": "passed",
+      "verified": true
+    },
+    "settings": {
+      "app": "settings",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "toast.html",
+      "identity": "app-settings@185+blake3:f66e67df9c9cdc106ba0b731c3d3a3120af06551f1e0d0f1201d09053280675b",
+      "kind": "window",
+      "launch": "/toast.html?window=settings",
+      "launch_proof": {
+        "detail": "",
+        "entry": "toast.html",
+        "mode": "settings",
+        "mode_implemented": true,
+        "ok": true,
+        "panel": true,
+        "refused": "",
+        "regions": [
+          "bar",
+          "status",
+          "body",
+          "foot"
+        ],
+        "url": "/toast.html?window=settings"
+      },
+      "pages": 7,
+      "refused": null,
+      "regions": 4,
+      "revision": 185,
+      "ui_audit": "passed",
+      "verified": true
+    },
+    "springboard": {
+      "app": "springboard",
+      "app_standard": "popit.app/2",
+      "driver": "cua-chat",
+      "entry": "phone.html",
+      "identity": "app-springboard@123+blake3:9ff3e3ff06a48bd6c6cd117fbc89007538f91ba3b0e17b46a000a0e164dc72f8",
+      "kind": "phone",
+      "launch": "",
+      "launch_proof": {
+        "entry": "phone.html",
+        "home": true,
+        "kind": "phone",
+        "mode": "",
+        "ok": true,
+        "refused": "",
+        "url": ""
+      },
+      "pages": 3,
+      "refused": null,
+      "regions": 4,
+      "revision": 123,
+      "ui_audit": "passed",
+      "verified": true
+    }
+  },
+  "at": "2026-11-30T06:19:56+00:00",
+  "content_identity": "blake3:d0650a4fe9dbdcd6bf69db07cc601cb8b14b4c2772a2f659735a86b52797ebd3",
+  "contour_frames": {
+    "contour.json": "blake3:7fbbf2621774c2f05e7bf364e3555ec48495c3925808fe2986e0c3a8d889352b",
+    "controls": [
+      "plus"
+    ],
+    "ui/contour.js": "blake3:257b174bb83604a1f074dd03d37aa719888503d7e95477a93e466af06252391d"
+  },
+  "dependency_declared": true,
+  "digest": "blake3:f4e1fb253501225a68b5318f487542bb069f5c0274b90c38317bfa9619671463",
+  "icon_frame": {
+    "app": "dialin",
+    "entry_digest": "blake3:8455c1519039110257b92e3af9a908a830d6745bf68c693c0da68f2fb82dc279",
+    "identity": "app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1",
+    "launch": "/toast.html"
+  },
+  "icon_launch_proof": true,
+  "launch_proof": {
+    "detail": "",
+    "entry": "toast.html",
+    "mode": "",
+    "mode_implemented": true,
+    "ok": true,
+    "panel": true,
+    "refused": "",
+    "regions": [
+      "bar",
+      "status",
+      "body",
+      "foot"
+    ],
+    "url": "/toast.html"
+  },
+  "package_digest": "app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1",
+  "package_payload_digest": "",
+  "record": {
+    "app": "app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1",
+    "app_payload": null,
+    "at": "2026-11-30T06:19:57+00:00",
+    "contour": {
+      "contour.json": "blake3:7fbbf2621774c2f05e7bf364e3555ec48495c3925808fe2986e0c3a8d889352b",
+      "controls": [
+        "plus"
+      ],
+      "ui/contour.js": "blake3:257b174bb83604a1f074dd03d37aa719888503d7e95477a93e466af06252391d"
+    },
+    "icon": {
+      "app": "dialin",
+      "entry_digest": "blake3:8455c1519039110257b92e3af9a908a830d6745bf68c693c0da68f2fb82dc279",
+      "identity": "app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1",
+      "launch": "/toast.html"
+    },
+    "launch_ok": true,
+    "schema": "popit.package-record/1",
+    "settings": "popit-settings@277+blake3:442f747a8b4cd917eb4252a1a9cffdd90935b305b74adfcf3ada9e977e9f7d5e",
+    "settings_payload": "blake3:a0a96008edc88ee4130c399d943838e43048a3c560f5780d4b9219c5f96b2b2a",
+    "ui_audit": "passed",
+    "ui_audit_digest": ""
+  },
+  "refusals": [],
+  "schema": "popit.package-facts/1",
+  "settings_pin": "popit-settings@277+blake3:442f747a8b4cd917eb4252a1a9cffdd90935b305b74adfcf3ada9e977e9f7d5e",
+  "settings_published_at": "2026-11-25T22:30:21Z",
+  "settings_revision": 277,
+  "signatures": [
+    {
+      "algorithm": "ed25519",
+      "fingerprint": "blake3:bd1365d29c356b1ecd218b536f3e8eabee689a732fc7a49fa53785918569f5aa",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAQAS0lRuoXic9DX43Gb77+n9KFjqAsyEERuHGGVhqjlk=\n-----END PUBLIC KEY-----",
+      "signature": "vbAIUrR382XxxnLvOLXD2Y4zARc23ZUO/QXaXlRhzv1Nci1u1YsSQTTBFx4IysR0cHaWT4qVZ2BjJwnyeCTSCA==",
+      "signer": "Popit settings publisher",
+      "verified": true
+    },
+    {
+      "algorithm": "ed25519",
+      "fingerprint": "blake3:fd55a62beef92470ac4b8d40b7afcd8a0414b8e9dc29157ae2c1c1989c9bff48",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAMHzKUh6bk8w6ruofsYd0M7CI5oR1C43cmU4Lqn6cJRg=\n-----END PUBLIC KEY-----",
+      "signature": "Qakl/D/fd92vWugmLKTquF8nZ8syrM09gV+vBWkmV+F4CUJxvsgJv0fOh9zUH45lvm2WZP22HN3e7prPkp5MBQ==",
+      "signer": "Owner desk",
+      "verified": true
+    }
+  ],
+  "state": "held",
+  "theme_identity": "popit-settings@277+blake3:442f747a8b4cd917eb4252a1a9cffdd90935b305b74adfcf3ada9e977e9f7d5e",
+  "trust_root_digest": "blake3:5bd4ead6c7331d49f8a8f9b8ab5b4a9cb1991b7f21595fea133dec70833d02a2",
+  "ui_audit": "passed",
+  "ui_audit_report": {
+    "at": "2026-11-30T06:12:31Z",
+    "findings": [],
+    "observed": {
+      "app": "dialin",
+      "at": "2026-11-30T06:12:31+00:00",
+      "capture": "runlogs/toast/popit-toast---measurement-20261129-231231-856.png",
+      "digest": "blake3:79ab5554c0d522a3f4e27e6ecf2b28c91f95e7cd9155fd270d02d0e1eadcfb7a",
+      "height": 934,
+      "observer": "cua-kit",
+      "rect": [
+        254,
+        33,
+        1066,
+        967
+      ],
+      "schema": "popit.ui-audit-observation/1",
+      "sha256_16": "3507069c3543752f",
+      "title": "Popit toast \u00b7 measurement",
+      "width": 812
+    },
+    "observed_at": "2026-11-30T06:12:33Z",
+    "payload_digest": "blake3:7fab7714c0d95553ea3818ca06ebc586e3a222be77fa6302f09372387455c584",
+    "schema": "popit.ui-audit/1",
+    "size": {
+      "height": 692,
+      "width": 601
+    }
+  }
+}

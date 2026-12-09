@@ -1,0 +1,129 @@
+{
+  "answer": {
+    "args_digest": "blake3:2abae38aee159e15816d0482493fa562389398d17c7999e49fe1d406b073da6b",
+    "at": "2026-11-30T06:16:01Z",
+    "call_digest": "blake3:7521c2b409b569e984679865b9567b06eb0592d9547fe53eae4a377d395b92a7",
+    "call_id": "drive-cabc1e8e6aca2250c8752d64cd7d1220-0001",
+    "caller": "Buffy harness",
+    "caller_fingerprint": "blake3:2500e33bf87d84ccc6bf38df7fa428657751d32f8e1bb616afa7819c197416d7",
+    "code": "",
+    "executions": 1,
+    "paths": [],
+    "result": {
+      "command": "python -m classic.cli civilian talk --root runlogs/civ01 --resident civ01 --speaker bot:warden --text \"The patron is a name for the lane you hold.\"",
+      "cwd": "F:\\Documents\\deadlock-classic",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"ok\": true,\n  \"civilian\": {\n    \"ok\": true,\n    \"resident_id\": \"civ01\",\n    \"learned\": {\n      \"schema\": \"deadlock-classic.civilian-knowledge/1\",\n      \"kind\": \"chat\",\n      \"resident_id\": \"civ01\",\n      \"hero\": \"haze\",\n      \"speaker\": \"bot:warden\",\n      \"source\": \"bot:warden\",\n      \"text\": \"The patron is a name for the lane you hold.\",\n      \"claim\": {\n        \"predicate\": \"heard\",\n        \"value\": \"The patron is a name for the lane you hold.\"\n      },\n      \"claims\": [\n        {\n          \"predicate\": \"heard\",\n          \"value\": \"The patron is a name for the lane you hold.\"\n        }\n      ],\n      \"match_id\": null,\n      \"at\": \"2026-11-30T06:16:01Z\",\n      \"digest\": \"blake3:87ce8c26fea59df535fda6c59f084a5335697edd6dcd16eb0e35eb834d0bcc8a\"\n    },\n    \"reply\": \"I am Haze. I heard bot:warden say The patron is a name for the lane you hold..\",\n    \"duplicate\": false,\n    \"digest\": \"blake3:f3d5d2d78f00f0c39be14508d5858a1c4a0449cd7da2bcd9e33217faaa7a0cce\"\n  }\n}\n"
+    },
+    "result_digest": "blake3:e78a6e6a6bf9ee99a0e322800ec1b62f65aad343619e8c2064ae076595c65586",
+    "status": "ok",
+    "task_id": "task-1472",
+    "tls": true,
+    "tool": "test.run"
+  },
+  "args": {
+    "command": "python -m classic.cli civilian talk --root runlogs/civ01 --resident civ01 --speaker bot:warden --text \"The patron is a name for the lane you hold.\"",
+    "cwd": "F:/Documents/deadlock-classic",
+    "timeout_ms": 180000
+  },
+  "at": "2026-11-30T06:16:01+00:00",
+  "cert_digest": "blake3:3fd9c7516e4fe8a33302f19ba8f0a219ba49d10206811c8ff3b597e5184883b3",
+  "digest": "blake3:c6eb8582e268f1f2e2694d72734710f2a5a4af229122e0f59ae5603bd870468e",
+  "refusals": [],
+  "schema": "popit.kit-axis-act/1",
+  "state": "held",
+  "steps": {
+    "act": {
+      "receipt": {
+        "action": "test.run",
+        "at": 1796019361589,
+        "cellframe": null,
+        "digest": "",
+        "digestState": "absent",
+        "driver": "desktop-cua-node",
+        "expected": null,
+        "observed": null,
+        "presenter": "",
+        "recomputed": "",
+        "schema": "secure-shell.axis-receipt/1",
+        "scope": "device",
+        "starCount": 6,
+        "stars": [
+          {
+            "evidence": null,
+            "id": "presence",
+            "lens": "civilians.laya",
+            "owner": "body",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "craft",
+            "lens": "material_grade",
+            "owner": "work",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "evidence",
+            "lens": "proof-of-work",
+            "owner": "claim",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "standing",
+            "lens": "grade",
+            "owner": "institution",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "conduct",
+            "lens": "civilians.von",
+            "owner": "record",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "continuity",
+            "lens": "evidence_grade",
+            "owner": "lineage",
+            "presenter": "",
+            "state": "absent"
+          }
+        ],
+        "ticket": "desktop-cua-node:ticket:5960"
+      }
+    },
+    "attest": {
+      "attestation": {
+        "attestedUntil": 1796022960536,
+        "driver": "desktop-cua-node",
+        "verifier": "tools.cua_devkit.debian blake3:9749a097b167781dc90a72eb4a71ca62dc1edb1561508f890d27a1857f761b43"
+      }
+    },
+    "driver": {
+      "refused": "driver-duplicate",
+      "subject": "desktop-cua-node",
+      "why": "already registered"
+    },
+    "ticket": {
+      "ticket": {
+        "action": "test.run",
+        "driver": "desktop-cua-node",
+        "expiresAt": 1796019660725,
+        "id": "desktop-cua-node:ticket:5960",
+        "issuedAt": 1796019360725,
+        "scope": "device"
+      }
+    }
+  },
+  "tool": "test.run"
+}

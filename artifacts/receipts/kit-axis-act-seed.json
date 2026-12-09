@@ -1,0 +1,129 @@
+{
+  "answer": {
+    "args_digest": "blake3:72530175700f5a61ff258e51ba8505a21c1894eff83fc22eec93a386799597e0",
+    "at": "2026-11-30T06:15:50Z",
+    "call_digest": "blake3:7437a6c03c3ee5500df4e14169d3c1f3e99890886fccc4b624beb6c329ca0ad1",
+    "call_id": "drive-1f9e155bdd2b107b7cd7c285d2de4994-0001",
+    "caller": "Buffy harness",
+    "caller_fingerprint": "blake3:2500e33bf87d84ccc6bf38df7fa428657751d32f8e1bb616afa7819c197416d7",
+    "code": "",
+    "executions": 1,
+    "paths": [],
+    "result": {
+      "command": "python -m classic.cli civilian seed --root runlogs/civ01 --resident civ01 --hero haze --localization D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/resource/localization",
+      "cwd": "F:\\Documents\\deadlock-classic",
+      "exit": 0,
+      "stderr": "",
+      "stdout": "{\n  \"ok\": true,\n  \"civilian\": {\n    \"ok\": true,\n    \"resident_id\": \"civ01\",\n    \"hero\": \"haze\",\n    \"hero_title\": \"Haze\",\n    \"state_dir\": \"runlogs\\\\civ01\\\\residents\\\\civ01\",\n    \"created\": true,\n    \"facts\": 3436,\n    \"records\": 3437,\n    \"added\": 3437,\n    \"digest\": \"blake3:253558b1f11a99e307fb1aacb5b4699a4318a569cd80f4f826a045661fb4aaee\",\n    \"localization\": {\n      \"source\": \"localization\",\n      \"files\": 9,\n      \"tokens\": 82097,\n      \"hero_facts\": 3436,\n      \"digest\": \"blake3:0fa784172fe338842590c8ea4453426d3f02cefa6c4f96ec59a9525b2270b932\"\n    },\n    \"statement\": \"I am Haze, a civilian resident of Deadlock Classic. My hero is Haze.\"\n  }\n}\n"
+    },
+    "result_digest": "blake3:c719be3c3b327120cda9356bcef8d10b611b8446b27de60bd684e9240bdce5e4",
+    "status": "ok",
+    "task_id": "task-1470",
+    "tls": true,
+    "tool": "test.run"
+  },
+  "args": {
+    "command": "python -m classic.cli civilian seed --root runlogs/civ01 --resident civ01 --hero haze --localization D:/SteamLibrary/steamapps/common/Deadlock/game/citadel/resource/localization",
+    "cwd": "F:/Documents/deadlock-classic",
+    "timeout_ms": 600000
+  },
+  "at": "2026-11-30T06:15:52+00:00",
+  "cert_digest": "blake3:3fd9c7516e4fe8a33302f19ba8f0a219ba49d10206811c8ff3b597e5184883b3",
+  "digest": "blake3:c8722ed5da7b1592b011a6c2b879735f59f4c7de47a5acd74fed04370a00d1ea",
+  "refusals": [],
+  "schema": "popit.kit-axis-act/1",
+  "state": "held",
+  "steps": {
+    "act": {
+      "receipt": {
+        "action": "test.run",
+        "at": 1796019352789,
+        "cellframe": null,
+        "digest": "",
+        "digestState": "absent",
+        "driver": "desktop-cua-node",
+        "expected": null,
+        "observed": null,
+        "presenter": "",
+        "recomputed": "",
+        "schema": "secure-shell.axis-receipt/1",
+        "scope": "device",
+        "starCount": 6,
+        "stars": [
+          {
+            "evidence": null,
+            "id": "presence",
+            "lens": "civilians.laya",
+            "owner": "body",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "craft",
+            "lens": "material_grade",
+            "owner": "work",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "evidence",
+            "lens": "proof-of-work",
+            "owner": "claim",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "standing",
+            "lens": "grade",
+            "owner": "institution",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "conduct",
+            "lens": "civilians.von",
+            "owner": "record",
+            "presenter": "",
+            "state": "absent"
+          },
+          {
+            "evidence": null,
+            "id": "continuity",
+            "lens": "evidence_grade",
+            "owner": "lineage",
+            "presenter": "",
+            "state": "absent"
+          }
+        ],
+        "ticket": "desktop-cua-node:ticket:5957"
+      }
+    },
+    "attest": {
+      "attestation": {
+        "attestedUntil": 1796022950433,
+        "driver": "desktop-cua-node",
+        "verifier": "tools.cua_devkit.debian blake3:9749a097b167781dc90a72eb4a71ca62dc1edb1561508f890d27a1857f761b43"
+      }
+    },
+    "driver": {
+      "refused": "driver-duplicate",
+      "subject": "desktop-cua-node",
+      "why": "already registered"
+    },
+    "ticket": {
+      "ticket": {
+        "action": "test.run",
+        "driver": "desktop-cua-node",
+        "expiresAt": 1796019650628,
+        "id": "desktop-cua-node:ticket:5957",
+        "issuedAt": 1796019350628,
+        "scope": "device"
+      }
+    }
+  },
+  "tool": "test.run"
+}
