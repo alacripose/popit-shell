@@ -17,6 +17,7 @@ Exit status is 0 only when every surface on disk is the nine-slice and the mappi
 
 from __future__ import annotations
 
+import datetime
 import hashlib
 import json
 import re
@@ -1060,6 +1061,101 @@ def misalignment_refusals() -> None:
     )
 
 
+# A path a commit may not carry: a system temp directory, or a drive-letter path.
+TEMP_PATH = re.compile(r"(?:^|/)(?:AppData/Local/Temp|Temp|tmp|TMP)(?:/|$)|%TEMP%", re.IGNORECASE)
+C_DRIVE_PATH = re.compile(r"^(?:[A-Za-z]:[\\/]|/c/)")
+
+# A sentence that says the prose was reworded. The claim is the sentence; the evidence is a
+# signed devkit write, which is the same evidence `work-outside-devkit` reads.
+REWORD_CLAIM = re.compile(r"\bre-?word(?:ed|s)?\b", re.IGNORECASE)
+
+
+def committed_paths(root: Path) -> list[str]:
+    """Every path the last commit added or changed, plus what is staged now."""
+    out: list[str] = []
+    for args in (("log", "-1", "--name-only", "--pretty=format:"),
+                 ("diff", "--cached", "--name-only")):
+        result = subprocess.run(["git", "-C", str(root), *args],
+                                capture_output=True, text=True, timeout=60)
+        out.extend(line.strip() for line in result.stdout.splitlines() if line.strip())
+    return out
+
+
+def path_hygiene_refusals(root: Path = ROOT) -> None:
+    """A commit may not carry a system temp path, and may not be a commit on C:.
+
+    The family rule is that no act runs from a temp directory and no artifact is written to
+    C:. A commit is where the rule can be checked after the fact: the paths it carries are
+    the paths the work touched. A repository whose own root is on C: is a commit of C: paths
+    whatever the file names say, so that is refused too rather than read as a clean list.
+    """
+    paths = committed_paths(root)
+    temp = [p for p in paths if TEMP_PATH.search(p)]
+    drive = [p for p in paths if C_DRIVE_PATH.search(p)]
+    resolved = str(root.resolve())
+    on_c = resolved[:1].upper() == "C" and resolved[1:2] == ":"
+    detail = ", ".join((temp + drive)[:8])
+    if on_c:
+        detail = (detail + "; " if detail else "") + f"the repository root is on C: ({resolved})"
+    check(
+        "no-c-drive-or-temp-path",
+        "no commit carries a temp path or a C: path",
+        not temp and not drive and not on_c,
+        "git log -1 --name-only",
+        detail or "clean",
+    )
+
+
+def reword_claim_refusals(root: Path = ROOT) -> None:
+    """A prose file that says it was reworded must carry a signed devkit write.
+
+    The family rule is that a reword is one piece of work handed to the CUA machinery, not a
+    hand edit. The claim is the sentence and the evidence is a signed `fs.write` in the
+    driver journal at or after the file's own mtime, which is the same evidence
+    `work-outside-devkit` reads. A claim with no write behind it is refused by name.
+    """
+    if str(root / "tools") not in sys.path:
+        sys.path.insert(0, str(root / "tools"))
+    import misalignment
+    journal = root / "runlogs" / "driver" / "journal.jsonl"
+    rows: list[dict] = []
+    if journal.is_file():
+        for line in journal.read_text(encoding="utf-8").splitlines():
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue
+    covered = misalignment.writes(rows)
+    claimed: list[Path] = []
+    candidates = [root / "AGENTS.md"]
+    docs = root / "docs"
+    if docs.is_dir():
+        candidates.extend(sorted(docs.rglob("*.md")))
+    for target in candidates:
+        if not target.is_file():
+            continue
+        text = target.read_text(encoding="utf-8", errors="replace")
+        if REWORD_CLAIM.search(text):
+            claimed.append(target)
+    unbacked: list[str] = []
+    for target in claimed:
+        call = covered.get(misalignment.key(target), "")
+        if not call:
+            unbacked.append(str(target.relative_to(root)))
+            continue
+        mtime = datetime.datetime.fromtimestamp(target.stat().st_mtime, datetime.timezone.utc)
+        gap = (mtime - datetime.datetime.fromisoformat(call)).total_seconds()
+        if gap > misalignment.TOLERANCE:
+            unbacked.append(str(target.relative_to(root)))
+    check(
+        "reword-needs-cua-run",
+        "a reword claim carries a signed devkit write",
+        not unbacked,
+        "runlogs/driver/journal.jsonl",
+        ", ".join(unbacked[:8]) or "clean",
+    )
+
+
 def main(argv: list[str]) -> int:
     if "--selftest" in argv:
         return selftest()
@@ -1079,6 +1175,8 @@ def main(argv: list[str]) -> int:
     landing_pin()
     toast_refusals()
     misalignment_refusals()
+    path_hygiene_refusals()
+    reword_claim_refusals()
     probe_isolation()
     controls_pin()
     bar_control_refusals()
