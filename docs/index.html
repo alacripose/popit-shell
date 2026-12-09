@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>popit-shell on Debian 13</title>
-<meta name="description" content="This machine scores the repository 65 in band amber">
-<meta name="openlock-build" content="7fd5082247">
+<meta name="description" content="This machine scores the repository 10 in band red">
+<meta name="openlock-build" content="0b2ddb9e0f">
 <style>
   :root {
     --paper: #d9c9a6;
@@ -90,13 +90,13 @@
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <p class="eyebrow">Debian 13 reading</p>
+<main data-region="body">
+  <header data-region="bar">
+    <p class="eyebrow" data-region="status">Debian 13 reading</p>
     <h1>CUA v2.7.3 holds 6 stars over 9 axes</h1>
-    <p class="lede">This machine scores the repository 65 in band amber</p>
+    <p class="lede">This machine scores the repository 10 in band red</p>
     <figure class="surface hero" data-contour="card">
-      <img src="hero.png" alt="The pin is 7.67 by 11.00 px on 4 surfaces">
+      <img src="/hero.png" alt="The pin is 7.67 by 11.00 px on 4 surfaces">
       <figcaption class="caption">The pin is 7.67 by 11.00 px on 4 surfaces</figcaption>
     </figure>
     <div class="links">
@@ -118,8 +118,19 @@
       </article>
       <article class="card surface" data-contour="card">
         <h3>The gate</h3>
-        <p>The gate runs 83 checks, first is family-look-pinned</p>
+        <p>The gate runs 86 checks, first is family-look-pinned</p>
       </article>
+    </div>
+  </section>
+
+  <section>
+    <section>
+    <h2>Public family app stores</h2>
+    <div class="surface panel" data-contour="card">
+      <table>
+        <tr><td>store</td><td>identity</td><td>audit</td></tr>
+        <tr><td>springboard</td><td>app-springboard@130+blake3:6132f0994517fae10fef7c4f10621a193a713a7f2575e357dfa1d737ec02f2fe</td><td>passed</td></tr>
+      </table>
     </div>
   </section>
 
@@ -135,11 +146,11 @@
         <tr><td>Profile</td><td>8 cubics</td></tr>
         <tr><td>Surfaces</td><td>4 draw the one corner</td></tr>
         <tr><td>Machine</td><td>Debian 13 CUA v2.7.3</td></tr>
-        <tr><td>Gate checks</td><td>83 named</td></tr>
+        <tr><td>Gate checks</td><td>86 named</td></tr>
         <tr><td>Stars and axes</td><td>6 over 9</td></tr>
-        <tr><td>Machine score</td><td>65 in band amber</td></tr>
+        <tr><td>Machine score</td><td>10 in band red</td></tr>
       </table>
-      <p class="caption">The reading is c2b5019cff1b over three routes</p>
+      <p class="caption">The reading is 726945bc2418 over three routes</p>
     </div>
   </section>
 
@@ -178,13 +189,13 @@ python shell.py</pre>
     </div>
   </section>
 
-  <footer>Debian 13 wrote this page from its own readings <a href="family-look.md">The look in prose</a></footer>
+  <footer data-region="foot">Debian 13 wrote this page from its own readings <a href="family-look.md">The look in prose</a></footer>
 </main>
 <script type="module">
   // The assets are named by their own bytes, so a page and the module it asks for cannot be from
   // two different builds: a fresh page never pairs with a module an old visit left in the cache.
-  import { loadContour, fillContours } from "./contour.js?v=3b495f8b5e";
-  await loadContour("./contour.json?v=57eac3ff2a");
+  import { loadContour, fillContours } from "/contour.js?v=a311dde6e2";
+  await loadContour("/contour.json?v=57eac3ff2a");
   fillContours(document);
   // Every surface is measured again when its box changes, exactly as the shell does it.
   const again = () => fillContours(document);
@@ -227,7 +238,7 @@ python shell.py</pre>
   // it already had. The worker takes over the document and the module and always asks the server
   // first, which is what makes this page converge on the deployment rather than on a memory of it.
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none", scope: "./" }).catch(() => {});
+    navigator.serviceWorker.register("/sw.js", { updateViaCache: "none", scope: "/" }).catch(() => {});
   }
 </script>
 </body>
