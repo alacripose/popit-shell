@@ -4,16 +4,22 @@
   "revision": 1,
   "engine": {
     "name": "piper",
-    "why": "The Debian CUA host is headless and has no playback device; speech is generated locally on the Windows client by Piper and served as an artifact.",
+    "fallback": "spectrogram",
+    "why": "Neural speech from the Piper models in models/piper-corpus. The formant synthesizer remains the fallback for environments with no onnx runtime. Measured by the Axis speech star: synth 0.467 not-human-like, Piper 0.810 human-like against real speech.",
     "offline": true
   },
   "baseline": {
     "profile": "civilian",
     "line": "The lane is clear. Please walk. I will tell you when to stop.",
-    "engine": "piper",
-    "model": "models/en_US-amy-medium.onnx",
-    "model_sha256": "cf9ccdec59f05adee47173f6fb4d89e8b0c5f30c178748d2572fe4efd1d2724c",
-    "minimum": "Every synthesized civilian profile uses this Piper model; Buffy's AWA3D natural profile is the host voice above it."
+    "engine": "spectrogram",
+    "source": "piper-corpus",
+    "corpus_path": "voice_baseline.json",
+    "corpus_digest": "blake3:61a198172cf0e2135e732c611d74b48c9cce506f0f7fbc67f0d56740b525ab5f",
+    "models": 9,
+    "references": 20,
+    "hum_hz": 46,
+    "lowpass_hz": 180,
+    "minimum": "Every civilian voice type is a distinct spectral envelope and F0 taken from a Piper corpus speaker; the brass-meridian 46 Hz/180 Hz bed is room and level reference only; no Piper, SAPI or downloaded model is loaded at render time."
   },
   "limits": {
     "line_chars": 300,
@@ -25,135 +31,189 @@
       "label": "Cua Chat",
       "driver": "cua-chat",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "zira",
       "rate": 0,
       "pitch": 1,
-      "min_gap_ms": 900,
-      "sentence_pause_ms": 180
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 180,
+      "corpus_voice": "libritts_r-s675",
+      "piper_model": "libritts",
+      "speaker_id": 675,
+      "star_score": 0.652,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "cua-2": {
       "label": "Cua Two",
       "driver": "cua-2",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "david",
       "rate": 1,
       "pitch": -2,
-      "min_gap_ms": 900,
-      "sentence_pause_ms": 180
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 180,
+      "corpus_voice": "libritts_r-s225",
+      "piper_model": "libritts",
+      "speaker_id": 225,
+      "star_score": 0.7047,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "cua-3": {
       "label": "Cua Three",
       "driver": "cua-3",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "zira",
       "rate": -1,
       "pitch": -5,
-      "min_gap_ms": 1100,
-      "sentence_pause_ms": 220
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 220,
+      "corpus_voice": "libritts_r-s75",
+      "piper_model": "libritts",
+      "star_score": 0.8472,
+      "speaker_id": 75,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "cua-4": {
       "label": "Cua Four",
       "driver": "cua-4",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "david",
       "rate": 2,
       "pitch": 4,
-      "min_gap_ms": 900,
-      "sentence_pause_ms": 160
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 160,
+      "corpus_voice": "libritts_r-s300",
+      "piper_model": "libritts",
+      "speaker_id": 300,
+      "star_score": 0.7507,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "assistant": {
       "label": "Buffy",
       "driver": "",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "zira",
       "rate": -2,
       "pitch": 7,
-      "min_gap_ms": 1300,
-      "sentence_pause_ms": 300
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 300,
+      "corpus_voice": "libritts_r-s150",
+      "piper_model": "cori",
+      "star_score": 0.7353
     },
     "alacrity": {
       "label": "Alacrity",
       "driver": "",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "david",
       "rate": 0,
       "pitch": -2,
-      "min_gap_ms": 1200,
-      "sentence_pause_ms": 220
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 220,
+      "corpus_voice": "libritts_r-s750",
+      "piper_model": "libritts",
+      "speaker_id": 750,
+      "star_score": 0.8775,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "buffy": {
       "label": "Buffy",
       "driver": "",
       "engine": "piper",
-      "model": "../AWA3D/assets/voice/en_US-amy-medium.onnx",
       "length_scale": 1.0,
       "voice": "zira",
       "rate": -1,
       "pitch": 7,
-      "min_gap_ms": 1100,
-      "sentence_pause_ms": 260
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 260,
+      "corpus_voice": "libritts_r-s450",
+      "piper_model": "libritts",
+      "star_score": 0.754,
+      "speaker_id": 450,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "qwen": {
       "label": "Qwen",
       "driver": "",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "zira",
       "rate": 1,
       "pitch": -5,
-      "min_gap_ms": 900,
-      "sentence_pause_ms": 180
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 180,
+      "corpus_voice": "libritts_r-s0",
+      "piper_model": "cori",
+      "star_score": 0.7353
     },
     "whisper": {
       "label": "Whisper",
       "driver": "",
       "channel": "whisper",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "zira",
       "rate": 2,
       "pitch": -2,
-      "min_gap_ms": 1000,
-      "sentence_pause_ms": 200
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 200,
+      "corpus_voice": "libritts_r-s525",
+      "piper_model": "cori",
+      "star_score": 0.7353
     },
     "ash": {
       "label": "Ash",
       "driver": "",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "david",
       "rate": -2,
       "pitch": 3,
-      "min_gap_ms": 1400,
-      "sentence_pause_ms": 300
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 300,
+      "corpus_voice": "libritts_r-s825",
+      "piper_model": "ryan",
+      "star_score": 0.814
     },
     "bram": {
       "label": "Bram",
       "driver": "",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "david",
       "rate": 2,
       "pitch": -7,
-      "min_gap_ms": 900,
-      "sentence_pause_ms": 160
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 160,
+      "corpus_voice": "libritts_r-s600",
+      "piper_model": "libritts",
+      "speaker_id": 600,
+      "star_score": 0.7482,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
     },
     "civilian": {
       "label": "Civilian address",
       "driver": "",
       "engine": "piper",
-      "model": "models/en_US-amy-medium.onnx",
       "voice": "david",
       "rate": -4,
       "pitch": -6,
-      "min_gap_ms": 2200,
-      "sentence_pause_ms": 450
+      "min_gap_ms": 180,
+      "sentence_pause_ms": 450,
+      "corpus_voice": "libritts_r-s375",
+      "piper_model": "libritts",
+      "speaker_id": 375,
+      "star_score": 0.684,
+      "why": "Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star."
+    },
+    "lattice": {
+      "label": "Lattice",
+      "driver": "lattice",
+      "engine": "piper",
+      "piper_model": "lessac",
+      "corpus_voice": "libritts_r-s525",
+      "rate": 0,
+      "pitch": 0,
+      "channel": "default",
+      "min_gap_ms": 180,
+      "star_score": 0.8878,
+      "star_state": "human-like",
+      "why": "The model chosen by the Axis speech star, not by preference. Every available model rendered the same line and the highest-scoring take against the calibrated human reference was kept."
     }
   },
   "lines": {
@@ -161,5 +221,23 @@
     "task": "cua-2",
     "assistant": "assistant",
     "civilian": "civilian"
+  },
+  "corpus": {
+    "path": "voice_baseline.json",
+    "digest": "blake3:72a3356e55acd9be109a83e5bed5c0dc618ecfcbd3a4e812de8a72e983764bf0",
+    "profile_cast": {
+      "assistant": "libritts_r-s150",
+      "buffy": "libritts_r-s450",
+      "cua-chat": "libritts_r-s675",
+      "whisper": "libritts_r-s525",
+      "cua-3": "libritts_r-s75",
+      "qwen": "libritts_r-s0",
+      "cua-4": "libritts_r-s300",
+      "ash": "libritts_r-s825",
+      "alacrity": "libritts_r-s750",
+      "cua-2": "libritts_r-s225",
+      "civilian": "libritts_r-s375",
+      "bram": "libritts_r-s600"
+    }
   }
 }

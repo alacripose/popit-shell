@@ -1,8 +1,11 @@
 """Packaged voice layer for the Popit toast.
 
-The Debian CUA host is headless: it has no audio device and no `aplay`/`arecord`. The
-voice is therefore generated on the Windows client from a pinned profile table, written
-as a WAV artifact, played through the default output, and recorded one row per breath.
+The Debian CUA host has no audio device and no `aplay`/`arecord`; the retained audio
+captures are generated on the Windows client from a pinned profile table, written as a
+WAV artifact, played through the default output, and recorded one row per breath.  Its
+display is not headless: `civilian-restore/probes/freebuff-debian-surface.json` holds
+physical Debian LXQt on DISPLAY :0 at 1024x768, while the lane's terminal-only capture
+showed no GUI window.  The audio claim is separate from the surface claim.
 
 Profiles are per driver and per role. `cua-chat` and the other drivers each have their
 own base voice, rate and pitch; the assistant has a separate, slower profile. The
@@ -16,6 +19,9 @@ speaking so the agents do not hear their own output.
 
 from __future__ import annotations
 
+from posix_port import POSIX, WINDOWLESS  # noqa: E402  (the desk's Win32 surface)
+
+import base64
 import datetime
 import hashlib
 import json
@@ -27,17 +33,17 @@ import sys
 import threading
 import time
 import wave
-import winsound
+try:  # playback is the Windows client's; the Debian desk has a physical LXQt surface and no audio device
+    import winsound
+except ImportError:
+    winsound = None
 from collections import deque
-from xml.sax.saxutils import escape
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PROFILES = ROOT / "voice_profiles.json"
 ARTIFACTS = ROOT / "runlogs" / "voice"
 RECEIPTS = ROOT / "runlogs" / "voice" / "receipts.jsonl"
 MIC_SCRIPT = ROOT / "tools" / "mic_whisper.py"
-PIPER_MODEL = ROOT / "models" / "en_US-amy-medium.onnx"
-PIPER_CONFIG = ROOT / "models" / "en_US-amy-medium.onnx.json"
 PYTHON = pathlib.Path(sys.executable).with_name("python.exe")
 SCHEMA = "popit.voice/1"
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
@@ -78,136 +84,64 @@ def sentences(text: str) -> list[str]:
     return [part.strip() for part in SENTENCE.split(clean) if part.strip()]
 
 
-class SapiEngine:
-    """SAPI in the playback worker's own COM apartment."""
-
-    def __init__(self, play: bool = True) -> None:
-        self.play = play
-        # SAPI objects live in the COM apartment that created them. The playback worker
-        # and the probe are different threads, so each thread gets its own engine rather
-        # than marshalling a voice across apartments.
-        self._local = threading.local()
-        self._lock = threading.Lock()
-
-    def _load(self):
-        cached = getattr(self._local, "voice", None)
-        if cached is not None:
-            return cached
-        import pythoncom
-        import win32com.client
-
-        pythoncom.CoInitialize()
-        voice = win32com.client.Dispatch("SAPI.SpVoice")
-        voices: dict[str, object] = {}
-        for index in range(voice.GetVoices().Count):
-            item = voice.GetVoices().Item(index)
-            description = str(item.GetDescription()).lower()
-            if "david" in description:
-                voices["david"] = item
-            if "zira" in description:
-                voices["zira"] = item
-        if not voices:
-            raise Refused("voice-engine-absent", "SAPI has no installed voice")
-        self._local.voice = voice
-        self._local.voices = voices
-        return voice
-
-    def synthesize(self, profile: dict, text: str, target: pathlib.Path) -> dict:
-        import win32com.client
-
-        with self._lock:
-            voice = self._load()
-            base = str(profile.get("voice") or "").lower()
-            token = getattr(self._local, "voices", {}).get(base)
-            if token is None:
-                raise Refused("voice-not-installed", base,
-                              installed=sorted(getattr(self._local, "voices", {})))
-            voice.Voice = token
-            voice.Rate = max(-10, min(10, int(profile.get("rate", 0))))
-            pitch = max(-10, min(10, int(profile.get("pitch", 0))))
-            pause = max(0, min(2000, int(profile.get("sentence_pause_ms", 220))))
-            body = escape(text)
-            if pause:
-                body = body.replace(". ", f'.<break time="{pause}ms"/> ')
-                body = body.replace("? ", f'?<break time="{pause}ms"/> ')
-                body = body.replace("! ", f'!<break time="{pause}ms"/> ')
-            stream = win32com.client.Dispatch("SAPI.SpFileStream")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            stream.Open(str(target), 3, False)
-            voice.AudioOutputStream = stream
-            try:
-                voice.Speak(f'<pitch absmiddle="{pitch}"/>{body}', 8)
-            finally:
-                stream.Close()
-                voice.AudioOutputStream = None
-        with wave.open(str(target), "rb") as audio:
-            seconds = audio.getnframes() / float(audio.getframerate())
-        return {"path": str(target), "seconds": round(seconds, 2), "bytes": target.stat().st_size}
-
-    def play_file(self, path: pathlib.Path) -> None:
-        if self.play:
-            winsound.PlaySound(str(path), winsound.SND_FILENAME)
-
-
-class PiperEngine:
-    """Local Piper voice, one subprocess per line, WAV on the Windows client."""
+class SpectrogramEngine:
+    """Deterministic spectrogram voice; no TTS engine and no voice model."""
 
     def __init__(self, play: bool = True) -> None:
         self.play = play
 
     def synthesize(self, profile: dict, text: str, target: pathlib.Path) -> dict:
-        model = PIPER_MODEL
-        config = PIPER_CONFIG
-        chosen = str(profile.get("model") or "").strip()
-        if chosen:
-            model = pathlib.Path(chosen)
-            if not model.is_absolute():
-                model = ROOT / model
-            config = pathlib.Path(str(model) + ".json")
-        if not model.exists() or not config.exists():
-            raise Refused("voice-engine-absent", f"Piper model absent: {model}")
-        length = profile.get("length_scale")
-        if length is None:
-            length = 1.0 - max(-10, min(10, int(profile.get("rate", 0)))) * 0.035
-        command = [
-            str(PYTHON if PYTHON.exists() else sys.executable), "-m", "piper",
-            "-m", str(model), "-c", str(config),
-            "-f", str(target), "--length-scale", f"{float(length):.3f}",
-        ]
+        from spectrogram_voice import synthesize
+        target = pathlib.Path(target)
         target.parent.mkdir(parents=True, exist_ok=True)
         try:
-            result = subprocess.run(
-                command, input=text + "\n", text=True, capture_output=True,
-                timeout=45, creationflags=0x08000000,
-            )
-        except (OSError, subprocess.TimeoutExpired) as error:
-            raise Refused("voice-synthesis-failed", str(error)) from error
-        if result.returncode != 0 or not target.exists():
-            detail = (result.stderr or result.stdout or "").strip()[:300]
-            raise Refused("voice-synthesis-failed", detail or f"piper exited {result.returncode}")
-        with wave.open(str(target), "rb") as audio:
-            seconds = audio.getnframes() / float(audio.getframerate())
-        return {"path": str(target), "seconds": round(seconds, 2),
-                "bytes": target.stat().st_size, "engine": "piper"}
+            made = synthesize(profile, text, target)
+        except Exception as error:
+            if hasattr(error, "code") and hasattr(error, "detail"):
+                raise Refused(error.code, error.detail) from error
+            raise
+        made["engine"] = "spectrogram"
+        made["digest"] = made.get("content_digest") or made.get("audio_digest") or ""
+        return made
 
     def play_file(self, path: pathlib.Path) -> None:
-        if self.play:
+        if self.play and winsound is not None:
             winsound.PlaySound(str(path), winsound.SND_FILENAME)
 
 
 class VoiceService:
     def __init__(self, *, play: bool = True, profiles: pathlib.Path = PROFILES) -> None:
         self.table = load_profiles(profiles)
-        self.default_engine = str((self.table.get("engine") or {}).get("name") or "windows-sapi")
-        self.engines = {
-            "piper": PiperEngine(play=play),
-            "windows-sapi": SapiEngine(play=play),
-            "sapi": SapiEngine(play=play),
-        }
+        self.default_engine = str((self.table.get("engine") or {}).get("name") or "spectrogram")
+        # Two engines, one interface. `spectrogram` is the hand-written formant synthesizer and
+        # stays the fallback because it is deterministic and needs no model. `piper` is neural
+        # speech from the models in `models/piper-corpus/`.
+        #
+        # This used to refuse anything but `spectrogram` with `voice-engine-legacy`, which is
+        # why eight 60 MB neural models sat unused while every civilian line was produced by a
+        # synthesizer the owner described as terrible. The Axis speech star scores the synth at
+        # 0.467 against real speech and Piper at 0.810, so the refusal was guarding the worse
+        # engine.
+        if self.default_engine not in ("spectrogram", "piper"):
+            raise Refused("voice-engine-unknown", self.default_engine)
+        self.engines = {"spectrogram": SpectrogramEngine(play=play)}
+        try:
+            import voice_piper  # noqa: PLC0415 - the neural runtime is optional
+            if voice_piper.PiperEngine(play=False).available():
+                self.engines["piper"] = voice_piper.PiperEngine(play=play)
+        except Exception as error:  # noqa: BLE001 - a missing runtime is not a broken desk
+            self.piper_absent = f"{type(error).__name__}: {error}"[:200]
+        else:
+            self.piper_absent = ""
+        # An engine the desk cannot load falls back to the synthesizer rather than silencing a
+        # civilian, and the fallback is recorded so it is not mistaken for the neural voice.
+        self.fallback = ""
         if self.default_engine not in self.engines:
-            raise Refused("voice-engine-absent", self.default_engine)
+            self.fallback = f"{self.default_engine}-absent"
+            self.default_engine = "spectrogram"
         self.engine = self.engines[self.default_engine]
         self.lock = threading.RLock()
+        self.play_lock = threading.Lock()
         self.cond = threading.Condition(self.lock)
         self.items: deque[dict] = deque()
         self.speaking: dict | None = None
@@ -228,25 +162,63 @@ class VoiceService:
             if profile.get("driver") == name:
                 return {"id": key, **profile}
         # A family roster can be ingested without hand-authoring a profile for every
-        # name. Derive a stable, distinct SAPI breath from the name itself so wide
+        # name. Derive a stable, distinct spectral breath from the name itself so wide
         # rosters still speak as individuals instead of failing on a missing row.
         slug = re.sub(r"[^a-z0-9]+", "-", str(name or "").lower()).strip("-") or "civilian"
         digest = hashlib.sha256(slug.encode("utf-8")).digest()
+        keys = sorted(profiles)
+        corpus = keys[digest[3] % len(keys)]
+        second = keys[digest[6] % len(keys)]
+        if second == corpus:
+            second = keys[(keys.index(corpus) + 1) % len(keys)]
         return {
             "id": slug,
             "label": str(name or slug).strip() or slug,
             "driver": "civilian",
-            "engine": "sapi",
+            "engine": "spectrogram",
             "voice": "zira" if digest[0] % 2 else "david",
             "rate": -2 + digest[1] % 5,
             "pitch": -3 + digest[2] % 7,
+            "corpus_voice": corpus,
+            "corpus_voice_b": second,
+            "blend": round(0.16 + digest[7] / 255.0 * 0.24, 6),
+            "f0_scale": round(0.88 + digest[4] / 255.0 * 0.24, 6),
+            "formant_scale": round(0.94 + digest[5] / 255.0 * 0.12, 6),
             "sentence_pause_ms": 220,
-            "min_gap_ms": 1200,
+            "min_gap_ms": 180,
         }
 
-    def say(self, profile_name: str, text: str) -> dict:
+    def lines_for(self, profile: dict, text: str) -> list[str]:
+        """How this desk would split an utterance for a given profile's engine.
+
+        One place, because it is a rule with a reason and two callers: the queue renders by these
+        lines, and the pause probe has to measure the same rule rather than re-derive it. The
+        first version of that probe kept its own copy, so after the rule improved the probe went
+        on measuring the old one.
+        """
+        engine_name = str(profile.get("engine") or self.default_engine)
+        if engine_name != "piper":
+            return sentences(text)
+        # Feed a neural engine a breath-sized run of speech, not one WAV per full stop: the model
+        # has intonation that carries across a comma and loses it at every split.
+        budget = int(self.table["limits"]["line_chars"])
+        lines, current = [], ""
+        for part in sentences(text):
+            if not current:
+                current = part
+            elif len(current) + 1 + len(part) <= budget:
+                current = current + " " + part
+            else:
+                lines.append(current)
+                current = part
+        if current:
+            lines.append(current)
+        return lines
+
+    def queue(self, profile_name: str, text: str) -> dict:
         profile = self.profile(profile_name)
-        lines = sentences(text)
+        engine_name, engine = self._engine_for(profile)
+        lines = self.lines_for(profile, text)
         if not lines:
             raise Refused("voice-line-empty", profile_name)
         limit = int(self.table["limits"]["line_chars"])
@@ -268,7 +240,7 @@ class VoiceService:
                     "text": line,
                     "chars": len(line),
                     "at": iso(),
-                    "min_gap_ms": int(profile.get("min_gap_ms", 900)),
+                    "min_gap_ms": int(profile.get("min_gap_ms", 180)),
                 }
                 self.items.append(item)
                 ids.append(item["id"])
@@ -279,8 +251,82 @@ class VoiceService:
             "profile": profile["id"],
             "ids": ids,
             "lines": len(ids),
-            "gate": {"min_gap_ms": int(profile.get("min_gap_ms", 900))},
+            "gate": {"min_gap_ms": int(profile.get("min_gap_ms", 180))},
         }
+
+    def _engine_for(self, profile: dict):
+        """The engine a profile asks for, or a named refusal if the desk cannot load it.
+
+        One resolver, because three separate copies of `if engine_name != "spectrogram": raise`
+        is how the neural path stayed unreachable: every call site re-checked the same closed
+        set instead of asking the service which engines it actually holds.
+        """
+        name = str(profile.get("engine") or self.default_engine)
+        engine = self.engines.get(name)
+        if engine is None:
+            reason = ("piper runtime absent: " + self.piper_absent
+                      if name == "piper" else f"{name} is not an engine this desk loads")
+            raise Refused("voice-engine-unknown", f"{name}: {reason}"[:240],
+                          available=sorted(self.engines))
+        return name, engine
+
+    def _play_made(self, profile: dict, made: dict, line: str) -> dict:
+        target = pathlib.Path(str(made.get("audio_path") or made.get("path") or ""))
+        with self.lock:
+            self._seq += 1
+            receipt = {
+                "schema": SCHEMA, "row": "voice-line",
+                "id": f"voice-direct-{self._seq:04d}",
+                "profile": made.get("profile") or profile["id"],
+                "label": made.get("label") or profile.get("label", profile["id"]),
+                "engine": str(made.get("engine") or "spectrogram"),
+                "channel": str(profile.get("channel") or "default"),
+                "chars": len(line), "text": line, "at": iso(),
+                "state": "speaking", "produced": True,
+                "digest": made.get("digest", ""), "artifact": str(target),
+                "content_digest": made.get("content_digest", ""),
+                "audio_digest": made.get("audio_digest", ""),
+                "receipt_digest": made.get("receipt_digest", ""),
+            }
+            self.speaking = receipt
+        try:
+            with self.play_lock:
+                self.engines["spectrogram"].play_file(target)
+            receipt["state"] = "played" if self.engines["spectrogram"].play else "produced"
+        except Exception as error:
+            receipt.update(state="refused", refusal="voice-playback-failed",
+                           reason=str(error)[:240])
+            raise Refused("voice-playback-failed", str(error)[:240]) from error
+        finally:
+            with self.lock:
+                self.speaking = None
+                self.last = receipt
+                self._ignore_until = time.monotonic() + 0.18
+                self._next_at = time.monotonic() + int(profile.get("min_gap_ms", 180)) / 1000
+            self._record(receipt)
+        return receipt
+
+    def play_rendered(self, profile_name: str, text: str, made: dict) -> dict:
+        profile = self.profile(profile_name)
+        line = " ".join(str(text or "").split())[:1200]
+        if not line:
+            raise Refused("voice-line-empty", profile_name)
+        return self._play_made(profile, made, line)
+
+    def speak(self, profile_name: str, text: str) -> dict:
+        profile = self.profile(profile_name)
+        lines = sentences(text)
+        if not lines:
+            raise Refused("voice-line-empty", profile_name)
+        limit = int(self.table["limits"]["line_chars"])
+        for line in lines:
+            if len(line) > limit:
+                raise Refused("voice-line-too-long", profile_name, chars=len(line), limit=limit)
+        engine_name, engine = self._engine_for(profile)
+        receipts: list[dict] = []
+        for line in lines:
+            receipts.append(self._play_made(profile, self.render(profile["id"], line), line))
+        return receipts[-1]
 
     def render(self, profile_name: str, text: str) -> dict:
         """Synthesize one answer for the phone without queueing Windows playback."""
@@ -288,10 +334,7 @@ class VoiceService:
         clean = " ".join(str(text or "").split())[:1200]
         if not clean:
             raise Refused("voice-line-empty", profile_name)
-        engine_name = str(profile.get("engine") or self.default_engine)
-        engine = self.engines.get(engine_name)
-        if engine is None:
-            raise Refused("voice-engine-absent", engine_name)
+        engine_name, engine = self._engine_for(profile)
         target = ARTIFACTS / ("phone-" + hashlib.sha1(
             (profile["id"] + "\n" + clean).encode("utf-8", "replace")).hexdigest()[:16] + ".wav")
         try:
@@ -301,10 +344,37 @@ class VoiceService:
             raise
         except Exception as error:
             raise Refused("voice-synthesis-failed", str(error)[:240]) from error
+        baseline = made.get("baseline") or {}
         return {
             "profile": profile["id"], "label": profile.get("label", profile["id"]),
             "engine": engine_name, "audio": body, "seconds": made["seconds"],
-            "bytes": len(body),
+            "bytes": len(body), "digest": made.get("digest", ""),
+            "content_digest": made.get("content_digest", ""),
+            "audio_digest": made.get("audio_digest", ""),
+            "receipt_digest": made.get("receipt_digest", ""),
+            "voice_type": made.get("voice_type", profile["id"]),
+            "corpus_voice": baseline.get("corpus_voice", ""),
+            "corpus_voice_b": baseline.get("corpus_voice_b", ""),
+            "blend": baseline.get("blend", 0),
+            "f0_hz": baseline.get("f0_hz", 0),
+            "formant_scale": baseline.get("formant_scale", 0),
+            "baseline_digest": baseline.get("digest", ""),
+            "audio_path": str(target),
+            "receipt_path": made.get("receipt_path", ""),
+        }
+
+    def phone_payload(self, profile_name: str, text: str, task_id: str = "") -> dict:
+        made = self.render(profile_name, text)
+        if not made.get("digest"):
+            raise Refused("voice-render-undigested", str(made.get("engine")))
+        return {
+            "ok": True, "state": "rendered", "route": "/api/toast/phone/hear",
+            "task_id": str(task_id), "profile": made["profile"],
+            "label": made.get("label", ""),
+            "engine": "spectrogram", "audio_mime": "audio/wav",
+            "audio_b64": base64.b64encode(made["audio"]).decode("ascii"),
+            "bytes": made["bytes"], "seconds": made["seconds"],
+            "digest": made["digest"], "audio_path": made.get("audio_path", ""),
         }
 
     def _run(self) -> None:
@@ -319,8 +389,16 @@ class VoiceService:
             if delay > 0:
                 time.sleep(delay)
             profile = self.profile(item["profile"])
-            engine_name = str(profile.get("engine") or self.default_engine)
-            engine = self.engines.get(engine_name)
+            # The worker resolves its engine the same way every other call site does. This line
+            # used to be `self.engines.get("spectrogram") if engine_name == "spectrogram" else
+            # None`, which returned None for every other engine and then refused the line as
+            # `voice-engine-unknown`. The desk reported Piper as its engine while the worker
+            # could not load it, so the voice was still the synthesizer.
+            try:
+                engine_name, engine = self._engine_for(profile)
+            except Refused as error:
+                engine_name, engine = str(profile.get("engine") or self.default_engine), None
+                self._refuse_engine = error.as_dict()
             generation = self.generation
             slug = re.sub(r"[^a-z0-9]+", "-", item["text"].lower())[:32].strip("-")
             target = ARTIFACTS / f"{item['id']}-{slug}.wav"
@@ -335,14 +413,19 @@ class VoiceService:
                 self.speaking = item
             try:
                 if engine is None:
-                    raise Refused("voice-engine-absent", engine_name)
+                    detail = getattr(self, "_refuse_engine", None) or {
+                        "code": "voice-engine-unknown", "detail": engine_name}
+                    raise Refused(detail.get("code", "voice-engine-unknown"),
+                                  detail.get("detail", engine_name),
+                                  available=sorted(self.engines))
                 made = engine.synthesize(profile, item["text"], target)
                 if generation != self.generation:
                     receipt.update(state="interrupted", refusal="barge-in")
                     continue
                 receipt.update(made, state="produced", produced=True)
-                receipt["digest"] = "sha256:" + hashlib.sha256(target.read_bytes()).hexdigest()[:24]
-                engine.play_file(target)
+                receipt["digest"] = made.get("content_digest") or made.get("audio_digest") or ""
+                with self.play_lock:
+                    engine.play_file(target)
                 receipt["state"] = "played" if engine.play else "produced"
             except Refused as error:
                 receipt.update(state="refused", refusal=error.code, reason=error.detail)
@@ -352,7 +435,7 @@ class VoiceService:
                 with self.lock:
                     self.speaking = None
                     self.last = receipt
-                    self._ignore_until = time.monotonic() + 0.9
+                    self._ignore_until = time.monotonic() + 0.18
                     self._next_at = time.monotonic() + item["min_gap_ms"] / 1000
                 self._record(receipt)
 
@@ -445,12 +528,15 @@ class MicListener:
 
     def start(self) -> dict:
         with self.lock:
+            if POSIX:  # this host has no capture device; the Windows client carries the mic
+                self.state, self.detail = "refused", "mic-is-the-windows-client"
+                return self.state_dict()
             if self.process and self.process.poll() is None:
                 return self.state_dict()
             if not MIC_SCRIPT.exists():
                 self.state, self.detail = "refused", f"helper absent: {MIC_SCRIPT}"
                 return self.state_dict()
-            creation = 0x08000000  # CREATE_NO_WINDOW
+            creation = 0x08000000 if not POSIX else 0  # CREATE_NO_WINDOW
             try:
                 self.process = subprocess.Popen(
                     [str(PYTHON if PYTHON.exists() else sys.executable), "-u", str(MIC_SCRIPT)],
