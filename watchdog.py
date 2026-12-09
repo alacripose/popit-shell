@@ -7,6 +7,8 @@ receipt in `runlogs/toast/watchdog.log`; it never replaces a live toast.
 """
 from __future__ import annotations
 
+from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)
+
 import datetime
 import json
 import msvcrt
@@ -84,7 +86,7 @@ def start() -> subprocess.Popen:
     process = subprocess.Popen(
         [str(pythonw()), str(TOAST)],
         cwd=str(ROOT), stdout=output, stderr=subprocess.STDOUT,
-        creationflags=0x08000000, close_fds=True,
+        **WINDOWLESS, close_fds=True,
     )
     log(f"started toast pid={process.pid}")
     output.close()
