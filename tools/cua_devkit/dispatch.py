@@ -17,6 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from blake3 import blake3
+
 from . import surface
 from .debian import Debian
 from .ledger import Ledger
@@ -66,10 +68,23 @@ class Dispatch:
         return {"path": str(path), "content": path.read_text(encoding="utf-8", errors="replace")}
 
     def _write_file(self, args: dict) -> dict:
+        """Write one file and receipt it.
+
+        The receipt is the point: the row carries the path, the byte count and the blake3 of
+        the bytes written, so a reader can say which bytes landed and a gate can hold a claim
+        about a reword to a write it can see. The row is an `act` with `tool="fs.write"`, the
+        same shape the driver journal uses, so one reader serves both doors.
+        """
         path = self._inside(args["path"])
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(args["content"], encoding="utf-8")
-        return {"path": str(path), "bytes": len(args["content"].encode("utf-8"))}
+        body = args["content"].encode("utf-8")
+        path.write_bytes(body)
+        digest = "blake3:" + blake3(body).hexdigest()
+        # `file_digest`, not `digest`: the ledger's own `digest` is the row's chained digest,
+        # and a row that overwrote it with the file's would break the chain it is part of.
+        self.ledger.record("act", tool="fs.write", paths=[str(path)], file_digest=digest,
+                           bytes=len(body), ticket=args.get("ticket", ""))
+        return {"path": str(path), "bytes": len(body), "digest": digest}
 
     def _list_dir(self, args: dict) -> dict:
         path = self._inside(args["path"])

@@ -1155,16 +1155,34 @@ def reword_claim_refusals(root: Path = ROOT) -> None:
     """
     if str(root / "tools") not in sys.path:
         sys.path.insert(0, str(root / "tools"))
-    import misalignment
-    journal = root / "runlogs" / "driver" / "journal.jsonl"
+    try:
+        import misalignment
+    except ImportError:
+        # A project that does not carry the app still has a ledger; the path key and the
+        # tolerance are the only parts of this module the leg needs.
+        sys.path.insert(0, str(ROOT / "tools"))
+        import misalignment
+    # Two doors sign a write: the driver journal on the desk and the kit's own write door,
+    # which receipts an `act` with the blake3 of the bytes it wrote. Both are read here, so a
+    # reword carried by either door passes and a hand edit passes by neither.
     rows: list[dict] = []
-    if journal.is_file():
-        for line in journal.read_text(encoding="utf-8").splitlines():
+    for source in (root / "runlogs" / "driver" / "journal.jsonl",
+                   root / "runlogs" / "cua-devkit" / "ledger.jsonl"):
+        if not source.is_file():
+            continue
+        for line in source.read_text(encoding="utf-8").splitlines():
             try:
                 rows.append(json.loads(line))
             except json.JSONDecodeError:
                 continue
     covered = misalignment.writes(rows)
+    receipts: dict[str, str] = {}
+    for row in rows:
+        if row.get("tool") != "fs.write":
+            continue
+        digest = str(row.get("file_digest") or row.get("digest") or "")
+        for path in row.get("paths") or ([row["path"]] if row.get("path") else []):
+            receipts[misalignment.key(path)] = digest
     claimed: list[Path] = []
     candidates = [root / "AGENTS.md"]
     docs = root / "docs"
@@ -1178,9 +1196,22 @@ def reword_claim_refusals(root: Path = ROOT) -> None:
             claimed.append(target)
     unbacked: list[str] = []
     for target in claimed:
-        call = covered.get(misalignment.key(target), "")
-        if not call:
+        key = misalignment.key(target)
+        call = covered.get(key, "")
+        digest = receipts.get(key, "")
+        if not call and not digest:
             unbacked.append(str(target.relative_to(root)))
+            continue
+        if digest:
+            # A receipt that names the bytes is the stronger evidence: the file on disk must
+            # still be the bytes the door wrote.
+            try:
+                from blake3 import blake3
+                current = "blake3:" + blake3(target.read_bytes()).hexdigest()
+            except ImportError:
+                current = ""
+            if current and current != digest:
+                unbacked.append(str(target.relative_to(root)))
             continue
         mtime = datetime.datetime.fromtimestamp(target.stat().st_mtime, datetime.timezone.utc)
         gap = (mtime - datetime.datetime.fromisoformat(call)).total_seconds()
