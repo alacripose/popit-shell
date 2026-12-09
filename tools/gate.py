@@ -527,7 +527,11 @@ def toast_refusals() -> None:
     if corpus_present:
         try:
             from blake3 import blake3
-            corpus_digest = "blake3:" + blake3(corpus_path.read_bytes()).hexdigest()
+            # The digest is over the content, not over this checkout's line endings: a runner
+            # that checks the file out with LF and a desk that holds it with CRLF must agree,
+            # or the pin would pass on one machine and fail on the other.
+            corpus_digest = "blake3:" + blake3(
+                corpus_path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         except ImportError:
             corpus_digest = ""
         try:
