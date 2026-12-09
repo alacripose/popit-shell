@@ -36,7 +36,7 @@ CONFIDENCE_GATE = 0.80
 SEEK_FLOOR = 0.62
 MAX_ROWS = 500
 FAMILY_LIFE_PATHS = (
-    pathlib.Path("C:/Users/ala/Documents/openlock_modern/tools/cua_civilian.py"),
+    pathlib.Path("C:/home/<user>/Documents/openlock_modern/tools/cua_civilian.py"),
     pathlib.Path("F:/Documents/openlock_modern/tools/cua_civilian.py"),
 )
 WHEEL = {

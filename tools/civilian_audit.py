@@ -35,7 +35,7 @@ REPORT = OUT / "report.json"
 PAGE = ROOT / "tools" / "civilian_audit_ui.html"
 SCHEMA = "popit.civilian-audit/1"
 DEFAULT_ROOTS = [
-    pathlib.Path("C:/Users/ala/Documents"),
+    pathlib.Path("C:/home/<user>/Documents"),
     pathlib.Path("F:/Documents/popit-shell"),
     pathlib.Path("F:/Documents/laya-cua-agent"),
     pathlib.Path("F:/Documents/portal-shell"),
@@ -43,13 +43,13 @@ DEFAULT_ROOTS = [
     pathlib.Path("F:/Documents/income-engine"),
     pathlib.Path("F:/Documents/AWA3D"),
     pathlib.Path("F:/Documents/openlock_modern"),
-    pathlib.Path("C:/Users/ala/Documents/ala-system"),
-    pathlib.Path("C:/Users/ala/Documents/agent_god_files"),
-    pathlib.Path("C:/Users/ala/Documents/openlock_modern"),
-    pathlib.Path("C:/Users/ala/Documents/income-engine"),
+    pathlib.Path("C:/home/<user>/Documents/ala-system"),
+    pathlib.Path("C:/home/<user>/Documents/agent_god_files"),
+    pathlib.Path("C:/home/<user>/Documents/openlock_modern"),
+    pathlib.Path("C:/home/<user>/Documents/income-engine"),
 ]
 ROOT_NAMES = {
-    "C:/Users/ala/Documents": "family Documents",
+    "C:/home/<user>/Documents": "family Documents",
     "F:/Documents/popit-shell": "popit-shell",
     "F:/Documents/laya-cua-agent": "laya-cua-agent",
     "F:/Documents/portal-shell": "portal-shell",
@@ -57,10 +57,10 @@ ROOT_NAMES = {
     "F:/Documents/income-engine": "income-engine",
     "F:/Documents/AWA3D": "AWA3D",
     "F:/Documents/openlock_modern": "openlock_modern",
-    "C:/Users/ala/Documents/ala-system": "ala-system",
-    "C:/Users/ala/Documents/agent_god_files": "agent_god_files",
-    "C:/Users/ala/Documents/openlock_modern": "openlock-modern-c",
-    "C:/Users/ala/Documents/income-engine": "income-engine-c",
+    "C:/home/<user>/Documents/ala-system": "ala-system",
+    "C:/home/<user>/Documents/agent_god_files": "agent_god_files",
+    "C:/home/<user>/Documents/openlock_modern": "openlock-modern-c",
+    "C:/home/<user>/Documents/income-engine": "income-engine-c",
 }
 EXCLUDE_DIRS = {
     ".git", "node_modules", ".tools", ".toolchain", "__pycache__", ".venv", "venv",
