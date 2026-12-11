@@ -13,6 +13,7 @@ lowered security surface.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -24,6 +25,12 @@ from .debian import Debian
 from .ledger import Ledger
 
 MAX_OUTPUT = 2000
+# A kit act may take as long as it takes. The `timeout=120` this replaces came in with commit
+# 0e12f79 (2026-11-29) as part of landing the kit, and no owner instruction authorises it: it was
+# a bound an agent wrote, and it silently reshaped work to fit a number nobody asked for. A bound
+# is now the owner's, named once in the environment, and absent by default.
+RUN_TIMEOUT = (float(os.environ["POPIT_KIT_RUN_TIMEOUT"])
+               if os.environ.get("POPIT_KIT_RUN_TIMEOUT") else None)
 
 
 class Dispatch:
@@ -142,7 +149,7 @@ class Dispatch:
             command = ["bash", str(path)]
         else:
             command = ["powershell.exe", "-NoProfile", "-File", str(path)]
-        proc = subprocess.run(command, capture_output=True, text=True, timeout=120,
+        proc = subprocess.run(command, capture_output=True, text=True, timeout=RUN_TIMEOUT,
                               cwd=str(self.root), encoding="utf-8", errors="replace")
         return {"path": str(path), "exit": proc.returncode,
                 "stdout": proc.stdout[-MAX_OUTPUT:], "stderr": proc.stderr[-MAX_OUTPUT:]}

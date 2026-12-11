@@ -30,8 +30,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SHELL = f"http://127.0.0.1:{os.environ.get('POPIT_PORT') or '5207'}"
 RECEIPT = ROOT / "artifacts" / "receipts" / "render-probe.json"
 # The cards the desk shows, in the order it shows them, and the desk itself to return to.
-CARDS = ("dialin", "settings", "store", "refusal", "prose", "archive", "evidence",
-         "misalignment", "bridge-toast", "springboard")
+CARDS = ("dialin", "settings", "store", "springboard")
 SCHEMA = "popit.render-probe/1"
 
 

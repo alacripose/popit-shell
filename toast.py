@@ -1603,21 +1603,13 @@ def prose_run() -> dict:
 WINDOW_AUDIT_ROUTES = {
     "dialin": "/toast.html?uiaudit=1&app=dialin",
     "settings": "/toast.html?window=settings&uiaudit=1&app=settings",
-    # The prose app is the settings window's page in its prose mode, so its audit opens the
-    # window the owner opens, not a page beside it.
+    # The store is the settings window's page in its own mode, so its audit opens the window
+    # the owner opens, not a page beside it.
     "store": "/toast.html?window=store&uiaudit=1&app=store",
-    "refusal": "/toast.html?window=refusal&uiaudit=1&app=refusal",
-    "prose": "/toast.html?window=prose&uiaudit=1&app=prose",
-    # The two rebuilt apps are the settings window's page in their own modes, so each audit
-    # opens the window the owner opens.
-    "archive": "/toast.html?window=archive&uiaudit=1&app=archive",
-    "evidence": "/toast.html?window=evidence&uiaudit=1&app=evidence",
-    "misalignment": "/toast.html?window=misalignment&uiaudit=1&app=misalignment",
     # The SpringBoard is measured as its own signed app, top level in the shell's window: never
     # by reading it through the frame it is delivered in.
     "springboard": "/phone.html?embedded=1&uiaudit=1&app=springboard",
     "desk": "/toast.html",
-    "bridge-toast": "/toast.html?window=bridge-toast&uiaudit=1&app=bridge-toast",
     "bridge": "/bridge.html?uiaudit=1&app=bridge",
     # No springboard route: the home is only ever the frame inside this window, so it is
     # measured there rather than loaded as a page of its own.
@@ -1678,6 +1670,151 @@ def window_eval(name: str, argument: object = None) -> str:
 
 APP_PAGE_CACHE: dict[str, tuple[tuple, bytes]] = {}
 
+# The app store is the Debian machine's: the catalogue it lists is that machine's signed package
+# store, read over the same carrier the desk's other Debian views use. What this desk has taken
+# from it is its own subscription record, kept here, because an install is a fact about this desk.
+DEBIAN_STORE_ROOT = "/srv/popit-shell"
+STORE_SUBSCRIPTIONS = ROOT / "runlogs" / "toast" / "store-subscriptions.json"
+STORE_ACTIONS = ROOT / "runlogs" / "toast" / "store-actions.jsonl"
+
+
+def store_subscriptions() -> list[str]:
+    """The apps this desk has taken from the store, by name, as the Debian machine holds them.
+
+    This read a local file, so a subscription made on the machine never showed in the list. The
+    list is the machine's: the third document `store_source` carries.
+    """
+    try:
+        _, _, subscriptions = store_source()
+    except (debian_view.Refused, OSError, subprocess.TimeoutExpired):
+        return []
+    try:
+        held = json.loads(subscriptions or "{}")
+    except json.JSONDecodeError:
+        return []
+    return [str(name) for name in held.get("apps") or []]
+
+
+def store_source() -> tuple[str, str, str]:
+    """(store document, package registry, subscription document) as the Debian machine has them."""
+    root = DEBIAN_STORE_ROOT
+    if debian_view.POSIX:  # the desk itself is on that machine
+        def read(path: str) -> str:
+            try:
+                return pathlib.Path(path).read_text(encoding="utf-8")
+            except OSError:
+                return ""
+        return (read(f"{root}/docs/app-store.json"), read(f"{root}/apps.json"),
+                read(f"{root}/store-subscriptions.json"))
+    remote = (f"cat {root}/docs/app-store.json 2>/dev/null; echo ''; "
+              f"cat {root}/apps.json 2>/dev/null; echo ''; "
+              f"cat {root}/store-subscriptions.json 2>/dev/null")
+    result = debian_view._ssh(remote, timeout=20)
+    if result.returncode != 0:
+        detail = (result.stderr or "").strip() or f"ssh exited {result.returncode}"
+        raise debian_view.Refused("store-debian-unreachable", detail[:200])
+    parts = (result.stdout or "").split("")
+    parts += [""] * (3 - len(parts))
+    return parts[0], parts[1], parts[2]
+
+
+def store_catalogue() -> dict:
+    """The Debian store's apps, what this desk holds, and what differs between them."""
+    try:
+        store_text, registry_text, subscriptions_text = store_source()
+    except (debian_view.Refused, OSError, subprocess.TimeoutExpired) as error:
+        code = getattr(error, "code", "store-debian-unreachable")
+        return {"ok": False, "refused": code, "detail": str(getattr(error, "detail", error)),
+                "source": "debian", "host": hosts.debian_host()}
+    try:
+        store = json.loads(store_text or "{}")
+    except json.JSONDecodeError as error:
+        return {"ok": False, "refused": "store-document-unreadable", "detail": str(error),
+                "source": "debian", "host": hosts.debian_host()}
+    try:
+        registry = (json.loads(registry_text or "{}").get("apps") or {})
+    except json.JSONDecodeError:
+        registry = {}
+    try:
+        subscribed = [str(name) for name in (json.loads(subscriptions_text or "{}")
+                                             .get("apps") or [])]
+    except json.JSONDecodeError:
+        subscribed = []
+    rows = []
+    for app in store.get("apps") or []:
+        name = str(app.get("name") or "")
+        if not name:
+            continue
+        installed = registry.get(name) or {}
+        revision = int(app.get("revision") or 0)
+        held = int(installed.get("revision") or 0) if isinstance(installed, dict) else 0
+        rows.append({"name": name, "kind": str(app.get("kind") or ""),
+                     "identity": str(app.get("identity") or ""),
+                     "summary": str(app.get("summary") or ""),
+                     "ui_audit": str(app.get("ui_audit") or "pending"),
+                     "driver": str(app.get("driver") or ""),
+                     "revision": revision, "installed_revision": held,
+                     "verified": bool(app.get("verified")),
+                     "subscribed": name in subscribed,
+                     "update": bool(held) and revision > held})
+    return {"ok": True, "source": "debian", "host": hosts.debian_host(),
+            "store": f"{DEBIAN_STORE_ROOT}/docs/app-store.json",
+            "publisher": str(store.get("publisher") or ""),
+            "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "apps": rows, "subscribed": subscribed, "refused": None}
+
+
+# The store's own acts go through the kit's typed store verb, never through this process writing
+# bytes into the machine or into a local file that stands in for it. The verb reads both documents,
+# changes one field, writes it back over the carrier and reads it again, so the answer below carries
+# the digest before and after rather than a sentence.
+DEVKIT = pathlib.Path("F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe")
+STORE_TICKET = "T-POPIT-STORE-0001"
+
+
+def store_act(app: str, act: str) -> dict:
+    """Take an app from the Debian store, or give it back, through the kit's typed store act."""
+    if act not in {"install", "subscribe", "remove"}:
+        return {"ok": False, "refused": "store-act-unknown", "detail": act}
+    catalogue = store_catalogue()
+    if not catalogue.get("ok"):
+        return catalogue
+    row = next((item for item in catalogue["apps"] if item["name"] == app), None)
+    if row is None:
+        return {"ok": False, "refused": "store-app-unknown", "detail": app}
+    if not row["verified"]:
+        return {"ok": False, "refused": "store-app-unverified", "detail": app}
+    if not DEVKIT.exists():
+        return {"ok": False, "refused": "store-kit-absent", "detail": str(DEVKIT)}
+    command = [str(DEVKIT), "debian-store", "--act", act, "--app", app,
+               "--revision", str(int(row["revision"])), "--ticket", STORE_TICKET]
+    try:
+        completed = subprocess.run(command, capture_output=True, text=True, timeout=90)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {"ok": False, "refused": "store-kit-failed", "detail": str(error)}
+    try:
+        answer = json.loads(completed.stdout or "{}")
+    except json.JSONDecodeError:
+        answer = {"held": False, "refusal": "store-kit-unreadable",
+                  "detail": (completed.stderr or completed.stdout or "")[:200]}
+    if not answer.get("held"):
+        return {"ok": False, "refused": str(answer.get("refusal") or "store-act-refused"),
+                "detail": str(answer.get("detail") or ""), "app": app, "act": act}
+    try:
+        with STORE_ACTIONS.open("a", encoding="utf-8") as log:
+            log.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                  "act": act, "app": app, "identity": row["identity"],
+                                  "source": "debian", "host": hosts.debian_host(),
+                                  "before": answer.get("before"),
+                                  "after": answer.get("after")}) + "\n")
+    except OSError as error:
+        return {"ok": False, "refused": "store-log-failed", "detail": str(error)}
+    return {"ok": True, "app": app, "act": act, "host": hosts.debian_host(),
+            "revision": answer.get("revision"), "before": answer.get("before"),
+            "after": answer.get("after"),
+            "subscribed": sorted(set(row.get("subscribed") and catalogue["subscribed"] or []))}
+
+
 
 def app_page(name: str, entry: str, apps) -> bytes:
     """The delivered page for one window: the settings base with the app's body slot.
@@ -1698,6 +1835,12 @@ def app_page(name: str, entry: str, apps) -> bytes:
         return held[1]
     body = app_base.render(base.read_text(encoding="utf-8"),
                            page.read_text(encoding="utf-8"), identity).encode("utf-8")
+    if name == "store":
+        # The store's own view script is a file of the store package, so the page that carries it
+        # is the store's own window. A body mounted as innerHTML cannot run a script, and a script
+        # loaded by the desk would put the store's view in the desk.
+        body = body.replace(b"</body>",
+                            b'<script type="module" src="/app-store.js"></script>\n</body>', 1)
     APP_PAGE_CACHE[name] = (key, body)
     return body
 
@@ -1997,6 +2140,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.json(bridge_state())
         if path == "/api/toast/misalignment":
             return self.json(misalignment.surface())
+        if path == "/api/toast/store/catalogue":
+            return self.json(store_catalogue())
         if path == "/api/toast/apps":
             return self.json(toast.apps.state())
         if path.startswith("/landing/"):
@@ -2113,6 +2258,14 @@ class Handler(BaseHTTPRequestHandler):
             return self.json({"ok": False, "refused": "archive-token"}, 403)
         if not self.remote_allowed(path):
             return self.remote_refusal(path)
+        if path == "/api/toast/store/act":
+            # The store's own actions arrive as a POST; this branch used to sit in the GET handler, so
+            # every install and subscribe from the page answered `not-found`.
+            body = self.read_json()
+            app = str(body.get("app") or "")
+            act = str(body.get("act") or "")
+            reply = store_act(app, act)
+            return self.json(reply, 200 if reply.get("ok") else 409)
         if path == "/api/toast/signin":
             # The one route a remote browser reaches without a session: it spends a signed
             # desk package or a one-time desk code, and answers with the session cookie.

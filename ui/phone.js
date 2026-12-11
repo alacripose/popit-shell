@@ -89,26 +89,14 @@ loadContour("/contour.json")
   const APP_SURFACE = {
     dialin: { label: "DialIn", glyph: "◉" },
     settings: { label: "Settings", glyph: "⚙" },
-    refusal: { label: "Refusal", glyph: "!" },
     store: { label: "App store", glyph: "▦" },
-    prose: { label: "Prose", glyph: "¶" },
-    archive: { label: "Archive", glyph: "▤" },
-    evidence: { label: "Evidence", glyph: "◈" },
-    misalignment: { label: "Misalignment", glyph: "≋" },
-    "bridge-toast": { label: "Bridge login", glyph: "⇥" },
   };
   // The settings tile opens the settings app package's window — the panel the desk draws —
   // never the package document page that names its revision.
   // The settings tile opens the settings package window itself — the desk's own page in its
   // settings-window mode — never the package document page, and never a copy of the panel.
   const APP_ROUTE = { dialin: "/toast.html", settings: "/toast.html?window=settings",
-                      store: "/toast.html?window=store",
-                      refusal: "/toast.html?window=refusal",
-                      prose: "/toast.html?window=prose",
-                      archive: "/toast.html?window=archive",
-                      evidence: "/toast.html?window=evidence",
-                      misalignment: "/toast.html?window=misalignment",
-                      "bridge-toast": "/toast.html?window=bridge-toast" };
+                      store: "/toast.html?window=store" };
 
   // Every app is delivered the way the settings window is delivered: its own signed page in
   // the window that delivered the SpringBoard, not a second OS window rendering a copy.

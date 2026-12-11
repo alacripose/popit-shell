@@ -1,0 +1,18 @@
+{
+  "schema": "popit.store-render-measure/1",
+  "at": "2026-12-11T19:59:29Z",
+  "rows": [
+    {
+      "app": "store",
+      "ok": false,
+      "refused": "window-absent",
+      "detail": null
+    },
+    {
+      "app": "settings",
+      "ok": false,
+      "refused": "window-absent",
+      "detail": null
+    }
+  ]
+}

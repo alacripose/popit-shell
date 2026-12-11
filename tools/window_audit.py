@@ -33,12 +33,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SHELL = "http://127.0.0.1:5207"
 # Every mutable app, audited in its own window: the prose app included, since a window signed
 # without a measured surface is a claim rather than a delivery.
-APPS = ("dialin", "settings", "springboard", "prose", "archive", "evidence")
+APPS = ("dialin", "settings", "store", "springboard")
 # Every surface the shell can navigate its window to for a measurement, in the order the desk
 # lists them. A card with no route here is not measurable, and that is a finding it carries:
 # the bridge login has no audit route, so it can never show a measurement of itself.
-MEASURABLE = ("dialin", "settings", "store", "refusal", "prose", "archive", "evidence",
-              "misalignment", "springboard")
+MEASURABLE = ("dialin", "settings", "store", "springboard")
 # A window page is hosted by the shell, never signed as a package: the store lists it refused,
 # the same rejection the retired IDE app got.
 FOREIGN = {"bridge": "app-kind-foreign"}

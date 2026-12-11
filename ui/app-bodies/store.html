@@ -1,19 +1,57 @@
   <section id="store-panel" data-app-body="store" class="session" data-contour="card" role="region"
-           aria-label="App store" hidden>
+           aria-label="App store">
     <div class="settings-head">
       <span>App store</span>
-      <span id="store-state" class="settings-register">reading</span>
+      <span id="store-state" class="settings-register">reading the Debian store</span>
       <button id="store-refresh" type="button" data-contour="card"
-              title="Read the signed package registry again">Refresh</button>
+              title="Read the Debian store again">Refresh</button>
       <button id="store-close" type="button" data-contour="card" aria-label="Close the app store">×</button>
     </div>
-    <p class="settings-note">Signed packages only. A package that cannot prove its launch is refused here.</p>
-    <div class="session-head" aria-hidden="true">
-      <span>package</span><span>kind</span><span>identity</span><span>audit</span>
-      <span>driver</span><span>open</span>
+    <p class="settings-note" id="store-source">source —</p>
+    <nav class="tabs" data-contour aria-label="App store views">
+      <button class="tab" type="button" data-store-view="featured" aria-selected="true">Featured</button>
+      <button class="tab" type="button" data-store-view="updates" aria-selected="false">Updates</button>
+      <button class="tab" type="button" data-store-view="search" aria-selected="false">Search</button>
+    </nav>
+    <div class="body" data-region="body">
+      <div id="store-featured" data-store-pane="featured">
+        <div class="session-head" aria-hidden="true">
+          <span>app</span><span>kind</span><span>identity</span><span>state</span><span>act</span>
+        </div>
+        <div id="store-table" class="session-table" role="list" aria-label="Apps in the Debian store">
+          <div class="session-row" id="store-reading"><span>reading the Debian store…</span></div>
+        </div>
+      </div>
+      <div id="store-page" data-store-pane="detail" hidden>
+        <div class="settings-head">
+          <button id="store-back" type="button" data-contour="card">Back</button>
+          <span id="store-page-name">app</span>
+          <span id="store-page-price" class="settings-register">free</span>
+        </div>
+        <p class="settings-note" id="store-page-identity">identity —</p>
+        <p class="settings-note" id="store-page-summary">—</p>
+        <p class="settings-note" id="store-page-state">—</p>
+        <p class="settings-note" id="store-page-revision">revision —</p>
+        <div class="settings-head">
+          <button id="store-page-install" type="button" data-contour="card">Install</button>
+          <button id="store-page-subscribe" type="button" data-contour="card">Subscribe</button>
+          <button id="store-page-remove" type="button" data-contour="card">Remove</button>
+          <span id="store-page-audit" class="settings-register">audit —</span>
+        </div>
+      </div>
+      <div id="store-updates" data-store-pane="updates" hidden>
+        <p class="settings-note" id="store-updates-note">—</p>
+        <p class="settings-note" id="store-updates-latest">latest revision —</p>
+        <div id="store-updates-list" class="session-table" role="list" aria-label="Updates"></div>
+      </div>
+      <div id="store-search" data-store-pane="search" hidden>
+        <div class="settings-head">
+          <input id="store-query" type="search" data-contour="card" aria-label="Search the store"
+                 placeholder="Search apps" autocomplete="off">
+          <span id="store-search-count" class="settings-register">0</span>
+        </div>
+        <div id="store-search-list" class="session-table" role="list" aria-label="Search results"></div>
+      </div>
     </div>
-    <div id="store-table" class="session-table" role="table" aria-label="Signed app packages">
-      <div class="session-row" id="store-reading"><span>reading the signed registry…</span></div>
-    </div>
-    <p class="settings-note" id="store-note">registry —</p>
+    <p class="settings-note" id="store-note">debian store —</p>
   </section>

@@ -1,0 +1,151 @@
+{
+  "schema": "popit.kit-carry/1",
+  "ticket": "c0ffee20261211",
+  "carried": [
+    {
+      "path": "app_package.py",
+      "bytes": 49783,
+      "digest": "blake3:9a224f949eac6b48a82f9038bd18c13096c50265743cca5216a8de325864ef2b",
+      "state": "carried"
+    },
+    {
+      "path": "toast.py",
+      "bytes": 200178,
+      "digest": "blake3:2173a4d20f370797269fa296c74594962a3647738b303b938ffb749667fd7483",
+      "state": "carried"
+    },
+    {
+      "path": "ui/phone.js",
+      "bytes": 23990,
+      "digest": "blake3:6bdef2e1f2b286a68055ca1f1bb9d86588f10dc2ec72404bd7cb85f980691e00",
+      "state": "carried"
+    },
+    {
+      "path": "ui/app-bodies/store.html",
+      "bytes": 2911,
+      "digest": "blake3:edcd9073e28a77c51ed350b722187574eb1f0c69023c27ef1d9cfa52283e4b9e",
+      "state": "carried"
+    },
+    {
+      "path": "ui/app-store.js",
+      "bytes": 7008,
+      "digest": "blake3:76942adb017818d8af6e8872a17e62fcf1d161e412d5c078eb923735d1c4b82a",
+      "state": "carried"
+    },
+    {
+      "path": "tools/window_audit.py",
+      "bytes": 16784,
+      "digest": "blake3:14338a55cc208728244a30e813dc88d27d5e0296ca9910724d2a67717e47a94c",
+      "state": "carried"
+    },
+    {
+      "path": "tools/render_probe.py",
+      "bytes": 5274,
+      "digest": "blake3:f03eebd1676846ead4fb2639c7de1594515d8c26f2d091b647514ce73e2bde09",
+      "state": "carried"
+    },
+    {
+      "path": "tools/app_store.py",
+      "bytes": 10438,
+      "digest": "blake3:be55b0d59ff13fcc4f375226b323db047b9072b1c1f6e87a58d95412cfa685d6",
+      "state": "carried"
+    },
+    {
+      "path": "runlogs/toast/apps/apps.json",
+      "bytes": 2768,
+      "digest": "blake3:c7cc4ab10fc77d8cb3e659c922c06de49c3906f6a9ecb90004ba4a18f57ae72e",
+      "state": "carried"
+    }
+  ],
+  "scripts": {
+    "probes/kit/delete-removed-apps.py": [
+      0,
+      "{\n  \"rows\": [\n    {\n      \"path\": \"ui/app-bodies/archive.html\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"ui/app-bodies/evidence.html\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"ui/app-bodies/misalignment.html\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"ui/app-bodies/prose.html\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"ui/app-bodies/refusal.html\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"ui/bridge-toast.html\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"ui/misalignment.svg\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"tools/bridge_toast_package.py\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"bridge_toast\",\n      \"removed\": \"absent\"\n    },\n    {\n      \"path\": \"runlogs/toast/apps/packages\",\n      \"removed\": \"0 package dirs\"\n    }\n  ]\n}\n"
+    ],
+    "probes/kit/measure-windows.py": [
+      1,
+      "{\n  \"schema\": \"popit.store-render-measure/1\",\n  \"at\": \"2026-12-11T19:57:23Z\",\n  \"rows\": [\n    {\n      \"app\": \"store\",\n      \"ok\": false,\n      \"refused\": \"window-absent\",\n      \"detail\": null\n    },\n    {\n      \"app\": \"settings\",\n      \"ok\": false,\n      \"refused\": \"window-absent\",\n      \"detail\": null\n    }\n  ]\n}\n"
+    ],
+    "probes/kit/app-making-absence.py": [
+      0,
+      "nts/popit-shell\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i app maker docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/civilian-restore\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i make an app docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/popit-shell\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i make an app docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/civilian-restore\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i app build agent docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/popit-shell\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i app build agent docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/civilian-restore\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i app factory docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/popit-shell\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"grep -rIl -i app factory docs logs tickets probes runlogs tools artifacts ledger\",\n      \"cwd\": \"F:/Documents/civilian-restore\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    },\n    {\n      \"cmd\": \"git -C F:\\\\Documents\\\\popit-shell log --all --oneline -- docs tickets\",\n      \"cwd\": \"F:/Documents/popit-shell\",\n      \"exit\": 3221225794,\n      \"lines\": 0,\n      \"stdout\": [],\n      \"stderr\": \"\"\n    }\n  ]\n}\n"
+    ]
+  },
+  "debian": {
+    "store document": {
+      "schema": "popit.cua-devkit-debian/1",
+      "command": "cat /srv/popit-shell/docs/app-store.json",
+      "cwd": "/srv/popit-shell",
+      "ticket": "c0ffee20261211",
+      "state": "failed",
+      "exit": 127,
+      "stdout": "",
+      "stderr": "path-refused: ",
+      "hostname": "cua-driver",
+      "virt": "none",
+      "driver_task": "task-1424",
+      "tls": true,
+      "call_digest": null
+    },
+    "package registry": {
+      "schema": "popit.cua-devkit-debian/1",
+      "command": "cat /srv/popit-shell/apps.json",
+      "cwd": "/srv/popit-shell",
+      "ticket": "c0ffee20261211",
+      "state": "failed",
+      "exit": 127,
+      "stdout": "",
+      "stderr": "path-refused: ",
+      "hostname": "cua-driver",
+      "virt": "none",
+      "driver_task": "task-1426",
+      "tls": true,
+      "call_digest": null
+    },
+    "subscriptions": {
+      "schema": "popit.cua-devkit-debian/1",
+      "command": "cat /srv/popit-shell/store-subscriptions.json 2>/dev/null || echo absent",
+      "cwd": "/srv/popit-shell",
+      "ticket": "c0ffee20261211",
+      "state": "failed",
+      "exit": 127,
+      "stdout": "",
+      "stderr": "path-refused: ",
+      "hostname": "cua-driver",
+      "virt": "none",
+      "driver_task": "task-1428",
+      "tls": true,
+      "call_digest": null
+    },
+    "store units": {
+      "schema": "popit.cua-devkit-debian/1",
+      "command": "systemctl list-unit-files --no-pager | grep -i store || echo no-store-unit",
+      "cwd": "/srv/popit-shell",
+      "ticket": "c0ffee20261211",
+      "state": "failed",
+      "exit": 127,
+      "stdout": "",
+      "stderr": "path-refused: ",
+      "hostname": "cua-driver",
+      "virt": "none",
+      "driver_task": "task-1430",
+      "tls": true,
+      "call_digest": null
+    },
+    "driver client": {
+      "schema": "popit.cua-devkit-debian/1",
+      "command": "command -v popit-call || echo no-popit-call",
+      "cwd": "/srv/popit-shell",
+      "ticket": "c0ffee20261211",
+      "state": "failed",
+      "exit": 127,
+      "stdout": "",
+      "stderr": "path-refused: ",
+      "hostname": "cua-driver",
+      "virt": "none",
+      "driver_task": "task-1432",
+      "tls": true,
+      "call_digest": null
+    }
+  }
+}

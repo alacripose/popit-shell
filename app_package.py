@@ -104,25 +104,6 @@ APPS = {
                   "contour-theme.css", "controls.css", "contour.js", "ui-audit.js",
                   "chrome.js", "family-audio.js"),
     },
-    # Prose is the family's written surface: every project's copy, where it lives and the rule
-    # it breaks, as a window built from the settings window's own page. Its body is the one
-    # mutation; its frame, motion and palette are the package's.
-    "prose": {
-        "kind": "window",
-        "entry": "toast.html",
-        "window": "popit-settings-package",
-        "launch": "/toast.html?window=prose",
-        "title": "Prose",
-        "summary": "every family project's prose, the rule it breaks and its document",
-        "pages": ["family"],
-        "adds": ["prose inventory", "per-project progress", "external document links"],
-        "regions": REGIONS,
-        "body": "app-bodies/prose.html",
-        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
-                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "family-audio.js",
-                  "app-bodies/prose.html"),
-    },
     "store": {
         "kind": "window",
         "entry": "toast.html",
@@ -130,115 +111,16 @@ APPS = {
         "launch": "/toast.html?window=store",
         "title": "App store",
         "summary": "the signed packages, their identities and the launch each one proves",
-        "pages": ["store"],
-        "adds": ["signed package catalog", "verified launch", "package refusals"],
+        "pages": ["featured", "updates", "search", "app"],
+        "adds": ["Debian catalogue", "featured list", "app page", "subscribe and remove",
+                 "updates", "search"],
         "regions": REGIONS,
         "body": "app-bodies/store.html",
+        "script": "app-store.js",
         "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
                   "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
                   "ui-audit.js", "chrome.js", "family-audio.js",
-                  "app-bodies/store.html"),
-    },
-    "refusal": {
-        "kind": "window",
-        "entry": "toast.html",
-        "window": "popit-settings-package",
-        "launch": "/toast.html?window=refusal",
-        "title": "Refusal surface",
-        "summary": "the app-store refusal surface; it declares that it cannot be published",
-        "pages": ["refusal"],
-        "adds": ["named publication refusal", "app-store refusal declaration"],
-        "regions": REGIONS,
-        "body": "app-bodies/refusal.html",
-        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
-                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "family-audio.js",
-                  "app-bodies/refusal.html"),
-    },
-    # The session archive and the evidence backup are the two legacy apps rebuilt as desk
-    # windows. They are the settings window's own page with their body mutated, they hold the
-    # four regions, and their project block names the ticket, ledger, CI and landing page a
-    # family project owes before either may be signed.
-    "archive": {
-        "kind": "window",
-        "entry": "toast.html",
-        "window": "popit-settings-package",
-        "launch": "/toast.html?window=archive",
-        "title": "Session archive",
-        "summary": "every local drive, its projects, their files and the evidence copy",
-        "pages": ["projects", "files", "evidence"],
-        "adds": ["project index", "per-project files", "evidence state", "cache clean"],
-        "regions": REGIONS,
-        "body": "app-bodies/archive.html",
-        "project": {
-            "ticket": "TICKET-0008-session-archive-and-evidence-are-desk-apps",
-            "ledger": "runlogs/session-archive/ledger.jsonl",
-            "ci": ".github/workflows/ci.yml",
-            "landing": "docs/index.html",
-        },
-        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
-                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "family-audio.js",
-                  "app-bodies/archive.html"),
-    },
-    "evidence": {
-        "kind": "window",
-        "entry": "toast.html",
-        "window": "popit-settings-package",
-        "launch": "/toast.html?window=evidence",
-        "title": "Evidence backup",
-        "summary": "the evidence root, what each project copied, and what was recorded",
-        "pages": ["evidence", "copies", "receipts"],
-        "adds": ["evidence root state", "copy receipts", "recorded assets", "backup act"],
-        "regions": REGIONS,
-        "body": "app-bodies/evidence.html",
-        "project": {
-            "ticket": "TICKET-0008-session-archive-and-evidence-are-desk-apps",
-            "ledger": "runlogs/session-archive/ledger.jsonl",
-            "ci": ".github/workflows/ci.yml",
-            "landing": "docs/index.html",
-        },
-        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
-                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "family-audio.js",
-                  "app-bodies/evidence.html"),
-    },
-    "bridge-toast": {
-        "kind": "window",
-        "entry": "toast.html",
-        "window": "popit-settings-package",
-        "launch": "/toast.html?window=bridge-toast",
-        "title": "Bridge toast",
-        "summary": "the Steam login handoff on the minimized bridge surface",
-        "pages": ["login"],
-        "adds": ["steam login handoff", "wish receipt", "secure bridge link"],
-        "regions": REGIONS,
-        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
-                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "family-audio.js", "bridge-toast.html"),
-    },
-    "misalignment": {
-        "kind": "window",
-        "entry": "toast.html",
-        "window": "popit-settings-package",
-        "launch": "/toast.html?window=misalignment",
-        "title": "Misalignment",
-        "summary": "the dial-in bridge, the project surface, the live diff and the civilian monitor",
-        "icon": "misalignment.svg",
-        "pages": ["bridge", "project", "diff", "civilian"],
-        "adds": ["bridge receipt", "project surface", "live diff blocks", "driver coverage"],
-        "regions": REGIONS,
-        "body": "app-bodies/misalignment.html",
-        "project": {
-            "ticket": "#128",
-            "ledger": "runlogs/driver/journal.jsonl",
-            "ci": ".github/workflows/ci.yml",
-            "landing": "docs/index.html",
-        },
-        "files": ("toast.html", "toast.js", "toast.css", "settings.css", "package.js",
-                  "contour-theme.css", "controls.css", "contour.js", "popit-sw.js",
-                  "ui-audit.js", "chrome.js", "family-audio.js", "misalignment.svg",
-                  "app-bodies/misalignment.html"),
+                  "app-bodies/store.html", "app-store.js"),
     },
     "springboard": {
         "kind": "phone",
@@ -819,15 +701,15 @@ class AppPackages:
             raise Refused("app-deprecated", f"{name}: {retired}")
         # Issue 1, line 13: "The Settings package is the sole Popit UI authority. Apps derive the
         # four-region window, controls, contour, theme, layout, motion and DPI. New app bodies
-        # cannot hand-roll a renderer, private style system, chrome or lifecycle." An app whose
-        # content is a separate body document is painted inside the settings page by
-        # `mountAppBody`, so it is not a window of its own and does not display as Settings does.
-        # It is refused by name here, before any of its files are read, so it is not admitted,
-        # gets no tile, cannot be audited as a window and stays unsigned on the Debian side.
-        if str(spec.get("body") or ""):
+        # cannot hand-roll a renderer, private style system, chrome or lifecycle." A body app is
+        # a window only when its own page carries its body: its launch opens `window=<name>` and
+        # the shell composes that body into the page it serves for that name. A body that has no
+        # window of its own is refused, because it can only be painted inside another app.
+        body = str(spec.get("body") or "")
+        if body and f"window={name}" not in str(spec.get("launch") or ""):
             raise Refused("app-not-a-window",
-                          f"{name}: {spec['body']} is drawn inside the settings page; a window "
-                          "is derived from that page, not a section pasted into it")
+                          f"{name}: {body} has no window of its own; a launch that names it is the "
+                          "page its body is composed into")
         held = self._held(name)
         if not held:
             raise Refused("app-unsigned", str(name))
