@@ -57,6 +57,8 @@ def refuse(paths: list[Path]) -> list[dict]:
 
 
 def check(texts: list[str], sweep: dict | None = None) -> dict:
+    if isinstance(texts, str):
+        texts = [texts]
     problems: list[str] = []
     joined = "\n".join(texts)
     if sweep:
