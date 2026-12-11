@@ -116,8 +116,8 @@ class DebianWindow:
         while time.monotonic() < deadline:
             try:
                 result = _wsl(
-                    f"curl -sS --max-time 2 -o /dev/null -w '%{{http_code}}' "
-                    f"http://127.0.0.1:{port}/archive?token={self.token}"
+                    f"curl -sS -k --max-time 2 -o /dev/null -w '%{{http_code}}' "
+                    f"https://127.0.0.1:{port}/archive?token={self.token}"
                 )
                 if (result.stdout or "").strip().startswith("200"):
                     return True
@@ -140,7 +140,7 @@ class DebianWindow:
             "XDG_RUNTIME_DIR=/run/user/1000 "
             "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus "
             f"setsid firefox --no-remote --profile {profile} --kiosk "
-            f"http://127.0.0.1:{port}/archive?token={self.token} "
+            f"https://127.0.0.1:{port}/archive?token={self.token} "
             ">/tmp/popit-firefox.log 2>&1 < /dev/null & echo $!"
         )
         _wsl(command, timeout=15)

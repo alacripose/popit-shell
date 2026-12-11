@@ -3049,25 +3049,24 @@ class PopitHTTPServer(ThreadingHTTPServer):
 
 def serve(toast: Toast, port: int = PORT, *, bind: str = "127.0.0.1",
           archive: bool = False, tls: bool = False,
-          remote: bool = False, read_only: bool = False) -> ThreadingHTTPServer:
+          remote: bool = False) -> ThreadingHTTPServer:
+    # The certificate is loaded before the socket exists. A listener that cannot prove its origin
+    # must not open one, not even for the moment before its serving thread starts.
+    context = None
+    if tls:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(str(PHONE_CERT), str(PHONE_KEY))
     server = PopitHTTPServer((bind, port), Handler)
     server.toast = toast
     server.archive = archive
     server.archive_token = toast.window_token
     server.tls = tls
-    # A plain listener is named as read-only at the call: every mutating phone route refuses it
-    # with `secure-origin-required`, so it can tell a phone where the HTTPS origin is and cannot
-    # change anything. The name is a claim the family audit checks against this file and against
-    # the clause that grants it; a plain listener without it is a bare-http-surface.
-    server.read_only = read_only
     # The remote listener is the one a tunnel exposes: it answers only a signed-in browser.
     server.remote = remote
     # The first listener is the loopback app server; the IDE window is told to load from it.
     if not getattr(toast, "port", 0):
         toast.port = server.server_port
-    if tls:
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-        context.load_cert_chain(str(PHONE_CERT), str(PHONE_KEY))
+    if context is not None:
         # The handshake belongs to the connection, not the listener: see Handler.setup.
         server.ssl_context = context
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -3110,15 +3109,26 @@ def main() -> int:
     toast = Toast(probe_seconds=args.probe_seconds)
     server = serve(toast, args.port)
     lan_bind = args.lan_bind or lan_address()
-    archive_server = serve(toast, args.archive_port, bind=lan_bind, archive=True,
-                           read_only=True)
+    # No plain listener is authorised: a LAN surface is TLS or it does not open. The archive view
+    # and the phone view answer to the one certificate `ensure_phone_cert()` writes, so a LAN
+    # request that arrives in the clear is not answered at all.
+    certificate = ensure_phone_cert(lan_bind)
+    archive_server = None
     lan_server = None
+    if certificate:
+        try:
+            archive_server = serve(toast, args.archive_port, bind=lan_bind, archive=True,
+                                   tls=True)
+        except (OSError, ssl.SSLError) as error:
+            print(f"popit archive refused · {lan_bind}:{args.archive_port} · {error}", flush=True)
+    else:
+        print("popit archive refused · a local certificate could not be generated", flush=True)
     https_server = None
     window_https = None
     if not args.no_lan:
         try:
-            lan_server = serve(toast, args.lan_port, bind=lan_bind, read_only=True)
-        except OSError as error:
+            lan_server = serve(toast, args.lan_port, bind=lan_bind, tls=True)
+        except (OSError, ssl.SSLError) as error:
             print(f"popit lan refused · {lan_bind}:{args.lan_port} · {error}", flush=True)
         if not args.no_https:
             if ensure_phone_cert(lan_bind):
@@ -3151,7 +3161,7 @@ def main() -> int:
     toast.start()
     print(f"popit toast http://127.0.0.1:{server.server_port}/", flush=True)
     if lan_server is not None:
-        print(f"popit phone http://{lan_bind}:{args.lan_port}/phone.html", flush=True)
+        print(f"popit phone https://{lan_bind}:{args.lan_port}/phone.html", flush=True)
     if https_server is not None:
         print(f"popit phone https://{lan_bind}:{args.https_port}/phone.html", flush=True)
         print(f"popit certificate https://{lan_bind}:{args.https_port}/popit-cert.cer", flush=True)
@@ -3552,7 +3562,8 @@ def main() -> int:
         except Exception as error:
             print(f"toast-stop refused · {error.__class__.__name__}: {error}", flush=True)
         server.shutdown()
-        archive_server.shutdown()
+        if archive_server is not None:
+            archive_server.shutdown()
         if lan_server is not None:
             lan_server.shutdown()
         if window_https is not None:

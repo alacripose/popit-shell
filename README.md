@@ -28,7 +28,8 @@ The same process also serves the toast to a phone on the same network. The secur
 is `https://<Ethernet IPv4>:5210/phone.html`; its certificate is at
 `https://<Ethernet IPv4>:5210/popit-cert.cer`, and the exact address is printed at launch.
 The old `/popit-cert.pem` URL remains an alias for the same DER certificate.
-Plain `http://<Ethernet IPv4>:5209/phone.html` remains a read-only view. It ships
+The LAN view is HTTPS as well: `https://<Ethernet IPv4>:5209/phone.html`. There is no plain
+listener on any port, so a phone installs the certificate before it opens a LAN view. The view ships
 `/manifest.webmanifest` and `/popit-sw.js`, so a phone can Add to Home Screen. The
 The Springboard's tiles are the live lanes and its own voice surface; the separate
 `/civilians.html` life desk is retired. If the LAN listener cannot bind, start with

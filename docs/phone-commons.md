@@ -6,8 +6,8 @@ The process prints these at startup:
 
 - **Phone Springboard, secure (chat + microphone):**
   **https://<popit-lan-ip>:5210/phone.html**
-- **Same Springboard on plain HTTP (read-only):**
-  **http://<popit-lan-ip>:5209/phone.html**
+- **Same Springboard on the LAN view:**
+  **https://<popit-lan-ip>:5209/phone.html**
 - **Certificate download for the phone:**
   **https://<popit-lan-ip>:5210/popit-cert.cer**
   (The old `/popit-cert.pem` URL is kept as an alias and serves the same DER

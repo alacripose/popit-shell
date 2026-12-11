@@ -31,8 +31,9 @@ program logging its own failure and is not what this policy asks for.
 - Dialin is where the bridge is used: `dialin` hosts the `bridge` surface the same way it hosts the
   IDE, and the shell's own bridge pages (`bridge.py`, `mind_bridge.py`, `axis_bridge.py`) speak to the
   same box.
-- **Modern Popit apps are HTTPS.** `toast.py` serves the desk's loopback view on `5207`, the LAN view on
-  `5209`, and the HTTPS view on `5210` with the certificate `ensure_phone_cert()` generates. The app's
+- **Modern Popit apps are HTTPS.** `toast.py` serves the desk's loopback view on `5207`, and the two
+  LAN views on `5209` and `5210` with the certificate `ensure_phone_cert()` generates. No LAN
+  listener answers in the clear: a listener that cannot load the certificate is not opened. The app's
   origin is the HTTPS one: the microphone, the service worker, the phone install and a signed window only
   exist there. A reading of an app over the plain loopback port is a desk convenience, not the app.
 - **The CUA drivers own the act.** A family-wide search, a look check of a rendered surface, or a drive
