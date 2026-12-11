@@ -39,6 +39,9 @@ except ImportError:
     winsound = None
 from collections import deque
 
+import blake3
+import envelope
+
 ROOT = pathlib.Path(__file__).resolve().parent
 PROFILES = ROOT / "voice_profiles.json"
 ARTIFACTS = ROOT / "runlogs" / "voice"
@@ -47,6 +50,40 @@ MIC_SCRIPT = ROOT / "tools" / "mic_whisper.py"
 PYTHON = pathlib.Path(sys.executable).with_name("python.exe")
 SCHEMA = "popit.voice/1"
 SENTENCE = re.compile(r"(?<=[.!?])\s+")
+# Two distinct Ed25519 signers over one record. The publisher key is the trust path popit already
+# keeps (R2), and the desk key is the second signer, so a receipt carries a real pair rather than
+# one key used twice.
+SIGNERS = (("popit-publisher", ROOT / "settings.key"),
+           ("popit-desk", ROOT / "runlogs" / "toast" / "desk.key"))
+
+
+def receipt_identity(receipt: dict) -> str:
+    """The receipt's BLAKE3 content identity, over the record the signatures cover."""
+    payload = json.dumps({key: value for key, value in receipt.items()
+                          if key not in ("content_identity", "dual_signatures")},
+                         sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return "blake3:" + blake3.blake3(payload.encode("utf-8")).hexdigest()
+
+
+def signed_receipt(receipt: dict, signers: tuple = SIGNERS) -> dict:
+    """The receipt with one BLAKE3 identity and two distinct Ed25519 signatures over it.
+
+    Each signature is verified here with the public key derived from its private key, so `verified`
+    is a measurement taken at write time, not a claim. A key that cannot sign raises: a receipt the
+    desk cannot sign is a fault the caller must see, not a row that pretends.
+    """
+    body = {key: value for key, value in receipt.items()
+            if key not in ("content_identity", "dual_signatures")}
+    identity = receipt_identity(body)
+    signatures = []
+    for signer, key_path in signers:
+        public_key = envelope.public_from_private(key_path)
+        signature = envelope.sign_payload(body, key_path)
+        signatures.append({"signer": signer, "algorithm": envelope.SIGNATURE_ALGORITHM,
+                           "public_key": public_key, "signature": signature,
+                           "content_identity": identity,
+                           "verified": envelope.verify_payload(body, signature, public_key)})
+    return {**body, "content_identity": identity, "dual_signatures": signatures}
 
 
 def iso() -> str:
@@ -440,10 +477,22 @@ class VoiceService:
                 self._record(receipt)
 
     def _record(self, receipt: dict) -> None:
+        """Append the receipt, signed. A receipt that cannot be signed is written as a refusal.
+
+        The row still lands so the line is not lost, and it carries `signing` naming the failure, so
+        the family audit sees a new unsigned row and refuses until that is fixed. Dropping the row
+        would hide a voice line that happened.
+        """
         RECEIPTS.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            row = signed_receipt(receipt)
+        except Exception as error:  # noqa: BLE001 - the refusal is the record
+            row = {**receipt, "signing": {"state": "refused",
+                                           "refusal": f"receipt-signing-failed:{type(error).__name__}",
+                                           "detail": str(error)[:200]}}
         with self.lock:
             with RECEIPTS.open("a", encoding="utf-8") as log:
-                log.write(json.dumps(receipt) + "\n")
+                log.write(json.dumps(row) + "\n")
 
     def listening(self) -> bool:
         with self.lock:

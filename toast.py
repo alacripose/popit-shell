@@ -3049,12 +3049,17 @@ class PopitHTTPServer(ThreadingHTTPServer):
 
 def serve(toast: Toast, port: int = PORT, *, bind: str = "127.0.0.1",
           archive: bool = False, tls: bool = False,
-          remote: bool = False) -> ThreadingHTTPServer:
+          remote: bool = False, read_only: bool = False) -> ThreadingHTTPServer:
     server = PopitHTTPServer((bind, port), Handler)
     server.toast = toast
     server.archive = archive
     server.archive_token = toast.window_token
     server.tls = tls
+    # A plain listener is named as read-only at the call: every mutating phone route refuses it
+    # with `secure-origin-required`, so it can tell a phone where the HTTPS origin is and cannot
+    # change anything. The name is a claim the family audit checks against this file and against
+    # the clause that grants it; a plain listener without it is a bare-http-surface.
+    server.read_only = read_only
     # The remote listener is the one a tunnel exposes: it answers only a signed-in browser.
     server.remote = remote
     # The first listener is the loopback app server; the IDE window is told to load from it.
@@ -3105,13 +3110,14 @@ def main() -> int:
     toast = Toast(probe_seconds=args.probe_seconds)
     server = serve(toast, args.port)
     lan_bind = args.lan_bind or lan_address()
-    archive_server = serve(toast, args.archive_port, bind=lan_bind, archive=True)
+    archive_server = serve(toast, args.archive_port, bind=lan_bind, archive=True,
+                           read_only=True)
     lan_server = None
     https_server = None
     window_https = None
     if not args.no_lan:
         try:
-            lan_server = serve(toast, args.lan_port, bind=lan_bind)
+            lan_server = serve(toast, args.lan_port, bind=lan_bind, read_only=True)
         except OSError as error:
             print(f"popit lan refused · {lan_bind}:{args.lan_port} · {error}", flush=True)
         if not args.no_https:

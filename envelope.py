@@ -184,6 +184,9 @@ def _public_from_private(private_path: pathlib.Path) -> str:
         return out.read_text(encoding="utf-8")
 
 
+public_from_private = _public_from_private
+
+
 def sign(payload: dict, private_path: pathlib.Path) -> dict:
     body = copy.deepcopy(payload)
     body["schema"] = str(body.get("schema") or SCHEMA)
