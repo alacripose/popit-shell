@@ -1,15 +1,15 @@
 {
   "schema": "popit.window-audit/1",
-  "generated_at": "2026-11-30T00:03:46+00:00",
+  "generated_at": "2026-12-11T19:17:49+00:00",
   "shell": "http://127.0.0.1:5207",
   "rows": [
     {
       "app": "dialin",
       "state": "refused",
-      "detail": "pending \u00b7 app-dialin@177 \u00b7 619x468 \u00b7 no refusal",
+      "detail": "pending \u00b7 app-dialin@219 \u00b7 472x788 \u00b7 no refusal",
       "audit": "pending",
-      "revision": 177,
-      "at": "2026-11-27T18:38:39Z",
+      "revision": 219,
+      "at": "2026-12-01T16:31:27Z",
       "findings": 0,
       "refusal": "",
       "act": "open /dialin in the delivered window with ?uiaudit=1&app=dialin"
@@ -17,10 +17,10 @@
     {
       "app": "settings",
       "state": "refused",
-      "detail": "pending \u00b7 app-settings@165 \u00b7 400x823 \u00b7 no refusal",
+      "detail": "pending \u00b7 app-settings@208 \u00b7 472x788 \u00b7 no refusal",
       "audit": "pending",
-      "revision": 165,
-      "at": "2026-11-27T19:00:07Z",
+      "revision": 208,
+      "at": "2026-12-01T16:30:36Z",
       "findings": 0,
       "refusal": "",
       "act": "open /settings in the delivered window with ?uiaudit=1&app=settings"
@@ -28,10 +28,10 @@
     {
       "app": "springboard",
       "state": "refused",
-      "detail": "pending \u00b7 app-springboard@107 \u00b7 590x917 \u00b7 no refusal",
+      "detail": "pending \u00b7 app-springboard@138 \u00b7 472x788 \u00b7 no refusal",
       "audit": "pending",
-      "revision": 107,
-      "at": "2026-11-26T06:51:18Z",
+      "revision": 138,
+      "at": "2026-12-01T16:30:38Z",
       "findings": 0,
       "refusal": "",
       "act": "open /springboard in the delivered window with ?uiaudit=1&app=springboard"
@@ -39,10 +39,10 @@
     {
       "app": "prose",
       "state": "refused",
-      "detail": "pending \u00b7 app-prose@87 \u00b7 400x823 \u00b7 no refusal",
+      "detail": "pending \u00b7 app-prose@130 \u00b7 472x788 \u00b7 no refusal",
       "audit": "pending",
-      "revision": 87,
-      "at": "2026-11-27T18:58:24Z",
+      "revision": 130,
+      "at": "2026-12-01T16:30:45Z",
       "findings": 0,
       "refusal": "",
       "act": "open /prose in the delivered window with ?uiaudit=1&app=prose"
@@ -50,10 +50,10 @@
     {
       "app": "archive",
       "state": "refused",
-      "detail": "pending \u00b7 app-archive@20 \u00b7 619x468 \u00b7 no refusal",
+      "detail": "pending \u00b7 app-archive@61 \u00b7 472x788 \u00b7 no refusal",
       "audit": "pending",
-      "revision": 20,
-      "at": "2026-11-27T18:43:40Z",
+      "revision": 61,
+      "at": "2026-12-01T16:31:05Z",
       "findings": 0,
       "refusal": "",
       "act": "open /archive in the delivered window with ?uiaudit=1&app=archive"
@@ -61,10 +61,10 @@
     {
       "app": "evidence",
       "state": "refused",
-      "detail": "pending \u00b7 app-evidence@19 \u00b7 1115x842 \u00b7 no refusal",
+      "detail": "pending \u00b7 app-evidence@60 \u00b7 472x788 \u00b7 no refusal",
       "audit": "pending",
-      "revision": 19,
-      "at": "2026-11-27T18:56:39Z",
+      "revision": 60,
+      "at": "2026-12-01T16:31:12Z",
       "findings": 0,
       "refusal": "",
       "act": "open /evidence in the delivered window with ?uiaudit=1&app=evidence"

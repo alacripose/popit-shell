@@ -21,6 +21,10 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TARGET = ROOT / "docs" / "app-store.json"
+# The render record the probe writes by pressing each card in the desk's own window. A shelf
+# needs it: a signature cannot say whether a card opens a window, and the render does.
+RENDER = ROOT / "artifacts" / "receipts" / "render-probe.json"
+sys.path.insert(0, str(ROOT))
 KINDS = ("window", "phone")
 PUBLICATION_REFUSED = {"refusal": "app-store-refusal-surface"}
 NAMES = ()
@@ -29,6 +33,26 @@ NAMES = ()
 def publication_refusal(name: str) -> str:
     """A surface that is allowed to draw but is never allowed onto the store shelf."""
     return PUBLICATION_REFUSED.get(name, "")
+
+
+def render_rows() -> dict:
+    """What each card drew, keyed by app; empty when the probe has not run."""
+    try:
+        receipt = json.loads(RENDER.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return {str(row.get("app")): row for row in receipt.get("rows") or []
+            if isinstance(row, dict) and row.get("app")}
+
+
+def bodies() -> dict:
+    """The apps whose content is a body document pasted into the settings page."""
+    try:
+        import app_package
+    except Exception:  # noqa: BLE001 - a spec that cannot be read is no exemption
+        return {}
+    return {name: str(spec.get("body") or "") for name, spec in app_package.APPS.items()
+            if spec.get("body")}
 
 
 def fetch(path: str, port: int) -> tuple[int, dict]:
@@ -78,16 +102,53 @@ def main() -> int:
                              "refused": {"code": code,
                                          "detail": "the surface declares it cannot be published"}})
             continue
+        # A card is a window or it is not. The render decides that, not the signature: the owner
+        # pressed each card and asked what it drew, so the two facts below are the ones the shelf
+        # reads. An app whose content is a body document is drawn inside the settings page, which
+        # is another app's window; an app whose press changes no mode opens no window at all.
+        # The press comes first: a card that opens nothing has no window to be a window of, and
+        # that is the fault the owner sees when he presses it. Only a card that does open
+        # something can then be judged on what it opened.
+        render = render_rows().get(name) or {}
+        if render and not render.get("opened"):
+            print(f"app-opens-no-window: {name} pressed and no window opened", file=sys.stderr)
+            refusals.append({"name": name, "kind": kind,
+                             "refused": {"code": "app-opens-no-window",
+                                         "detail": str(render.get("detail") or "the press changed "
+                                                   "no mode, so nothing was drawn")}})
+            continue
+        body = bodies().get(name, "")
+        if body:
+            print(f"app-not-a-window: {name} draws {body} inside the settings document",
+                  file=sys.stderr)
+            refusals.append({"name": name, "kind": kind,
+                             "refused": {"code": "app-not-a-window",
+                                         "detail": f"{body} is a body pasted into another app's "
+                                                   "document by mountAppBody; an app is its own "
+                                                   "window, not a section inside one"}})
+            continue
         if not row.get("verified"):
             refused = (row.get("refused") or {}).get("code") or "unverified"
             print(f"store-unverified: {name} is refused {refused}", file=sys.stderr)
             refusals.append({"name": name, "kind": kind,
                              "refused": {"code": refused, "detail": ""}})
             continue
+        # A shelf row needs a measurement, not only a signature. The signature says the bytes
+        # are the ones the publisher signed; it says nothing about whether the window draws
+        # its four regions or behaves, which is what the owner judges an app by. So an app the
+        # store cannot show a passing measurement for is refused here, by name, and stays off
+        # the shelf until `python tools/window_audit.py report` measures its own window.
         audit_state = str(row.get("ui_audit") or "")
         if audit_state != "passed":
-            print(f"store-not-ready: {name} carries ui_audit {audit_state or 'absent'}",
+            print(f"store-not-measured: {name} carries ui_audit {audit_state or 'absent'}",
                   file=sys.stderr)
+            refusals.append({"name": name, "kind": kind,
+                             "refused": {"code": "store-not-measured",
+                                         "detail": f"ui_audit {audit_state or 'absent'}; the "
+                                                   "surface has no passing measurement, so "
+                                                   "nothing shows it draws or behaves; clear "
+                                                   "it with tools/window_audit.py report"}})
+            continue
         rows.append({
             "name": name,
             "kind": kind,

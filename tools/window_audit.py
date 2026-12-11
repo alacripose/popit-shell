@@ -34,6 +34,11 @@ SHELL = "http://127.0.0.1:5207"
 # Every mutable app, audited in its own window: the prose app included, since a window signed
 # without a measured surface is a claim rather than a delivery.
 APPS = ("dialin", "settings", "springboard", "prose", "archive", "evidence")
+# Every surface the shell can navigate its window to for a measurement, in the order the desk
+# lists them. A card with no route here is not measurable, and that is a finding it carries:
+# the bridge login has no audit route, so it can never show a measurement of itself.
+MEASURABLE = ("dialin", "settings", "store", "refusal", "prose", "archive", "evidence",
+              "misalignment", "springboard")
 # A window page is hosted by the shell, never signed as a package: the store lists it refused,
 # the same rejection the retired IDE app got.
 FOREIGN = {"bridge": "app-kind-foreign"}
@@ -325,6 +330,15 @@ def main(argv: list[str]) -> int:
         PAGE_REPORT.write_text(json.dumps(body, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(body["rows"], indent=2))
         return 0
+    if action == "measure":
+        # One measurement per app, taken by the owner's own window: `--measure` on the shell
+        # lets `/api/toast/window/audit` navigate it, the page audits itself and posts its
+        # report, and this reads the numbers back. No app is measured twice and no app is
+        # measured by absence: an app whose row stays unmeasured is a refusal with its reason.
+        names = argv[2:] or list(MEASURABLE)
+        rows = [measure(name) for name in names]
+        print(json.dumps(rows, indent=2))
+        return 0 if rows and all(row.get("state") == "passed" for row in rows) else 1
     if action == "serve":
         server = serve()
         print(f"popit window audit http://127.0.0.1:{server.server_port}/", flush=True)

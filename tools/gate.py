@@ -1478,18 +1478,27 @@ def main(argv: list[str]) -> int:
     # The shelf is the signable packages minus the two the writer excludes by name:
     # `tools/app_store.py` skips `settings` (the base window every other window is built from,
     # not a shelf package) and refuses `refusal` by its own PUBLICATION_REFUSED table. A
-    # foreign page (`bridge`) is refused too. So the comparison is against that set, not
-    # against every name in the registry.
+    # foreign page (`bridge`) is refused too.
+    #
+    # A name on that shelf is either listed with a passing measurement or refused by name, and
+    # no name may be missing from both: the store may not shelve an app nothing measured, and it
+    # may not drop one quietly either. The earlier form of this check demanded that every name be
+    # listed, so a store that shelved an unmeasured app passed and a store that refused one
+    # failed — it required the defect it was written to catch.
     shelf = set(app_package.APPS) - {"settings", "refusal"}
+    measured = all(str(row.get("ui_audit")) == "passed"
+                   for row in store.get("apps") or [] if isinstance(row, dict))
     check(
         "app-store-lists-only-standard-packages",
         "the landing-page store carries signed window and phone packages only",
         store.get("schema") == "popit.app-store/1"
         and store.get("kinds") == ["window", "phone"]
-        and listed == shelf
-        and "ide" not in listed
+        and listed <= shelf
+        and shelf <= (listed | refused_names)
+        and measured
+        and "ide" not in (listed | refused_names)
         # A window page is rejected from the store by name, the same rejection the IDE got.
-        and refused_names == {"bridge", "refusal"},
+        and {"bridge", "refusal"} <= refused_names,
         "docs/app-store.json",
         f"lists {sorted(listed) or 'nothing'}, refuses {sorted(refused_names) or 'nothing'}",
     )

@@ -11,617 +11,78 @@
     "role": "freebuff chat probe"
   },
   "generated_by": "tools/app_store.py",
-  "apps": [
+  "apps": [],
+  "refused": [
     {
       "name": "dialin",
       "kind": "window",
-      "entry": "toast.html",
-      "pages": 4,
-      "regions": 4,
-      "identity": "app-dialin@219+blake3:30e3dca73b9fef471c8ca5ba8a139bbae77996986bcbf80874d8b72579f6aacd",
-      "revision": 219,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html",
-        "mode": "",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "dialin",
-          "at": "2026-12-01T16:31:27+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093127-233.png",
-          "digest": "blake3:aabd8deec451f9378af20230a8deaed6b4819c641215475f8ab12c192600d5a7",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            966,
-            0,
-            1580,
-            1025
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "b790fe39b5178213",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js"
-      ],
-      "added_to_the_family": [
-        "call desk",
-        "lane selection",
-        "voice document",
-        "probe log",
-        "the bridge surface"
-      ]
+      "refused": {
+        "code": "store-not-measured",
+        "detail": "ui_audit pending; the surface has no passing measurement, so nothing shows it draws or behaves; clear it with tools/window_audit.py report"
+      }
     },
     {
       "name": "prose",
       "kind": "window",
-      "entry": "toast.html",
-      "pages": 1,
-      "regions": 4,
-      "identity": "app-prose@130+blake3:22c9402d3c7afca9640c87affa520fa28780e58414e6d84252a61714174b5fbc",
-      "revision": 130,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=prose",
-        "mode": "prose",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "prose",
-          "at": "2026-12-01T16:30:46+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093046-188.png",
-          "digest": "blake3:347b0acb344f93d436338833a59fe73caf6de93c247c80ea92df04ccfd1eca71",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            970,
-            19,
-            1584,
-            1044
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "ab52a1486e38f14b",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js",
-        "app-bodies/prose.html"
-      ],
-      "added_to_the_family": [
-        "prose inventory",
-        "per-project progress",
-        "external document links"
-      ]
+      "refused": {
+        "code": "app-not-a-window",
+        "detail": "app-bodies/prose.html is a body pasted into another app's document by mountAppBody; an app is its own window, not a section inside one"
+      }
     },
     {
       "name": "store",
       "kind": "window",
-      "entry": "toast.html",
-      "pages": 1,
-      "regions": 4,
-      "identity": "app-store@8+blake3:82c10052698c881792ee998dcfdcda915ede16c5e150ec0a252abb177e41d24d",
-      "revision": 8,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=store",
-        "mode": "store",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "store",
-          "at": "2026-12-01T16:30:52+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093052-717.png",
-          "digest": "blake3:d30f062be68512958cb17e18818f7d4d515f948eb63081fdd44b831bf2f55e89",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            970,
-            19,
-            1584,
-            1044
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "ba01e62355808e5a",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js",
-        "app-bodies/store.html"
-      ],
-      "added_to_the_family": [
-        "generated landing page",
-        "devkit publication",
-        "public store subscription"
-      ]
+      "refused": {
+        "code": "app-opens-no-window",
+        "detail": "mode \"settings\" · name \"DialIn desk\" · panel true · toast 815"
+      }
     },
-    {
-      "name": "archive",
-      "kind": "window",
-      "entry": "toast.html",
-      "pages": 3,
-      "regions": 4,
-      "identity": "app-archive@61+blake3:668d567b025c1709dd7812762a1fd762ec268583e06d5c6a3f1d9b019dffde01",
-      "revision": 61,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=archive",
-        "mode": "archive",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "TICKET-0008-session-archive-and-evidence-are-desk-apps",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "archive",
-          "at": "2026-12-01T16:31:05+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093105-713.png",
-          "digest": "blake3:695f9370026ea97e850f223286d457ee942d6d3ee2789f5a594358b420feea07",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            970,
-            19,
-            1584,
-            1044
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "97b67a40d474d8e2",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js",
-        "app-bodies/archive.html"
-      ],
-      "added_to_the_family": [
-        "project index",
-        "per-project files",
-        "evidence state",
-        "cache clean"
-      ]
-    },
-    {
-      "name": "evidence",
-      "kind": "window",
-      "entry": "toast.html",
-      "pages": 3,
-      "regions": 4,
-      "identity": "app-evidence@60+blake3:238146a497510d392aac0d5b8dad67c9c5ca384f6dcc9048b2363ed07b0da927",
-      "revision": 60,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=evidence",
-        "mode": "evidence",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "TICKET-0008-session-archive-and-evidence-are-desk-apps",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "evidence",
-          "at": "2026-12-01T16:31:12+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093112-488.png",
-          "digest": "blake3:36926adcc9ce3866c6f5720b45b62e9d21af56f6f6f8306ed88a6a9454af850b",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            970,
-            19,
-            1584,
-            1044
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "ab76ff4031ae6aec",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js",
-        "app-bodies/evidence.html"
-      ],
-      "added_to_the_family": [
-        "evidence root state",
-        "copy receipts",
-        "recorded assets",
-        "backup act"
-      ]
-    },
-    {
-      "name": "bridge-toast",
-      "kind": "window",
-      "entry": "toast.html",
-      "pages": 1,
-      "regions": 4,
-      "identity": "app-bridge-toast@44+blake3:1db36439672213a8bcf4ecbd31478d21d0028dc4c0d9c9c815a0c1b133d6043d",
-      "revision": 44,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=bridge-toast",
-        "mode": "bridge-toast",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "bridge-toast",
-          "at": "2026-12-01T16:31:20+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093120-247.png",
-          "digest": "blake3:049cd04b6b0895d0a87ba5965d2cf90242559a702f6e52a4c668e6186b4d4d7f",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            966,
-            0,
-            1580,
-            1025
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "f7dce3b31286d3b4",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js",
-        "bridge-toast.html"
-      ],
-      "added_to_the_family": [
-        "steam login handoff",
-        "wish receipt",
-        "secure bridge link"
-      ]
-    },
-    {
-      "name": "misalignment",
-      "kind": "window",
-      "entry": "toast.html",
-      "pages": 4,
-      "regions": 4,
-      "identity": "app-misalignment@18+blake3:892886b1a07c102491400c062c0bd4808383af186929a360e49b5521fa984956",
-      "revision": 18,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {
-        "file": "misalignment.svg",
-        "digest": "blake3:038453a3b32e32333f937af253f146eb660af140012055dc6ec48927b05a8fcf"
-      },
-      "launch_proof": {
-        "ok": true,
-        "url": "/toast.html?window=misalignment",
-        "mode": "misalignment",
-        "entry": "toast.html",
-        "regions": [
-          "bar",
-          "status",
-          "body",
-          "foot"
-        ],
-        "panel": true,
-        "mode_implemented": true,
-        "refused": "",
-        "detail": ""
-      },
-      "admission": {
-        "ticket": "#128",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "misalignment",
-          "at": "2026-12-01T16:31:35+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093135-353.png",
-          "digest": "blake3:933f84e506fc64f5bd4315aa9f7bdb8fb33171b92214f8660e923b10359ea4f0",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            966,
-            0,
-            1580,
-            1025
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "7d6e20024866d002",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "toast.html",
-        "toast.js",
-        "toast.css",
-        "settings.css",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "popit-sw.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js",
-        "misalignment.svg",
-        "app-bodies/misalignment.html"
-      ],
-      "added_to_the_family": [
-        "bridge receipt",
-        "project surface",
-        "live diff blocks",
-        "driver coverage",
-        "feeling-wheel self-state",
-        "family audio"
-      ]
-    },
-    {
-      "name": "springboard",
-      "kind": "phone",
-      "entry": "phone.html",
-      "pages": 3,
-      "regions": 4,
-      "identity": "app-springboard@138+blake3:948df2fcc4715ffe98f694d1b34a428dd1991168606879dd0d212af2374cdb39",
-      "revision": 138,
-      "ui_audit": "pending",
-      "verified": false,
-      "driver": "cua-chat",
-      "icon_frame": {},
-      "launch_proof": {
-        "ok": true,
-        "url": "",
-        "kind": "phone",
-        "home": true,
-        "mode": "",
-        "entry": "phone.html",
-        "refused": ""
-      },
-      "admission": {
-        "ticket": "",
-        "driver": "cua-chat"
-      },
-      "witness": {
-        "kind": "ui-audit",
-        "state": "pending",
-        "observed": {
-          "app": "springboard",
-          "at": "2026-12-01T16:30:39+00:00",
-          "capture": "runlogs/toast/popit-toast---measurement-20261201-093039-790.png",
-          "digest": "blake3:e45de40fa4a488402f481bf44e72581b20d50fedc5ba5a2e7d329fc84b17b536",
-          "height": 1025,
-          "observer": "cua-kit",
-          "rect": [
-            970,
-            19,
-            1584,
-            1044
-          ],
-          "schema": "popit.ui-audit-observation/1",
-          "sha256_16": "e0766d755b96a6f4",
-          "title": "Popit toast · measurement",
-          "width": 614
-        }
-      },
-      "depends": [
-        "phone.html",
-        "phone.js",
-        "phone-calls.js",
-        "phone.css",
-        "phone-sw.js",
-        "package.js",
-        "contour-theme.css",
-        "controls.css",
-        "contour.js",
-        "ui-audit.js",
-        "chrome.js",
-        "family-audio.js"
-      ],
-      "added_to_the_family": [
-        "signed tiles",
-        "app launch",
-        "offline home app"
-      ]
-    }
-  ],
-  "refused": [
     {
       "name": "refusal",
       "kind": "window",
       "refused": {
         "code": "app-store-refusal-surface",
         "detail": "the surface declares it cannot be published"
+      }
+    },
+    {
+      "name": "archive",
+      "kind": "window",
+      "refused": {
+        "code": "app-not-a-window",
+        "detail": "app-bodies/archive.html is a body pasted into another app's document by mountAppBody; an app is its own window, not a section inside one"
+      }
+    },
+    {
+      "name": "evidence",
+      "kind": "window",
+      "refused": {
+        "code": "app-not-a-window",
+        "detail": "app-bodies/evidence.html is a body pasted into another app's document by mountAppBody; an app is its own window, not a section inside one"
+      }
+    },
+    {
+      "name": "bridge-toast",
+      "kind": "window",
+      "refused": {
+        "code": "app-opens-no-window",
+        "detail": "mode \"evidence\" · name \"Evidence backup\" · panel true · toast 815"
+      }
+    },
+    {
+      "name": "misalignment",
+      "kind": "window",
+      "refused": {
+        "code": "app-opens-no-window",
+        "detail": "mode \"evidence\" · name \"Evidence backup\" · panel true · toast 815"
+      }
+    },
+    {
+      "name": "springboard",
+      "kind": "phone",
+      "refused": {
+        "code": "store-not-measured",
+        "detail": "ui_audit pending; the surface has no passing measurement, so nothing shows it draws or behaves; clear it with tools/window_audit.py report"
       }
     },
     {

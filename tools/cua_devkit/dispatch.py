@@ -39,6 +39,26 @@ class Dispatch:
             raise ValueError(f"path-refused: {raw} is outside {self.root}")
         return path
 
+    def _row_args(self, name: str, args: dict) -> dict:
+        """The args a ledger row keeps.
+
+        A write's content is the file itself, so the row keeps its digest and byte count
+        instead of a second copy of the document. A path is kept relative to the root,
+        because an absolute path carries the owner's home directory into a record that is
+        published with the project.
+        """
+        kept = dict(args)
+        if "content" in kept:
+            body = str(kept.pop("content")).encode("utf-8")
+            kept["content_digest"] = "blake3:" + blake3(body).hexdigest()
+            kept["bytes"] = len(body)
+        if "path" in kept:
+            try:
+                kept["path"] = str(Path(str(kept["path"])).resolve().relative_to(self.root))
+            except ValueError:
+                kept["path"] = Path(str(kept["path"])).name
+        return kept
+
     def call(self, name: str, args: dict) -> dict:
         handler = getattr(self, f"_{name}", None)
         if handler is None:
@@ -57,10 +77,12 @@ class Dispatch:
             self.ledger.record("refusal", tool=name, code=refused["refusal"],
                                detail=f"{refused['field']} {refused['url_digest']}",
                                authority="non-authoritative")
-            self.ledger.record("call", tool=name, args=args, state="refused")
+            self.ledger.record("call", tool=name, args=self._row_args(name, args),
+                               state="refused")
             return refused
         self.receipts.append({"tool": name, "args": args, "result": result})
-        self.ledger.record("call", tool=name, args=args, state=result.get("state", "executed"))
+        self.ledger.record("call", tool=name, args=self._row_args(name, args),
+                           state=result.get("state", "executed"))
         return result
 
     def _read_file(self, args: dict) -> dict:
@@ -82,8 +104,9 @@ class Dispatch:
         digest = "blake3:" + blake3(body).hexdigest()
         # `file_digest`, not `digest`: the ledger's own `digest` is the row's chained digest,
         # and a row that overwrote it with the file's would break the chain it is part of.
-        self.ledger.record("act", tool="fs.write", paths=[str(path)], file_digest=digest,
-                           bytes=len(body), ticket=args.get("ticket", ""))
+        self.ledger.record("act", tool="fs.write", paths=[str(path.relative_to(self.root))],
+                           file_digest=digest, bytes=len(body),
+                           ticket=args.get("ticket", ""))
         return {"path": str(path), "bytes": len(body), "digest": digest}
 
     def _list_dir(self, args: dict) -> dict:

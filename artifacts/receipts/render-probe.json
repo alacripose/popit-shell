@@ -1,0 +1,123 @@
+{
+  "schema": "popit.render-probe/1",
+  "at": "2026-12-11T19:33:35Z",
+  "shell": "http://127.0.0.1:5307",
+  "rows": [
+    {
+      "app": "dialin",
+      "opened": true,
+      "mode": "",
+      "name": "DialIn desk",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": false,
+      "toast": 832,
+      "detail": "mode \"\" · name \"DialIn desk\" · panel false · toast 832"
+    },
+    {
+      "app": "settings",
+      "opened": true,
+      "mode": "settings",
+      "name": "DialIn desk",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"settings\" · name \"DialIn desk\" · panel true · toast 815"
+    },
+    {
+      "app": "store",
+      "opened": false,
+      "mode": "settings",
+      "name": "DialIn desk",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"settings\" · name \"DialIn desk\" · panel true · toast 815"
+    },
+    {
+      "app": "refusal",
+      "opened": false,
+      "mode": "settings",
+      "name": "DialIn desk",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"settings\" · name \"DialIn desk\" · panel true · toast 815"
+    },
+    {
+      "app": "prose",
+      "opened": true,
+      "mode": "prose",
+      "name": "DialIn desk",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"prose\" · name \"DialIn desk\" · panel true · toast 815"
+    },
+    {
+      "app": "archive",
+      "opened": true,
+      "mode": "archive",
+      "name": "Session archive",
+      "identity": "app-archive@61+668d567b · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 2269,
+      "detail": "mode \"archive\" · name \"Session archive\" · panel true · toast 2269"
+    },
+    {
+      "app": "evidence",
+      "opened": true,
+      "mode": "evidence",
+      "name": "Evidence backup",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"evidence\" · name \"Evidence backup\" · panel true · toast 815"
+    },
+    {
+      "app": "misalignment",
+      "opened": false,
+      "mode": "evidence",
+      "name": "Evidence backup",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"evidence\" · name \"Evidence backup\" · panel true · toast 815"
+    },
+    {
+      "app": "bridge-toast",
+      "opened": false,
+      "mode": "evidence",
+      "name": "Evidence backup",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "desk",
+      "panel": true,
+      "toast": 815,
+      "detail": "mode \"evidence\" · name \"Evidence backup\" · panel true · toast 815"
+    },
+    {
+      "app": "springboard",
+      "opened": true,
+      "mode": "",
+      "name": "Evidence backup",
+      "identity": "app-evidence@60+238146a4 · theme popit-settings@277",
+      "surface": "springboard",
+      "panel": false,
+      "toast": 815,
+      "detail": "mode \"\" · name \"Evidence backup\" · panel false · toast 815"
+    }
+  ],
+  "no-window": [
+    "store",
+    "refusal",
+    "misalignment",
+    "bridge-toast"
+  ]
+}

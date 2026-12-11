@@ -2203,6 +2203,16 @@ class Handler(BaseHTTPRequestHandler):
             route = WINDOW_AUDIT_ROUTES.get(app)
             if not route:
                 return self.json({"ok": False, "refused": "window-audit-app"}, 400)
+            # Issue 1, line 15: "A package is not launchable merely because its signature
+            # verifies. Exact-payload UI audit, launch proof, dependency closure, admission and
+            # actual client witness are separate required checks." Admission is one of them, so
+            # an app the registry does not admit is not given a route to be measured on. The
+            # refusal is the app's own named code, so a probe is told what stopped it.
+            try:
+                toast.apps.verify(app)
+            except app_package.Refused as error:
+                return self.json({"ok": False, "app": app, "refused": error.code,
+                                  "detail": str(error)}, 409)
             # An audit loads its route in the page it measures, and that page is the owner's
             # desk. The refusal is here so a caller is told no instead of being promised a
             # navigation the window will not perform.

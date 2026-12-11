@@ -817,6 +817,17 @@ class AppPackages:
         retired = str(spec.get("deprecated") or "")
         if retired:
             raise Refused("app-deprecated", f"{name}: {retired}")
+        # Issue 1, line 13: "The Settings package is the sole Popit UI authority. Apps derive the
+        # four-region window, controls, contour, theme, layout, motion and DPI. New app bodies
+        # cannot hand-roll a renderer, private style system, chrome or lifecycle." An app whose
+        # content is a separate body document is painted inside the settings page by
+        # `mountAppBody`, so it is not a window of its own and does not display as Settings does.
+        # It is refused by name here, before any of its files are read, so it is not admitted,
+        # gets no tile, cannot be audited as a window and stays unsigned on the Debian side.
+        if str(spec.get("body") or ""):
+            raise Refused("app-not-a-window",
+                          f"{name}: {spec['body']} is drawn inside the settings page; a window "
+                          "is derived from that page, not a section pasted into it")
         held = self._held(name)
         if not held:
             raise Refused("app-unsigned", str(name))
